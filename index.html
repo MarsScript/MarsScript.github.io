@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Eclipse Chat • v1.7.5</title>
+  <title>Eclipse Chat • v1.7.6</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="favicon.ico" />
 
@@ -255,7 +255,7 @@
           <i class="fa-solid fa-shield-virus"></i>
         </div>
         <div>
-          <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-300 font-mono text-[10px] font-extrabold">SECURITY UPDATE • v1.7.5</span>
+          <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-300 font-mono text-[10px] font-extrabold">SECURITY UPDATE • v1.7.6</span>
           <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">IP & Device Bans Active</h3>
         </div>
       </div>
@@ -291,7 +291,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-extrabold text-sm sm:text-base tracking-tight text-white">ECLIPSE</h1>
-            <span class="px-2 py-0.5 rounded-md bg-eclipse-500/20 border border-eclipse-400/40 text-eclipse-400 font-mono text-[10px] font-extrabold tracking-wide">v1.7.5</span>
+            <span class="px-2 py-0.5 rounded-md bg-eclipse-500/20 border border-eclipse-400/40 text-eclipse-400 font-mono text-[10px] font-extrabold tracking-wide">v1.7.6</span>
           </div>
           <p id="headerSubtitle" class="text-[11px] text-slate-400">Global Lounge • Live</p>
         </div>
@@ -318,10 +318,10 @@
       <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 animate-slide-up">
         <div class="text-center space-y-1.5">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-eclipse-500/15 border border-eclipse-400/30 text-eclipse-400 font-mono text-[10px] font-bold mb-1">
-            <span>ECLIPSE PLATFORM • v1.7.5</span>
+            <span>ECLIPSE PLATFORM • v1.7.6</span>
           </div>
           <h2 class="text-2xl font-extrabold text-white tracking-tight">Welcome to Eclipse</h2>
-          <p class="text-xs text-slate-400">Chat, vote on global polls, earn LootLabs Troll Tokens, and connect with friends.</p>
+          <p class="text-xs text-slate-400">Chat, vote on global polls, earn Sponsor Ad Troll Tokens, and connect with friends.</p>
         </div>
 
         <div class="grid grid-cols-2 p-1 rounded-2xl bg-eclipse-950 border border-darkBorder">
@@ -366,7 +366,6 @@
 
       <!-- TAB 1: GLOBAL CHAT VIEW -->
       <section id="globalChatTab" class="flex-1 flex flex-col h-full min-h-0 animate-fade-in">
-        <!-- Global Lockdown Banner -->
         <div id="globalLockdownBanner" class="hidden px-4 py-2 bg-red-600/20 border-b border-red-500/40 text-red-200 text-xs font-bold flex items-center justify-center gap-2 shrink-0">
           <i class="fa-solid fa-lock"></i>
           <span>Global Chat is currently in Admin Slow/Lockdown Mode. Only Admins can send messages.</span>
@@ -374,7 +373,6 @@
 
         <div id="globalMessageFeed" class="flex-1 overflow-y-auto p-4 space-y-3 min-h-0 flex flex-col-reverse" style="overflow-anchor: auto;"></div>
 
-        <!-- Pending Photo / File Attachment Preview -->
         <div id="globalImagePreviewBar" class="hidden px-4 py-2 bg-darkCard/95 border-t border-darkBorder flex items-center justify-between shrink-0 animate-slide-up">
           <div class="flex items-center gap-2.5 min-w-0">
             <img id="globalImagePreviewThumb" src="" alt="Preview" class="w-10 h-10 rounded-lg object-cover border border-eclipse-500/50 hidden">
@@ -641,7 +639,7 @@
           </div>
         </div>
 
-        <!-- 2. MODERATOR VIEW: 2-MINUTE TIMEOUT + REQUEST BAN/TEMP BAN TO ADMINS -->
+        <!-- 2. MODERATOR VIEW -->
         <div id="modSupportContainer" class="space-y-6 hidden">
           <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
             <div class="flex items-center gap-3">
@@ -709,7 +707,7 @@
           </div>
         </div>
 
-        <!-- 3. ADMIN VIEW: MODERATOR BAN REQUESTS + SUPPORT INBOX WITH REPLIES + MODERATOR RANK MANAGER + VIP MANAGER + BAN CONTROLS + AUDIT LOGS -->
+        <!-- 3. ADMIN VIEW -->
         <div id="adminSupportContainer" class="space-y-6 hidden">
 
           <!-- A. MODERATOR BAN & TEMP BAN REQUEST QUEUE -->
@@ -729,7 +727,7 @@
             <div id="adminModBanRequestsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
           </div>
 
-          <!-- B. ADMIN SUPPORT INBOX (WITH DIRECT REPLY THREADS) -->
+          <!-- B. ADMIN SUPPORT INBOX -->
           <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div class="flex items-center gap-3">
@@ -775,7 +773,7 @@
             </div>
           </div>
 
-          <!-- C2. ASSIGN & REMOVE VIP RANK (2X TROLL TOKENS, NO AUTO-VIPS) -->
+          <!-- C2. ASSIGN & REMOVE VIP RANK -->
           <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-base">
@@ -783,7 +781,7 @@
               </div>
               <div>
                 <h3 class="text-base font-extrabold text-white">VIP Rank &amp; Troll Token Manager</h3>
-                <p class="text-[11px] text-slate-400">Manually grant or remove VIP (2x Troll Tokens from LootLabs) or gift Troll Tokens</p>
+                <p class="text-[11px] text-slate-400">Manually grant or remove VIP (2x Troll Tokens from 15s Sponsor Checkpoint) or gift Troll Tokens</p>
               </div>
             </div>
 
@@ -877,7 +875,6 @@
               </button>
             </div>
 
-            <!-- Active IP & Device Bans List with 1-Click Unban -->
             <div class="pt-3 border-t border-darkBorder space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold text-rose-300">Active IP &amp; Device Bans</span>
@@ -941,7 +938,7 @@
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
                 <i class="fa-solid fa-terminal text-emerald-400"></i>
-                <h3 class="text-sm font-extrabold text-white">Admin &amp; Auto-Mod Audit Logs (v1.7.5)</h3>
+                <h3 class="text-sm font-extrabold text-white">Admin &amp; Auto-Mod Audit Logs (v1.7.6)</h3>
               </div>
               <span id="adminLogCountBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">0 entries</span>
             </div>
@@ -1019,7 +1016,7 @@
     </div>
   </div>
 
-  <!-- LOOTLABS & TROLL PANEL MODAL -->
+  <!-- SPONSOR CHECKPOINT & TROLL PANEL MODAL -->
   <div id="trollPanelModal" onclick="closeTrollPanelModal()" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
     <div onclick="event.stopPropagation()" class="glass-card border border-amber-500/40 rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-slide-up">
       <div class="px-5 py-4 border-b border-darkBorder bg-eclipse-950 flex items-center justify-between shrink-0">
@@ -1041,22 +1038,19 @@
       </div>
 
       <div class="p-5 overflow-y-auto space-y-4">
-        <!-- Balance & LootLabs Task Card -->
+        <!-- Balance & 15s Sponsor Checkpoint Card -->
         <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-purple-500/15 to-indigo-500/15 border border-amber-400/35 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Your Troll Tokens</div>
             <div class="flex items-baseline gap-2 mt-0.5">
               <span id="trollModalBalance" class="text-2xl font-extrabold text-white font-mono">0</span>
-              <span id="trollModalEarnRate" class="text-[11px] text-slate-300 font-semibold">(+1 Token per LootLabs task)</span>
+              <span id="trollModalEarnRate" class="text-[11px] text-slate-300 font-semibold">(+1 Token per 15s Sponsor Checkpoint)</span>
             </div>
             <p id="trollCooldownStatusText" class="text-[11px] text-emerald-400 font-bold mt-1">Ready to troll!</p>
           </div>
           <div class="flex flex-col gap-1.5 w-full sm:w-auto shrink-0">
             <button type="button" onclick="startLootLabsTask()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs shadow-lg transition-all flex items-center justify-center gap-1.5 active:scale-95">
-              <i class="fa-solid fa-bolt"></i> Earn Token (LootLabs)
-            </button>
-            <button type="button" id="claimPendingLootBtn" onclick="claimPendingLootLabsToken(true)" class="hidden px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] transition-all">
-              <i class="fa-solid fa-gift mr-1"></i> Claim Completed Task
+              <i class="fa-solid fa-bolt"></i> Earn Token (15s Ad)
             </button>
           </div>
         </div>
@@ -1079,7 +1073,7 @@
       <div class="px-5 py-4 border-b border-darkBorder bg-eclipse-950 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
           <i class="fa-solid fa-scroll text-eclipse-400"></i>
-          <h3 class="font-extrabold text-sm sm:text-base text-white">Eclipse Patch Notes • v1.7.5</h3>
+          <h3 class="font-extrabold text-sm sm:text-base text-white">Eclipse Patch Notes • v1.7.6</h3>
         </div>
         <button onclick="closePatchNotesModal()" class="w-8 h-8 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center text-sm font-bold shadow">
           <i class="fa-solid fa-xmark"></i>
@@ -1088,26 +1082,26 @@
       <div class="p-5 overflow-y-auto space-y-4 text-xs text-slate-300 leading-relaxed">
         <div class="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="font-extrabold text-white text-sm">v1.7.5 — LootLabs Troll Tokens, Troll Panel & VIP Rank</span>
+            <span class="font-extrabold text-white text-sm">v1.7.6 — 15-Second Sponsor Ad Checkpoint &amp; Auto-Login</span>
             <span class="px-2 py-0.5 rounded bg-amber-500 text-black font-mono text-[10px] font-extrabold">LATEST</span>
           </div>
           <ul class="list-disc pl-4 space-y-1 text-slate-200">
-            <li><strong>LootLabs Rewards Integration:</strong> Complete LootLabs tasks directly from the <strong>Troll Panel</strong> to earn Troll Tokens.</li>
-            <li><strong>Troll Panel (5-Minute Cooldown):</strong> Spend Troll Tokens on Flip Screen, Earthquake Shake, Clown Chat Mode, Vine Boom + Airhorn, Rainbow Disco, Fake Ban Jumpscare, <strong>Mute 1 Minute (2 Tokens)</strong>, and <strong>Mute 10 Minutes (5 Tokens)</strong>—with full Admin mute protection.</li>
-            <li><strong>Admin-Assigned VIP Rank:</strong> VIP members chosen by Admins earn <strong>2x Troll Tokens</strong> from every LootLabs task.</li>
+            <li><strong>15-Second Sponsor Checkpoint (<code>reward.html</code>):</strong> Replaced external LootLabs links with an integrated, SFW-filtered 15-second Sponsor Ad checkpoint verified directly against Supabase.</li>
+            <li><strong>Anti-Bypass Timer Guard:</strong> Leaving early or pressing Back before the 15-second bar completes cancels the reward and notifies you immediately.</li>
+            <li><strong>Remembered Device Auto-Login:</strong> Eclipse now keeps your device signed in automatically until you explicitly click Log Out.</li>
           </ul>
         </div>
         <div class="p-3.5 rounded-2xl bg-eclipse-950/80 border border-darkBorder space-y-1">
-          <h4 class="font-extrabold text-white">v1.7.4 — Inline Global Polls, Moderator Rank & Support Replies</h4>
-          <p>Added inline 10-minute Global Chat polls, assignable Moderator rank with 2-minute timeouts &amp; ban request queues, threaded Support Ticket replies, and permanent chat message deletion.</p>
+          <h4 class="font-extrabold text-white">v1.7.5 — Troll Tokens, Troll Panel &amp; VIP Rank</h4>
+          <p>Added the Troll Panel with 8 live effects (Flip Screen, Earthquake, Clown Mode, Vine Boom, Rainbow Disco, Fake Ban, 1m &amp; 10m Mutes) and Admin-assigned VIP 2x token multipliers.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-eclipse-950/80 border border-darkBorder space-y-1">
+          <h4 class="font-extrabold text-white">v1.7.4 — Inline Global Polls, Moderator Rank &amp; Support Replies</h4>
+          <p>Added inline 10-minute Global Chat polls, assignable Moderator rank with 2-minute timeouts &amp; ban request queues, and threaded Support Ticket replies.</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-eclipse-950/80 border border-darkBorder space-y-1">
           <h4 class="font-extrabold text-white">v1.7.3 — IP &amp; Device Bans, Anti-Spam Rate Limit &amp; Swear Filter</h4>
-          <p>Added IP + Device Bans, 4-second unskippable security login notice, automatic <code>***</code> swearing censorship, 3-messages-per-10s rate limiter, and 200-char cap.</p>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-eclipse-950/80 border border-darkBorder space-y-1">
-          <h4 class="font-extrabold text-white">v1.7.2 — New Database Migration &amp; HD WebP Media</h4>
-          <p>Connected fresh Supabase database with dual-database merger and crisp HD WebP image compression.</p>
+          <p>Added IP + Device Bans, 4-second unskippable security login notice, automatic <code>***</code> swearing censorship, and 3-messages-per-10s rate limiter.</p>
         </div>
       </div>
     </div>
@@ -1332,9 +1326,9 @@
   </div>
 
   <script>
-    const APP_VERSION = 'v1.7.5';
+    const APP_VERSION = 'v1.7.6';
 
-    // PRIMARY SUPABASE CONFIGURATION (All NEW data writes here)
+    // PRIMARY SUPABASE CONFIGURATION
     const SUPABASE_URL = 'https://ktifvnsfbcnccbreleeb.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_DMfLelT7_ChPEfdAXOSAZA_coLoyCj0';
 
@@ -1347,9 +1341,69 @@
     let legacyDbTemporarilyRestricted = false;
     let legacyHistoryHydrated = false;
 
+    // Safe storage helpers with in-memory fallback for sandboxed iframes / strict browsers
+    const __memStorage = {};
+    function safeStorageGet(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return Object.prototype.hasOwnProperty.call(__memStorage, key) ? __memStorage[key] : null; }
+    }
+    function safeStorageSet(key, val) {
+      __memStorage[key] = String(val);
+      try { window.localStorage.setItem(key, String(val)); } catch (e) {}
+    }
+    function safeStorageRemove(key) {
+      delete __memStorage[key];
+      try { window.localStorage.removeItem(key); } catch (e) {}
+    }
+
+    // Persistent 30-day device session cookie + storage so user stays logged in until Log Out
+    function saveDeviceSession(userObj, rawPass = '') {
+      if (!userObj) return;
+      const sessionData = {
+        id: userObj.id || '',
+        username: userObj.username || userObj.username_lower,
+        username_lower: (userObj.username_lower || userObj.username || '').toLowerCase(),
+        password: rawPass || userObj.password || '',
+        role: userObj.role || 'Member'
+      };
+      const serialized = JSON.stringify(sessionData);
+      safeStorageSet('eclipse_last_session_v1', serialized);
+      try {
+        const encoded = encodeURIComponent(serialized);
+        document.cookie = `eclipse_device_session_v1=${encoded}; max-age=${30 * 24 * 60 * 60}; path=/; SameSite=Lax`;
+      } catch (e) {}
+    }
+
+    function readDeviceSession() {
+      try {
+        const raw = safeStorageGet('eclipse_last_session_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.username_lower) return parsed;
+        }
+      } catch (e) {}
+      try {
+        const match = document.cookie.match(/(?:^|;\s*)eclipse_device_session_v1=([^;]+)/);
+        if (match && match[1]) {
+          const parsed = JSON.parse(decodeURIComponent(match[1]));
+          if (parsed && parsed.username_lower) return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function clearDeviceSession() {
+      safeStorageRemove('eclipse_last_session_v1');
+      try {
+        document.cookie = 'eclipse_device_session_v1=; max-age=0; path=/; SameSite=Lax';
+      } catch (e) {}
+    }
+
     try {
       const isSandboxed = window.self !== window.top || window.location.protocol === 'about:' || window.location.href.includes('usercontent.goog');
-      const clientOpts = isSandboxed ? { realtime: { params: { eventsPerSecond: 0 } } } : {};
+      const clientOpts = {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+        ...(isSandboxed ? { realtime: { params: { eventsPerSecond: 0 } } } : {})
+      };
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, clientOpts);
       legacySupabaseClient = window.supabase.createClient(LEGACY_SUPABASE_URL, LEGACY_SUPABASE_ANON_KEY, clientOpts);
       if (isSandboxed) {
@@ -1362,7 +1416,7 @@
 
     // DEVICE FINGERPRINT & CLIENT IP RESOLUTION
     function getLocalDeviceFingerprint() {
-      let stored = localStorage.getItem('eclipse_device_fp_v1');
+      let stored = safeStorageGet('eclipse_device_fp_v1');
       if (stored) return stored;
       const raw = [
         navigator.userAgent || '',
@@ -1377,11 +1431,11 @@
         hash |= 0;
       }
       stored = 'dev_' + Math.abs(hash).toString(36) + '_' + Math.random().toString(36).slice(2, 7);
-      localStorage.setItem('eclipse_device_fp_v1', stored);
+      safeStorageSet('eclipse_device_fp_v1', stored);
       return stored;
     }
 
-    let currentClientIp = localStorage.getItem('eclipse_last_known_ip_v1') || '';
+    let currentClientIp = safeStorageGet('eclipse_last_known_ip_v1') || '';
     async function resolveClientPublicIp() {
       if (currentClientIp) return currentClientIp;
       try {
@@ -1389,7 +1443,7 @@
         const data = await res.json();
         if (data && data.ip) {
           currentClientIp = String(data.ip).trim();
-          localStorage.setItem('eclipse_last_known_ip_v1', currentClientIp);
+          safeStorageSet('eclipse_last_known_ip_v1', currentClientIp);
         }
       } catch (e) {}
       return currentClientIp;
@@ -1564,9 +1618,9 @@
       root.style.setProperty('--theme-accent-400', theme.a400);
       root.style.setProperty('--theme-accent-500', theme.a500);
       root.style.setProperty('--theme-accent-600', theme.a600);
-      localStorage.setItem('eclipse_theme_v1', theme.id);
+      safeStorageSet('eclipse_theme_v1', theme.id);
     }
-    applyTheme(localStorage.getItem('eclipse_theme_v1') || 'midnight');
+    applyTheme(safeStorageGet('eclipse_theme_v1') || 'midnight');
 
     // STATE & CACHES
     const SOCIAL_EVENT_PREFIX = '__eclipse_social_event_v1:';
@@ -1581,12 +1635,21 @@
     let activeModalPostId = null;
     let pollingInterval = null;
 
-    let allUsersCache = JSON.parse(localStorage.getItem('eclipse_users_cache') || '[]');
-    let savedAccountsVault = JSON.parse(localStorage.getItem('eclipse_accounts_vault_v1') || '{}');
+    function safeJsonStorage(key, fallback) {
+      try {
+        const raw = safeStorageGet(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let allUsersCache = safeJsonStorage('eclipse_users_cache', []);
+    let savedAccountsVault = safeJsonStorage('eclipse_accounts_vault_v1', {});
     let avatarUrlCache = {};
-    let groupsCache = JSON.parse(localStorage.getItem('eclipse_groups_cache') || '[]');
-    let friendshipsCache = JSON.parse(localStorage.getItem('eclipse_friendships_cache') || '[]');
-    let recentDMsCache = JSON.parse(localStorage.getItem('eclipse_recent_dms_cache') || '[]');
+    let groupsCache = safeJsonStorage('eclipse_groups_cache', []);
+    let friendshipsCache = safeJsonStorage('eclipse_friendships_cache', []);
+    let recentDMsCache = safeJsonStorage('eclipse_recent_dms_cache', []);
 
     let pendingGlobalAttachment = null;
     let pendingDMAttachment = null;
@@ -1606,11 +1669,11 @@
     let replyingToCommentId = null;
     let replyingToUsername = null;
     let expandedCommentReplies = new Set();
-    let processedSocialEventIds = new Set(JSON.parse(localStorage.getItem('eclipse_processed_evt_ids_v1') || '[]'));
-    let lastSocialEventCursor = localStorage.getItem('eclipse_social_cursor_v1') || null;
+    let processedSocialEventIds = new Set(safeJsonStorage('eclipse_processed_evt_ids_v1', []));
+    let lastSocialEventCursor = safeStorageGet('eclipse_social_cursor_v1') || null;
     let lastGlobalMessageCursor = null;
     let cachedGlobalMessagesList = [];
-    let deletedGlobalMessageIds = new Set(JSON.parse(localStorage.getItem('eclipse_deleted_global_msgs_v1') || '[]').map(String));
+    let deletedGlobalMessageIds = new Set(safeJsonStorage('eclipse_deleted_global_msgs_v1', []).map(String));
 
     function markGlobalMessageDeletedLocal(msgId) {
       if (!msgId) return;
@@ -1618,7 +1681,7 @@
       deletedGlobalMessageIds.add(idStr);
       try {
         const arr = Array.from(deletedGlobalMessageIds).slice(-500);
-        localStorage.setItem('eclipse_deleted_global_msgs_v1', JSON.stringify(arr));
+        safeStorageSet('eclipse_deleted_global_msgs_v1', JSON.stringify(arr));
       } catch (e) {}
       cachedGlobalMessagesList = cachedGlobalMessagesList.filter(m => String(m.id) !== idStr);
       renderedGlobalIds.delete(idStr);
@@ -1649,7 +1712,7 @@
 
     let socialState = (() => {
       try {
-        const saved = JSON.parse(localStorage.getItem('eclipse_social_state_v2') || 'null');
+        const saved = JSON.parse(safeStorageGet('eclipse_social_state_v2') || 'null');
         if (saved && typeof saved === 'object') {
           return Object.assign({}, defaultSocialState, saved);
         }
@@ -1659,7 +1722,7 @@
 
     function saveSocialStateLocal() {
       try {
-        localStorage.setItem('eclipse_social_state_v2', JSON.stringify(socialState));
+        safeStorageSet('eclipse_social_state_v2', JSON.stringify(socialState));
       } catch (e) {}
     }
 
@@ -1695,7 +1758,7 @@
         toast.style.opacity = '0';
         toast.style.transition = 'opacity 0.25s ease';
         setTimeout(() => toast.remove(), 260);
-      }, 3200);
+      }, 3400);
     }
 
     function switchAuthTab(mode) {
@@ -1814,7 +1877,7 @@
       const lower = (usernameLower || '').toLowerCase().replace(/^@/, '');
       if (lower && isAdminUser(lower)) return null;
       const myFp = getLocalDeviceFingerprint();
-      const myIp = currentClientIp || localStorage.getItem('eclipse_last_known_ip_v1') || '';
+      const myIp = currentClientIp || safeStorageGet('eclipse_last_known_ip_v1') || '';
       const list = socialState.ipDeviceBans || [];
       return list.find(entry =>
         (entry.deviceFp && entry.deviceFp === myFp) ||
@@ -2104,7 +2167,7 @@
       } else if (evt.type === 'CREATE_GROUP' && evt.group && evt.group.id) {
         if (!groupsCache.some(g => g.id === evt.group.id)) {
           groupsCache.push(evt.group);
-          try { localStorage.setItem('eclipse_groups_cache', JSON.stringify(groupsCache)); } catch (e) {}
+          try { safeStorageSet('eclipse_groups_cache', JSON.stringify(groupsCache)); } catch (e) {}
         }
       } else if (evt.type === 'BAN_TOGGLE' && evt.target) {
         const t = evt.target.toLowerCase();
@@ -2219,7 +2282,7 @@
         const { data: rows } = await query;
 
         let legacyEventRows = [];
-        if (legacySupabaseClient && !legacyDbTemporarilyRestricted && !localStorage.getItem('eclipse_legacy_events_merged_v1')) {
+        if (legacySupabaseClient && !legacyDbTemporarilyRestricted && !safeStorageGet('eclipse_legacy_events_merged_v1')) {
           try {
             const { data: legEvts, error: legErr } = await legacySupabaseClient
               .from('global_messages')
@@ -2231,7 +2294,7 @@
               legacyDbTemporarilyRestricted = true;
             } else if (legEvts) {
               legacyEventRows = legEvts;
-              localStorage.setItem('eclipse_legacy_events_merged_v1', '1');
+              safeStorageSet('eclipse_legacy_events_merged_v1', '1');
             }
           } catch (e) {
             legacyDbTemporarilyRestricted = true;
@@ -2262,9 +2325,9 @@
         if (newestTs) {
           lastSocialEventCursor = newestTs;
           try {
-            localStorage.setItem('eclipse_social_cursor_v1', newestTs);
+            safeStorageSet('eclipse_social_cursor_v1', newestTs);
             const idArr = Array.from(processedSocialEventIds).slice(-400);
-            localStorage.setItem('eclipse_processed_evt_ids_v1', JSON.stringify(idArr));
+            safeStorageSet('eclipse_processed_evt_ids_v1', JSON.stringify(idArr));
           } catch (e) {}
         }
 
@@ -2298,7 +2361,7 @@
       };
 
       try {
-        localStorage.setItem('eclipse_accounts_vault_v1', JSON.stringify(savedAccountsVault));
+        safeStorageSet('eclipse_accounts_vault_v1', JSON.stringify(savedAccountsVault));
       } catch (e) {}
 
       const idx = allUsersCache.findIndex(u => (u.username_lower || '').toLowerCase() === lower);
@@ -2308,7 +2371,7 @@
         allUsersCache.push(savedAccountsVault[lower]);
       }
       try {
-        localStorage.setItem('eclipse_users_cache', JSON.stringify(allUsersCache));
+        safeStorageSet('eclipse_users_cache', JSON.stringify(allUsersCache));
       } catch (e) {}
     }
 
@@ -2397,10 +2460,7 @@
       document.getElementById('adminLoginVerifyModal').classList.add('hidden');
 
       saveAccountToLocalVault(verifiedUser, verifiedPass);
-      localStorage.setItem('eclipse_last_session_v1', JSON.stringify({
-        username_lower: verifiedUser.username_lower,
-        password: verifiedPass
-      }));
+      saveDeviceSession(verifiedUser, verifiedPass);
       currentUser = await ensureFareedAdmin(verifiedUser);
       showToast('Admin verified! Welcome back.', 'success');
       openApp(true);
@@ -2552,7 +2612,7 @@
         }
 
         saveAccountToLocalVault(user, pass);
-        localStorage.setItem('eclipse_last_session_v1', JSON.stringify({ username_lower: lowerName, password: pass }));
+        saveDeviceSession(user, pass);
         currentUser = user;
         openApp(true);
       } catch (err) {
@@ -2651,7 +2711,7 @@
         }
 
         saveAccountToLocalVault(newUser, pass);
-        localStorage.setItem('eclipse_last_session_v1', JSON.stringify({ username_lower: lowerName, password: pass }));
+        saveDeviceSession(newUser, pass);
         currentUser = newUser;
         ensureAutoFriendedWithFareed(currentUser.username_lower);
         openApp(true);
@@ -2667,7 +2727,7 @@
 
     function logout() {
       currentUser = null;
-      localStorage.removeItem('eclipse_last_session_v1');
+      clearDeviceSession();
       if (pollingInterval) clearInterval(pollingInterval);
       location.reload();
     }
@@ -2779,8 +2839,8 @@
         friendshipsCache = mergedFriendships;
         recentDMsCache = mergedDMs.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
         try {
-          localStorage.setItem('eclipse_friendships_cache', JSON.stringify(friendshipsCache));
-          localStorage.setItem('eclipse_recent_dms_cache', JSON.stringify(recentDMsCache));
+          safeStorageSet('eclipse_friendships_cache', JSON.stringify(friendshipsCache));
+          safeStorageSet('eclipse_recent_dms_cache', JSON.stringify(recentDMsCache));
         } catch (e) {}
       } catch (e) {}
     }
@@ -2947,7 +3007,7 @@
       if (typeof discordBannerAction === 'function') discordBannerAction();
     }
 
-    // ATTACHMENTS & MESSAGE RENDERING (Unlimited Image Size, Rendered Inline)
+    // ATTACHMENTS & MESSAGE RENDERING
     function handleChatImageSelect(e, target) {
       const file = e.target.files[0];
       if (!file) return;
@@ -3124,7 +3184,7 @@
       return trimmed;
     }
 
-    // GLOBAL POLLS SYSTEM (10-Min Duration, 5-Min Cooldown & Max 4 Options for Non-Admins, Inline Only in Chat)
+    // GLOBAL POLLS SYSTEM
     const POLL_DURATION_MS = 10 * 60 * 1000;
     const POLL_COOLDOWN_MS = 5 * 60 * 1000;
 
@@ -3926,7 +3986,7 @@
             if (allFriendships) {
               if (isSelf) {
                 friendshipsCache = allFriendships;
-                try { localStorage.setItem('eclipse_friendships_cache', JSON.stringify(friendshipsCache)); } catch (e) {}
+                try { safeStorageSet('eclipse_friendships_cache', JSON.stringify(friendshipsCache)); } catch (e) {}
               }
               applyFriendshipUI(allFriendships);
             }
@@ -4116,13 +4176,15 @@
     function openCreatePostModal() {
       const restr = getUserRestrictions(currentUser.username_lower);
       if (restr.noPost && !isAdminUser(currentUser)) {
-        showToast('Your account is currently banned from posting clips.', 'error');
+        showToast('Your account is banned from posting.', 'error');
         return;
       }
       pendingPostMedia = null;
+      document.getElementById('postMediaInput').value = '';
+      document.getElementById('postCaptionInput').value = '';
       document.getElementById('postMediaPreviewBox').classList.add('hidden');
       document.getElementById('postMediaPreviewBox').innerHTML = '';
-      document.getElementById('postCaptionInput').value = '';
+      document.getElementById('postMediaStatusLabel').innerText = 'Supports vertical 9:16 shorts and widescreen 16:9 clips';
       document.getElementById('createPostModal').classList.remove('hidden');
     }
 
@@ -4133,73 +4195,90 @@
     function previewNewPostMedia(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const isVideo = file.type.startsWith('video/');
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const previewBox = document.getElementById('postMediaPreviewBox');
-        previewBox.classList.remove('hidden');
-        if (isVideo) {
-          if (file.size > 4 * 1024 * 1024) {
-            showToast('Please select a video under 4MB.', 'error');
-            return;
-          }
-          previewBox.innerHTML = `<video src="${ev.target.result}" controls muted class="max-h-48 rounded-xl"></video>`;
-          const v = previewBox.querySelector('video');
-          v.onloadedmetadata = () => {
-            pendingPostMedia = {
-              mediaType: 'video',
-              mediaUrl: ev.target.result,
-              aspectRatio: (v.videoWidth && v.videoHeight) ? (v.videoWidth / v.videoHeight) : 0.5625
-            };
+      const previewBox = document.getElementById('postMediaPreviewBox');
+      const statusLabel = document.getElementById('postMediaStatusLabel');
+
+      if (file.type.startsWith('video/')) {
+        if (file.size > 4.5 * 1024 * 1024) {
+          showToast('Video must be under 4.5MB for fast feed playback.', 'error');
+          e.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const rawUrl = ev.target.result;
+          const probeVid = document.createElement('video');
+          probeVid.preload = 'metadata';
+          probeVid.onloadedmetadata = function() {
+            const w = probeVid.videoWidth || 16;
+            const h = probeVid.videoHeight || 9;
+            const ratio = w / h;
+            pendingPostMedia = { type: 'video', url: rawUrl, aspectRatio: ratio };
+            const formatTag = ratio >= 0.88 ? 'Widescreen / Square Video' : 'Vertical Short Video';
+            statusLabel.innerText = `${formatTag} ready: ${file.name}`;
+            previewBox.innerHTML = `<video src="${rawUrl}" controls muted class="max-h-48 w-full object-contain rounded-xl"></video>`;
+            previewBox.classList.remove('hidden');
           };
-        } else {
+          probeVid.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      } else if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(ev) {
           const img = new Image();
           img.onload = function() {
-            const encoded = encodeHighQualityWebP(img, 1440, 0.88, false);
-            previewBox.innerHTML = `<img src="${encoded.dataUrl}" class="max-h-48 rounded-xl object-contain">`;
-            pendingPostMedia = {
-              mediaType: 'image',
-              mediaUrl: encoded.dataUrl,
-              aspectRatio: encoded.width / encoded.height
-            };
+            const encoded = encodeHighQualityWebP(img, 1280, 0.86, false);
+            const dataUrl = encoded.dataUrl;
+            const ratio = encoded.width / encoded.height;
+            pendingPostMedia = { type: 'image', url: dataUrl, aspectRatio: ratio };
+            const formatTag = ratio >= 0.88 ? 'Widescreen / Square Photo' : 'Vertical Photo';
+            statusLabel.innerText = `${formatTag} (HD WebP) ready: ${file.name}`;
+            previewBox.innerHTML = `<img src="${dataUrl}" class="max-h-48 w-full object-contain rounded-xl">`;
+            previewBox.classList.remove('hidden');
           };
           img.src = ev.target.result;
-        }
-      };
-      reader.readAsDataURL(file);
+        };
+        reader.readAsDataURL(file);
+      }
     }
 
     async function submitNewSocialPost(e) {
       e.preventDefault();
-      if (!pendingPostMedia || !currentUser) {
-        showToast('Please choose a photo or video first.', 'error');
+      if (!pendingPostMedia) {
+        showToast('Please select a photo or video first.', 'error');
         return;
       }
-      const rawCaption = (document.getElementById('postCaptionInput').value || '').trim();
+      const rawCaption = document.getElementById('postCaptionInput').value.trim();
       const modCheck = checkAutoModeration(rawCaption);
       if (modCheck.blocked && !isAdminUser(currentUser)) {
-        showToast('Caption link blocked by Auto-Moderation.', 'error');
-        recordAdminLog('AUTO_MOD_BLOCK', currentUser.username_lower, `Blocked post caption link "${modCheck.matched}"`);
+        showToast('Caption blocked by Auto-Moderation.', 'error');
         return;
       }
-      const caption = isAdminUser(currentUser) ? rawCaption : modCheck.sanitized;
+      const cleanCaption = isAdminUser(currentUser) ? rawCaption : modCheck.sanitized;
+
+      const btn = document.getElementById('publishPostBtn');
+      btn.disabled = true;
+      btn.innerText = 'Publishing...';
 
       const newPost = {
         id: 'post_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         author_lower: currentUser.username_lower,
-        mediaType: pendingPostMedia.mediaType,
-        mediaUrl: pendingPostMedia.mediaUrl,
-        aspectRatio: pendingPostMedia.aspectRatio,
-        caption,
+        mediaType: pendingPostMedia.type,
+        mediaUrl: pendingPostMedia.url,
+        aspectRatio: pendingPostMedia.aspectRatio || 0.5625,
+        caption: cleanCaption,
         likes: [],
         favorites: [],
         comments: [],
         createdAt: Date.now()
       };
 
+      algorithmPostOrder.unshift(newPost.id);
       await broadcastSocialEvent('NEW_POST', { post: newPost });
+      btn.disabled = false;
+      btn.innerText = 'Publish to Feed';
       closeCreatePostModal();
-      showToast('Clip published!', 'success');
+      showToast('Clip published to your feed!', 'success');
       if (activeTab === 'feed') renderSocialFeed();
       if (activeTab === 'profile') renderProfileTab();
     }
@@ -4207,45 +4286,42 @@
     async function togglePostReaction(postId, kind) {
       const post = socialState.posts.find(p => p.id === postId);
       if (!post || !currentUser) return;
-      const list = kind === 'like' ? (post.likes || []) : (post.favorites || []);
-      const nextActive = !list.includes(currentUser.username_lower);
+      const arrKey = kind === 'favorite' ? 'favorites' : 'likes';
+      const active = !(post[arrKey] || []).includes(currentUser.username_lower);
       await broadcastSocialEvent('POST_REACT', {
         postId,
         kind,
         user: currentUser.username_lower,
-        active: nextActive
+        active
       });
       if (activeTab === 'feed') renderSocialFeed();
       if (activeTab === 'profile') renderProfileTab();
-      if (activeModalPostId === postId) renderPostDetailModalContent();
+      if (activeModalPostId === postId) renderPostDetailModalContent(postId);
+    }
+
+    function shareSocialPost(postId, authorLower) {
+      const shareText = `Check out @${authorLower}'s clip on Eclipse!`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).catch(() => {});
+      }
+      showToast('Clip link copied to clipboard!', 'success');
     }
 
     async function deleteSocialPost(postId) {
       await broadcastSocialEvent('DELETE_POST', { postId });
-      if (isAdminUser(currentUser) || isModeratorUser(currentUser)) {
-        recordAdminLog('DELETE_POST', postId, 'Deleted post/video');
-      }
-      closePostDetailModal();
       showToast('Clip deleted.', 'info');
+      if (activeModalPostId === postId) closePostDetailModal();
       if (activeTab === 'feed') renderSocialFeed();
       if (activeTab === 'profile') renderProfileTab();
     }
 
-    function shareSocialPost(postId, authorLower) {
-      const text = `Check out @${authorLower}'s clip on Eclipse!`;
-      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-      showToast('Clip link copied to clipboard!', 'success');
-    }
-
-    // TIKTOK-STYLE COMMENTS & REPLIES
     function openPostDetailModal(postId) {
       activeModalPostId = postId;
       replyingToCommentId = null;
       replyingToUsername = null;
-      document.getElementById('replyingToBar').classList.add('hidden');
-      document.getElementById('postCommentInput').placeholder = 'Add comment...';
-      document.getElementById('commentComposerAvatar').innerHTML = getAvatarIconHtml(currentUser.username, 'w-8 h-8 text-xs');
-      renderPostDetailModalContent();
+      const bar = document.getElementById('replyingToBar');
+      if (bar) bar.classList.add('hidden');
+      renderPostDetailModalContent(postId);
       document.getElementById('postDetailModal').classList.remove('hidden');
     }
 
@@ -4256,14 +4332,14 @@
       document.getElementById('postDetailModal').classList.add('hidden');
     }
 
-    function startCommentReply(commentId, authorLower) {
+    function startCommentReply(commentId, usernameLower) {
       replyingToCommentId = commentId;
-      replyingToUsername = authorLower;
-      document.getElementById('replyingToName').innerText = `@${authorLower}`;
+      replyingToUsername = usernameLower;
+      document.getElementById('replyingToName').innerText = `@${usernameLower}`;
       document.getElementById('replyingToBar').classList.remove('hidden');
-      const input = document.getElementById('postCommentInput');
-      input.placeholder = `Reply to @${authorLower}...`;
-      input.focus();
+      const inp = document.getElementById('postCommentInput');
+      inp.placeholder = `Reply to @${usernameLower}...`;
+      inp.focus();
     }
 
     function cancelCommentReply() {
@@ -4273,132 +4349,158 @@
       document.getElementById('postCommentInput').placeholder = 'Add comment...';
     }
 
-    function toggleRepliesExpand(commentId) {
+    function toggleExpandReplies(commentId) {
       if (expandedCommentReplies.has(commentId)) expandedCommentReplies.delete(commentId);
       else expandedCommentReplies.add(commentId);
-      renderPostDetailModalContent();
+      if (activeModalPostId) renderPostDetailModalContent(activeModalPostId);
     }
 
-    async function toggleCommentLike(commentId) {
-      if (!activeModalPostId || !currentUser) return;
-      const post = socialState.posts.find(p => p.id === activeModalPostId);
-      if (!post || !post.comments) return;
-      const cmt = post.comments.find(c => c.id === commentId);
-      if (!cmt) return;
-      const nextActive = !(cmt.likes || []).includes(currentUser.username_lower);
+    async function toggleCommentLike(postId, commentId) {
+      const post = socialState.posts.find(p => p.id === postId);
+      const cmt = post?.comments?.find(c => c.id === commentId);
+      if (!cmt || !currentUser) return;
+      const active = !(cmt.likes || []).includes(currentUser.username_lower);
       await broadcastSocialEvent('COMMENT_LIKE', {
-        postId: activeModalPostId,
+        postId,
         commentId,
         user: currentUser.username_lower,
-        active: nextActive
+        active
       });
-      renderPostDetailModalContent();
+      if (activeModalPostId === postId) renderPostDetailModalContent(postId);
     }
 
-    function deleteActiveModalPost() {
-      if (activeModalPostId) deleteSocialPost(activeModalPostId);
-    }
-
-    function renderPostDetailModalContent() {
-      const post = socialState.posts.find(p => p.id === activeModalPostId);
-      if (!post) return closePostDetailModal();
+    function renderPostDetailModalContent(postId) {
+      const post = socialState.posts.find(p => p.id === postId);
+      if (!post) {
+        closePostDetailModal();
+        return;
+      }
 
       const authorLower = post.author_lower;
-      const displayName = getUserDisplayName(authorLower);
-      const avatarHtml = getAvatarIconHtml(authorLower, 'w-8 h-8 text-xs');
-
-      const authorInfo = document.getElementById('postModalAuthorInfo');
-      authorInfo.innerHTML = `${avatarHtml}<div><div class="text-xs font-bold text-white">${escapeHTML(displayName)}</div><div class="text-[10px] text-slate-400">@${escapeHTML(authorLower)}</div></div>`;
-      authorInfo.onclick = () => { closePostDetailModal(); openUserProfile(authorLower); };
-
-      const totalCount = (post.comments || []).reduce((acc, c) => acc + 1 + ((c.replies || []).length), 0);
-      document.getElementById('postModalCommentCountHeader').innerText = `${totalCount} ${totalCount === 1 ? 'comment' : 'comments'}`;
+      const authorEl = document.getElementById('postModalAuthorInfo');
+      authorEl.onclick = () => { closePostDetailModal(); openUserProfile(authorLower); };
+      authorEl.innerHTML = `
+        ${getAvatarIconHtml(authorLower, 'w-9 h-9 text-xs')}
+        <div>
+          <div class="text-xs font-extrabold text-white">${escapeHTML(getUserDisplayName(authorLower))}</div>
+          <div class="text-[10px] text-slate-400 font-mono">@${escapeHTML(authorLower)}</div>
+        </div>
+      `;
 
       const delBtn = document.getElementById('postModalAdminDeleteBtn');
       if (isAdminUser(currentUser) || isModeratorUser(currentUser) || authorLower === currentUser.username_lower) delBtn.classList.remove('hidden');
       else delBtn.classList.add('hidden');
 
-      const mediaContainer = document.getElementById('postModalMediaContainer');
-      mediaContainer.innerHTML = post.mediaType === 'video'
-        ? `<video src="${post.mediaUrl}" controls autoplay playsinline class="max-h-56 w-full object-contain"></video>`
-        : `<img src="${post.mediaUrl}" alt="Post" class="max-h-56 w-full object-contain">`;
+      const mediaBox = document.getElementById('postModalMediaContainer');
+      if (post.mediaType === 'video') {
+        mediaBox.innerHTML = `<video src="${post.mediaUrl}" controls autoplay loop playsinline class="max-h-56 w-full object-contain"></video>`;
+      } else {
+        mediaBox.innerHTML = `<img src="${post.mediaUrl}" alt="Post" class="max-h-56 w-full object-contain">`;
+      }
 
       document.getElementById('postModalCaption').innerText = post.caption || '';
 
       const liked = (post.likes || []).includes(currentUser.username_lower);
       const favorited = (post.favorites || []).includes(currentUser.username_lower);
-
       document.getElementById('postModalActionsBar').innerHTML = `
-        <button onclick="togglePostReaction('${post.id}', 'like')" class="flex items-center gap-1 font-bold ${liked ? 'text-rose-500' : 'text-slate-300 hover:text-white'}">
-          <i class="${liked ? 'fa-solid animate-pop' : 'fa-regular'} fa-heart text-sm"></i> ${(post.likes || []).length}
+        <button onclick="togglePostReaction('${post.id}', 'like')" class="flex items-center gap-1.5 font-extrabold ${liked ? 'text-rose-500' : 'text-slate-300 hover:text-white'}">
+          <i class="fa-solid fa-heart text-base"></i> ${(post.likes || []).length}
         </button>
-        <button onclick="togglePostReaction('${post.id}', 'favorite')" class="flex items-center gap-1 font-bold ${favorited ? 'text-amber-400' : 'text-slate-300 hover:text-white'}">
-          <i class="${favorited ? 'fa-solid animate-pop' : 'fa-regular'} fa-bookmark text-sm"></i> ${(post.favorites || []).length}
+        <button onclick="togglePostReaction('${post.id}', 'favorite')" class="flex items-center gap-1.5 font-extrabold ${favorited ? 'text-amber-400' : 'text-slate-300 hover:text-white'}">
+          <i class="fa-solid fa-bookmark text-base"></i> ${(post.favorites || []).length}
         </button>
       `;
 
-      const commentsList = document.getElementById('postModalCommentsList');
       const comments = post.comments || [];
+      const totalCount = comments.reduce((acc, c) => acc + 1 + ((c.replies || []).length), 0);
+      document.getElementById('postModalCommentCountHeader').innerText = `${totalCount} ${totalCount === 1 ? 'comment' : 'comments'}`;
+
+      const composerAv = document.getElementById('commentComposerAvatar');
+      if (composerAv && currentUser) {
+        composerAv.innerHTML = getAvatarIconHtml(currentUser.username_lower, 'w-8 h-8 text-xs');
+      }
+
+      const commentsList = document.getElementById('postModalCommentsList');
       if (comments.length === 0) {
-        commentsList.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">No comments yet. Start the conversation!</p>`;
+        commentsList.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">No comments yet. Be the first to comment!</p>`;
       } else {
         commentsList.innerHTML = comments.map(c => {
-          const cLiked = (c.likes || []).includes(currentUser.username_lower);
-          const cLikeCount = (c.likes || []).length;
-          const isCreator = c.author_lower === authorLower;
+          const cUser = (c.user || '').toLowerCase();
+          const cLikes = c.likes || [];
+          const cLiked = currentUser && cLikes.includes(currentUser.username_lower);
+          const isCreator = cUser === authorLower;
           const replies = c.replies || [];
           const isExpanded = expandedCommentReplies.has(c.id);
 
-          const repliesHtml = replies.length > 0 ? `
-            <div class="mt-2 pl-3 border-l border-white/10 space-y-2">
-              ${isExpanded ? replies.map(r => `
-                <div class="flex items-start gap-2 animate-fade-in">
-                  <button type="button" onclick="closePostDetailModal(); openUserProfile('${escapeHTML(r.author_lower)}')" class="shrink-0 mt-0.5">
-                    ${getAvatarIconHtml(r.author_lower, 'w-6 h-6 text-[10px]')}
+          let repliesHtml = '';
+          if (replies.length > 0) {
+            if (!isExpanded) {
+              repliesHtml = `
+                <button type="button" onclick="toggleExpandReplies('${c.id}')" class="mt-2 flex items-center gap-2 text-[11px] font-bold text-slate-400 hover:text-slate-200">
+                  <span class="w-5 h-[1px] bg-slate-600"></span>
+                  <span>View ${replies.length} ${replies.length === 1 ? 'reply' : 'replies'}</span>
+                  <i class="fa-solid fa-chevron-down text-[9px]"></i>
+                </button>
+              `;
+            } else {
+              repliesHtml = `
+                <div class="mt-2.5 pl-3 border-l border-white/15 space-y-2.5">
+                  ${replies.map(r => {
+                    const rUser = (r.user || '').toLowerCase();
+                    return `
+                      <div class="flex items-start gap-2">
+                        <button type="button" onclick="closePostDetailModal(); openUserProfile('${escapeHTML(rUser)}')" class="shrink-0 mt-0.5">
+                          ${getAvatarIconHtml(rUser, 'w-6 h-6 text-[10px]')}
+                        </button>
+                        <div class="flex-1 min-w-0">
+                          <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-bold text-slate-300">${escapeHTML(getUserDisplayName(rUser))}</span>
+                            ${rUser === authorLower ? '<span class="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-400 text-[9px] font-extrabold">Creator</span>' : ''}
+                            <span class="text-[10px] text-slate-500">${formatTime(r.ts)}</span>
+                          </div>
+                          <p class="text-xs text-slate-200 break-words mt-0.5">${escapeHTML(r.text)}</p>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                  <button type="button" onclick="toggleExpandReplies('${c.id}')" class="text-[11px] font-bold text-slate-400 hover:text-slate-200">
+                    Hide replies <i class="fa-solid fa-chevron-up text-[9px]"></i>
                   </button>
-                  <div class="flex-1 min-w-0">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <button type="button" onclick="closePostDetailModal(); openUserProfile('${escapeHTML(r.author_lower)}')" class="text-[11px] font-bold text-slate-300 hover:underline">${escapeHTML(getUserDisplayName(r.author_lower))}</button>
-                      ${r.author_lower === authorLower ? `<span class="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-400 text-[9px] font-extrabold">Creator</span>` : ''}
-                      <span class="text-[9px] text-slate-500">${formatTime(r.createdAt)}</span>
-                    </div>
-                    <p class="text-xs text-slate-200 break-words mt-0.5">${escapeHTML(r.text)}</p>
-                  </div>
                 </div>
-              `).join('') : ''}
-              <button type="button" onclick="toggleRepliesExpand('${c.id}')" class="text-[11px] font-bold text-slate-400 hover:text-white flex items-center gap-1.5">
-                <span class="w-4 h-[1px] bg-slate-600 inline-block"></span>
-                ${isExpanded ? 'Hide replies' : `View ${replies.length} ${replies.length === 1 ? 'reply' : 'replies'}`}
-                <i class="fa-solid fa-chevron-${isExpanded ? 'up' : 'down'} text-[9px]"></i>
-              </button>
-            </div>
-          ` : '';
+              `;
+            }
+          }
 
           return `
-            <div class="flex items-start gap-2.5 animate-fade-in">
-              <button type="button" onclick="closePostDetailModal(); openUserProfile('${escapeHTML(c.author_lower)}')" class="shrink-0 mt-0.5">
-                ${getAvatarIconHtml(c.author_lower, 'w-8 h-8 text-xs')}
+            <div class="flex items-start gap-2.5">
+              <button type="button" onclick="closePostDetailModal(); openUserProfile('${escapeHTML(cUser)}')" class="shrink-0 mt-0.5">
+                ${getAvatarIconHtml(cUser, 'w-8 h-8 text-xs')}
               </button>
               <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <button type="button" onclick="closePostDetailModal(); openUserProfile('${escapeHTML(c.author_lower)}')" class="text-[11px] font-bold text-slate-300 hover:underline">${escapeHTML(getUserDisplayName(c.author_lower))}</button>
-                  ${isCreator ? `<span class="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-400 text-[9px] font-extrabold">Creator</span>` : ''}
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-slate-300">${escapeHTML(getUserDisplayName(cUser))}</span>
+                  ${isCreator ? '<span class="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-400 text-[9px] font-extrabold">Creator</span>' : ''}
                 </div>
                 <p class="text-xs sm:text-[13px] text-white break-words mt-0.5 leading-snug">${escapeHTML(c.text)}</p>
-                <div class="flex items-center gap-4 mt-1 text-[10px] text-slate-400 font-semibold">
-                  <span>${formatTime(c.createdAt)}</span>
-                  <button type="button" onclick="startCommentReply('${c.id}', '${escapeHTML(c.author_lower)}')" class="hover:text-white font-bold">Reply</button>
+                <div class="flex items-center gap-4 mt-1 text-[11px] text-slate-400 font-semibold">
+                  <span>${formatTime(c.ts)}</span>
+                  <button type="button" onclick="startCommentReply('${c.id}', '${escapeHTML(cUser)}')" class="hover:text-white">Reply</button>
                 </div>
                 ${repliesHtml}
               </div>
-              <button type="button" onclick="toggleCommentLike('${c.id}')" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-rose-400 shrink-0 pt-1">
-                <i class="${cLiked ? 'fa-solid text-rose-500 animate-pop' : 'fa-regular'} fa-heart text-xs"></i>
-                <span class="text-[10px] font-bold">${cLikeCount > 0 ? cLikeCount : ''}</span>
+              <button type="button" onclick="toggleCommentLike('${post.id}', '${c.id}')" class="flex flex-col items-center gap-0.5 pt-1 text-slate-400 hover:text-rose-400 shrink-0">
+                <i class="${cLiked ? 'fa-solid text-rose-500' : 'fa-regular'} fa-heart text-xs"></i>
+                <span class="text-[10px] font-bold">${cLikes.length || ''}</span>
               </button>
             </div>
           `;
         }).join('');
       }
+    }
+
+    async function deleteActiveModalPost() {
+      if (!activeModalPostId) return;
+      await deleteSocialPost(activeModalPostId);
     }
 
     async function submitPostComment(e) {
@@ -4410,22 +4512,22 @@
 
       const modCheck = checkAutoModeration(rawText);
       if (modCheck.blocked && !isAdminUser(currentUser)) {
-        showToast('Comment link blocked by Auto-Moderation.', 'error');
+        showToast('Comment blocked by Auto-Moderation.', 'error');
         return;
       }
-      const text = isAdminUser(currentUser) ? rawText : modCheck.sanitized;
+      const cleanText = isAdminUser(currentUser) ? rawText : modCheck.sanitized;
 
       input.value = '';
       if (replyingToCommentId) {
         const targetCommentId = replyingToCommentId;
-        const replyObj = {
-          id: 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-          author_lower: currentUser.username_lower,
-          text,
-          createdAt: Date.now()
-        };
         expandedCommentReplies.add(targetCommentId);
         cancelCommentReply();
+        const replyObj = {
+          id: 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          user: currentUser.username_lower,
+          text: cleanText,
+          ts: Date.now()
+        };
         await broadcastSocialEvent('COMMENT_REPLY', {
           postId: activeModalPostId,
           commentId: targetCommentId,
@@ -4434,263 +4536,285 @@
       } else {
         const commentObj = {
           id: 'cmt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-          author_lower: currentUser.username_lower,
-          text,
+          user: currentUser.username_lower,
+          text: cleanText,
           likes: [],
           replies: [],
-          createdAt: Date.now()
+          ts: Date.now()
         };
         await broadcastSocialEvent('POST_COMMENT', {
           postId: activeModalPostId,
           comment: commentObj
         });
       }
-      renderPostDetailModalContent();
+
+      renderPostDetailModalContent(activeModalPostId);
       if (activeTab === 'feed') renderSocialFeed();
     }
 
     // DIRECT MESSAGES & GROUP CHATS
-    function renderDMSidebar(forceRefresh = false) {
+    function openCreateGroupModal() {
+      document.getElementById('groupNameInput').value = '';
+      document.getElementById('groupMembersInput').value = '';
+      document.getElementById('createGroupModal').classList.remove('hidden');
+    }
+
+    function closeCreateGroupModal() {
+      document.getElementById('createGroupModal').classList.add('hidden');
+    }
+
+    async function createGroupChat(e) {
+      e.preventDefault();
+      const name = document.getElementById('groupNameInput').value.trim();
+      const rawMembers = document.getElementById('groupMembersInput').value;
+      const memberList = rawMembers
+        .split(',')
+        .map(m => m.trim().toLowerCase().replace(/^@/, ''))
+        .filter(Boolean);
+
+      if (!memberList.includes(currentUser.username_lower)) {
+        memberList.push(currentUser.username_lower);
+      }
+      const uniqueMembers = Array.from(new Set(memberList));
+      if (!name || uniqueMembers.length < 2) {
+        showToast('Enter a group name and at least one other member.', 'error');
+        return;
+      }
+
+      const groupObj = {
+        id: 'grp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        members: uniqueMembers,
+        creator: currentUser.username_lower,
+        createdAt: Date.now()
+      };
+
+      await broadcastSocialEvent('CREATE_GROUP', { group: groupObj });
+      closeCreateGroupModal();
+      showToast(`Group "${name}" created!`, 'success');
+      renderDMSidebar(true);
+      selectConversation(groupObj.id, 'group', groupObj.name);
+    }
+
+    async function renderDMSidebar(forceRebuild = false) {
       if (!currentUser) return;
       const me = currentUser.username_lower;
 
-      const myGroups = groupsCache.filter(g => Array.isArray(g.members) && g.members.includes(me));
-      const friendSet = new Set();
-      friendshipsCache.filter(f => f.status === 'accepted').forEach(f => {
-        const partner = f.user_a === me ? f.user_b : f.user_a;
-        if (partner) friendSet.add(partner);
-      });
-
-      const dmPartnerMeta = new Map();
-      recentDMsCache.forEach(m => {
-        const s = (m.sender_username || '').toLowerCase();
-        const r = (m.receiver_username || '').toLowerCase();
-        if (r.startsWith('group_')) return;
-        let partner = null;
-        if (s === me) partner = r;
-        else if (r === me) partner = s;
-        if (partner && !dmPartnerMeta.has(partner)) {
-          dmPartnerMeta.set(partner, {
-            preview: getPlainMessagePreview(m.content),
-            ts: m.created_at
-          });
-        }
-      });
-
-      dmPartnerMeta.forEach((_, partner) => friendSet.add(partner));
-
-      const signature = JSON.stringify({
-        groups: myGroups.map(g => g.id + ':' + g.name),
-        friends: Array.from(friendSet).sort(),
-        previews: Array.from(dmPartnerMeta.entries()),
-        active: activeChatId
-      });
-
-      const listEl = document.getElementById('dmConversationList');
-      if (!listEl) return;
-      if (!forceRefresh && signature === lastSidebarSignature && listEl.children.length > 0) return;
-      lastSidebarSignature = signature;
-
-      let html = '';
-
-      myGroups.forEach(grp => {
-        const isActive = activeChatId === grp.id;
-        html += `
-          <div onclick="openGroupConversation('${grp.id}')" class="p-3.5 flex items-center gap-3 cursor-pointer transition-colors ${isActive ? 'bg-eclipse-600/20 border-l-4 border-eclipse-500' : 'hover:bg-darkCard/60'}">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-users text-sm"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-xs font-extrabold text-white truncate">${escapeHTML(grp.name)}</span>
-                <span class="text-[10px] text-emerald-400 font-bold shrink-0">${grp.members.length} members</span>
-              </div>
-              <p class="text-[11px] text-slate-400 truncate mt-0.5">Group Chat</p>
-            </div>
-          </div>
-        `;
-      });
-
-      const partners = Array.from(friendSet).sort((a, b) => {
-        const tA = dmPartnerMeta.get(a)?.ts ? new Date(dmPartnerMeta.get(a).ts).getTime() : 0;
-        const tB = dmPartnerMeta.get(b)?.ts ? new Date(dmPartnerMeta.get(b).ts).getTime() : 0;
-        return tB - tA;
-      });
-
-      partners.forEach(partner => {
-        const isActive = activeChatId === partner;
-        const meta = dmPartnerMeta.get(partner);
-        const displayName = getUserDisplayName(partner);
-        html += `
-          <div onclick="openDMConversation('${escapeHTML(partner)}')" class="p-3.5 flex items-center gap-3 cursor-pointer transition-colors ${isActive ? 'bg-eclipse-600/20 border-l-4 border-eclipse-500' : 'hover:bg-darkCard/60'}">
-            ${getAvatarIconHtml(partner, 'w-10 h-10 text-xs')}
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-xs font-extrabold text-white truncate">${escapeHTML(displayName)}</span>
-                ${meta?.ts ? `<span class="text-[10px] text-slate-500 shrink-0">${formatSidebarTime(meta.ts)}</span>` : ''}
-              </div>
-              <p class="text-[11px] text-slate-400 truncate mt-0.5">${meta?.preview ? escapeHTML(meta.preview) : `@${escapeHTML(partner)} • Tap to message`}</p>
-            </div>
-          </div>
-        `;
-      });
-
-      if (!html) {
-        html = `<div class="p-8 text-center text-xs text-slate-500">No conversations yet. Add a friend or tap "+ Group"!</div>`;
+      if (!forceRebuild && friendshipsCache.length > 0) {
+        paintDMSidebarFromCache();
       }
 
-      listEl.innerHTML = html;
+      await refreshFriendshipsAndDMsCache();
+      paintDMSidebarFromCache(forceRebuild);
     }
 
-    function openDMConversation(partnerLower) {
-      activeChatId = partnerLower.toLowerCase();
-      activeChatType = 'dm';
-      renderedDMIds.clear();
+    function paintDMSidebarFromCache(forceRebuild = false) {
+      if (!currentUser) return;
+      const me = currentUser.username_lower;
+      const friendSet = new Set();
+      (friendshipsCache || []).filter(f => f.status === 'accepted').forEach(f => {
+        const other = f.user_a === me ? f.user_b : f.user_a;
+        if (other) friendSet.add(other);
+      });
+
+      const myGroups = groupsCache.filter(g => (g.members || []).includes(me));
+
+      const dmItems = Array.from(friendSet).map(fUser => {
+        const related = recentDMsCache.filter(m =>
+          (m.sender_username === me && m.receiver_username === fUser) ||
+          (m.sender_username === fUser && m.receiver_username === me)
+        );
+        const lastMsg = related[0] || null;
+        return {
+          id: fUser,
+          type: 'dm',
+          title: getUserDisplayName(fUser),
+          subtitle: lastMsg ? getPlainMessagePreview(lastMsg.content) : `@${fUser} • Tap to chat`,
+          time: lastMsg ? formatSidebarTime(lastMsg.created_at) : '',
+          sortTs: lastMsg ? new Date(lastMsg.created_at).getTime() : 0
+        };
+      });
+
+      const grpItems = myGroups.map(g => {
+        const groupChannelId = `group:${g.id}`;
+        const related = recentDMsCache.filter(m => m.receiver_username === groupChannelId);
+        const lastMsg = related[0] || null;
+        return {
+          id: g.id,
+          type: 'group',
+          title: g.name,
+          subtitle: lastMsg
+            ? `${getUserDisplayName(lastMsg.sender_username)}: ${getPlainMessagePreview(lastMsg.content)}`
+            : `${g.members.length} members`,
+          time: lastMsg ? formatSidebarTime(lastMsg.created_at) : '',
+          sortTs: lastMsg ? new Date(lastMsg.created_at).getTime() : (g.createdAt || 0)
+        };
+      });
+
+      const allConversations = [...grpItems, ...dmItems].sort((a, b) => b.sortTs - a.sortTs);
+      const signature = JSON.stringify({ activeChatId, activeChatType, items: allConversations });
+      if (!forceRebuild && signature === lastSidebarSignature) return;
+      lastSidebarSignature = signature;
+
+      const listEl = document.getElementById('dmConversationList');
+      if (allConversations.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-8 px-4">Add friends or tap "+ Group" above to start chatting!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = allConversations.map(item => {
+        const isActive = activeChatId === item.id && activeChatType === item.type;
+        const avatarHtml = item.type === 'group'
+          ? `<div class="w-11 h-11 rounded-full bg-gradient-to-br from-eclipse-500 to-purple-600 text-white font-extrabold flex items-center justify-center shrink-0"><i class="fa-solid fa-users text-sm"></i></div>`
+          : getAvatarIconHtml(item.id, 'w-11 h-11 text-sm');
+
+        return `
+          <button onclick="selectConversation('${escapeHTML(item.id)}', '${item.type}', '${escapeHTML(item.title)}')" class="w-full px-3.5 py-3 flex items-center gap-3 text-left transition-all ${isActive ? 'bg-eclipse-600/20' : 'hover:bg-white/5'}">
+            ${avatarHtml}
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-bold text-white truncate">${escapeHTML(item.title)}</span>
+                <span class="text-[10px] text-slate-400 shrink-0">${escapeHTML(item.time)}</span>
+              </div>
+              <p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHTML(item.subtitle)}</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-[10px] text-slate-600 shrink-0"></i>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectConversation(id, type, title) {
+      activeChatId = id;
+      activeChatType = type;
 
       document.getElementById('dmSidebarPanel').classList.add('hidden', 'sm:flex');
       document.getElementById('dmChatPanel').classList.remove('hidden');
       document.getElementById('dmChatPanel').classList.add('flex');
 
-      document.getElementById('dmActiveAvatar').innerHTML = getAvatarIconHtml(activeChatId, 'w-9 h-9 text-xs');
-      document.getElementById('dmActiveUser').innerText = getUserDisplayName(activeChatId);
-      document.getElementById('dmActiveStatus').innerText = `@${activeChatId}`;
+      document.getElementById('dmActiveUser').innerText = title || id;
+      if (type === 'group') {
+        const grp = groupsCache.find(g => g.id === id);
+        document.getElementById('dmActiveAvatar').innerHTML = `<div class="w-9 h-9 rounded-full bg-gradient-to-br from-eclipse-500 to-purple-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-users"></i></div>`;
+        document.getElementById('dmActiveStatus').innerText = grp ? `${grp.members.length} members: ${grp.members.join(', ')}` : 'Group Chat';
+      } else {
+        document.getElementById('dmActiveAvatar').innerHTML = getAvatarIconHtml(id, 'w-9 h-9 text-xs');
+        document.getElementById('dmActiveStatus').innerText = `@${id}`;
+      }
 
       document.getElementById('dmInput').disabled = false;
       document.getElementById('dmSubmitBtn').disabled = false;
       document.getElementById('dmImageBtn').disabled = false;
       document.getElementById('dmFileBtn').disabled = false;
 
-      renderDMSidebar(true);
-      renderDMMessages(false);
-    }
-
-    function openGroupConversation(groupId) {
-      const grp = groupsCache.find(g => g.id === groupId);
-      if (!grp) return;
-      activeChatId = grp.id;
-      activeChatType = 'group';
       renderedDMIds.clear();
-
-      document.getElementById('dmSidebarPanel').classList.add('hidden', 'sm:flex');
-      document.getElementById('dmChatPanel').classList.remove('hidden');
-      document.getElementById('dmChatPanel').classList.add('flex');
-
-      document.getElementById('dmActiveAvatar').innerHTML = `<div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold flex items-center justify-center text-xs"><i class="fa-solid fa-users"></i></div>`;
-      document.getElementById('dmActiveUser').innerText = grp.name;
-      document.getElementById('dmActiveStatus').innerText = `${grp.members.length} members`;
-
-      document.getElementById('dmInput').disabled = false;
-      document.getElementById('dmSubmitBtn').disabled = false;
-      document.getElementById('dmImageBtn').disabled = false;
-      document.getElementById('dmFileBtn').disabled = false;
-
       renderDMSidebar(true);
-      renderDMMessages(false);
+      renderDirectMessages(false);
     }
 
     function closeMobileDMView() {
       activeChatId = null;
       activeChatType = null;
-      document.getElementById('dmSidebarPanel').classList.remove('hidden');
       document.getElementById('dmChatPanel').classList.add('hidden');
       document.getElementById('dmChatPanel').classList.remove('flex');
+      document.getElementById('dmSidebarPanel').classList.remove('hidden');
       renderDMSidebar(true);
     }
 
     function buildDMMessageNode(msg) {
+      const me = currentUser.username_lower;
+      const isMe = (msg.sender_username || '').toLowerCase() === me;
       const senderLower = (msg.sender_username || '').toLowerCase();
-      const isMe = currentUser && senderLower === currentUser.username_lower;
-      const div = document.createElement('div');
-      div.dataset.dmId = msg.id;
-      div.className = `flex flex-col ${isMe ? 'items-end' : 'items-start'} animate-fade-in`;
+      const isGroup = activeChatType === 'group';
 
-      const showSender = activeChatType === 'group' && !isMe;
-      div.innerHTML = `
-        ${showSender ? `<span class="text-[10px] font-bold text-slate-400 mb-0.5 ml-1">${escapeHTML(getUserDisplayName(senderLower))}</span>` : ''}
-        <div class="px-3.5 py-2.5 text-xs sm:text-sm max-w-[82%] sm:max-w-[70%] ${isMe ? 'bg-eclipse-600 text-white rounded-2xl rounded-tr-sm shadow-md' : 'bg-darkCard border border-darkBorder text-slate-100 rounded-2xl rounded-tl-sm'}">
+      const wrapper = document.createElement('div');
+      wrapper.dataset.dmId = msg.id;
+      wrapper.className = `flex flex-col ${isMe ? 'items-end' : 'items-start'} animate-fade-in`;
+
+      const groupSenderHeader = (isGroup && !isMe)
+        ? `<span class="text-[10px] font-bold text-slate-400 mb-0.5 ml-2">${escapeHTML(getUserDisplayName(senderLower))}</span>`
+        : '';
+
+      const bubbleClass = isMe
+        ? 'bg-gradient-to-br from-[#0A84FF] to-[#007AFF] text-white rounded-[20px] rounded-br-[6px] shadow-md'
+        : 'bg-[#262629] text-slate-100 rounded-[20px] rounded-bl-[6px]';
+
+      wrapper.innerHTML = `
+        ${groupSenderHeader}
+        <div class="px-3.5 py-2.5 text-xs sm:text-sm max-w-[82%] sm:max-w-[70%] ${bubbleClass}">
           ${renderMessageBodyHtml(msg.content)}
         </div>
-        <span class="text-[9px] text-slate-500 mt-0.5 px-1">${formatTime(msg.created_at)}</span>
       `;
-      return div;
+      return wrapper;
     }
 
-    async function renderDMMessages(isBackgroundPoll = false) {
+    async function renderDirectMessages(isBackgroundPoll = false) {
       if (!supabaseClient || !currentUser || !activeChatId) return;
-      try {
-        const me = currentUser.username_lower;
-        let query = supabaseClient
-          .from('direct_messages')
-          .select('id, sender_username, receiver_username, content, created_at')
-          .order('created_at', { ascending: false })
-          .limit(50);
+      const me = currentUser.username_lower;
 
-        if (activeChatType === 'group') {
-          query = query.eq('receiver_username', activeChatId);
-        } else {
-          query = query.or(`and(sender_username.ilike.${me},receiver_username.ilike.${activeChatId}),and(sender_username.ilike.${activeChatId},receiver_username.ilike.${me})`);
-        }
+      let query = supabaseClient
+        .from('direct_messages')
+        .select('id, sender_username, receiver_username, content, created_at')
+        .order('created_at', { ascending: false })
+        .limit(40);
 
-        const { data } = await query;
-        let combinedDMRows = [...(data || [])];
+      if (activeChatType === 'group') {
+        query = query.eq('receiver_username', `group:${activeChatId}`);
+      } else {
+        query = query.or(`and(sender_username.eq.${me},receiver_username.eq.${activeChatId}),and(sender_username.eq.${activeChatId},receiver_username.eq.${me})`);
+      }
 
-        if (legacySupabaseClient && !legacyDbTemporarilyRestricted) {
-          try {
-            let legQuery = legacySupabaseClient
-              .from('direct_messages')
-              .select('id, sender_username, receiver_username, content, created_at')
-              .order('created_at', { ascending: false })
-              .limit(60);
+      const { data: newRows } = await query;
+      let mergedRows = [...(newRows || [])];
 
-            if (activeChatType === 'group') {
-              legQuery = legQuery.eq('receiver_username', activeChatId);
-            } else {
-              legQuery = legQuery.or(`and(sender_username.ilike.${me},receiver_username.ilike.${activeChatId}),and(sender_username.ilike.${activeChatId},receiver_username.ilike.${me})`);
-            }
-
-            const { data: legDMs, error: legErr } = await legQuery;
-            if (legErr) {
-              legacyDbTemporarilyRestricted = true;
-            } else if (legDMs) {
-              legDMs.forEach(ldm => combinedDMRows.push(Object.assign({}, ldm, { id: 'leg_' + ldm.id })));
-            }
-          } catch (e) {
-            legacyDbTemporarilyRestricted = true;
+      if (legacySupabaseClient && !legacyDbTemporarilyRestricted && activeChatType !== 'group') {
+        try {
+          const { data: legRows, error: legErr } = await legacySupabaseClient
+            .from('direct_messages')
+            .select('id, sender_username, receiver_username, content, created_at')
+            .or(`and(sender_username.eq.${me},receiver_username.eq.${activeChatId}),and(sender_username.eq.${activeChatId},receiver_username.eq.${me})`)
+            .order('created_at', { ascending: false })
+            .limit(40);
+          if (legErr) legacyDbTemporarilyRestricted = true;
+          else if (legRows) {
+            legRows.forEach(lr => mergedRows.push(Object.assign({}, lr, { id: 'leg_' + lr.id })));
           }
+        } catch (e) {
+          legacyDbTemporarilyRestricted = true;
         }
+      }
 
-        const messages = combinedDMRows
-          .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
-          .slice(-70);
-        const feed = document.getElementById('dmMessageFeed');
-        if (!feed) return;
-
-        if (messages.length === 0) {
-          feed.innerHTML = `<p class="text-xs text-slate-500 text-center py-10">No messages yet. Say hi!</p>`;
-          return;
+      const feed = document.getElementById('dmMessageFeed');
+      if (mergedRows.length === 0) {
+        if (feed.children.length === 0) {
+          feed.innerHTML = `<p class="empty-dm-placeholder text-xs text-slate-500 text-center py-8">No messages yet. Say hi!</p>`;
         }
+        return;
+      }
 
-        const hasNew = messages.some(m => !renderedDMIds.has(String(m.id)));
-        if (!hasNew && isBackgroundPoll) return;
+      const chronological = [...mergedRows].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
+      feed.querySelectorAll('[data-dm-id^="temp_"]').forEach(el => el.remove());
 
-        const prevScrollTop = feed.scrollTop;
-        feed.innerHTML = '';
-        renderedDMIds.clear();
+      const hasNew = chronological.some(m => !renderedDMIds.has(String(m.id)));
+      if (!hasNew && feed.children.length > 0) return;
 
-        for (let i = messages.length - 1; i >= 0; i--) {
-          const msg = messages[i];
-          const prevMsg = i > 0 ? messages[i - 1] : null;
-          feed.appendChild(buildDMMessageNode(msg));
-          renderedDMIds.add(String(msg.id));
-          if (shouldShowDateSeparator(prevMsg ? prevMsg.created_at : null, msg.created_at)) {
-            feed.appendChild(buildDateSeparatorNode(msg.created_at));
-          }
+      const prevScrollTop = feed.scrollTop;
+      feed.innerHTML = '';
+      renderedDMIds.clear();
+
+      for (let i = chronological.length - 1; i >= 0; i--) {
+        const msg = chronological[i];
+        const prevMsg = i > 0 ? chronological[i - 1] : null;
+        feed.appendChild(buildDMMessageNode(msg));
+        renderedDMIds.add(String(msg.id));
+        if (shouldShowDateSeparator(prevMsg ? prevMsg.created_at : null, msg.created_at)) {
+          feed.appendChild(buildDateSeparatorNode(msg.created_at, i === 0 ? 'Eclipse Message' : ''));
         }
+      }
 
-        if (isBackgroundPoll && Math.abs(prevScrollTop) > 40) {
-          feed.scrollTop = prevScrollTop;
-        }
-      } catch (e) {}
+      if (isBackgroundPoll && Math.abs(prevScrollTop) > 40) {
+        feed.scrollTop = prevScrollTop;
+      }
     }
 
     async function sendDirectMessage(e) {
@@ -4719,147 +4843,66 @@
         showToast('Link blocked by Auto-Moderation.', 'error');
         return;
       }
-      const cleanText = isAdminUser(currentUser) ? rawText : modCheck.sanitized;
+      let cleanText = isAdminUser(currentUser) ? rawText : modCheck.sanitized;
+
+      const clownUntil = (socialState.clownModeUntil || {})[currentUser.username_lower] || 0;
+      if (cleanText && Date.now() < clownUntil && !isAdminUser(currentUser)) {
+        const clownWords = cleanText.split(' ').map(w => Math.random() > 0.5 ? w.toUpperCase() : w.toLowerCase()).join(' ');
+        cleanText = `🤡 HONK HONK! ${clownWords} 🎈🎪`;
+      }
 
       const payload = encodeMessagePayload(cleanText, pendingDMAttachment);
       clearChatImage('dm');
       input.value = '';
 
+      const receiverField = activeChatType === 'group' ? `group:${activeChatId}` : activeChatId;
+      const feed = document.getElementById('dmMessageFeed');
+      const placeholder = feed.querySelector('.empty-dm-placeholder');
+      if (placeholder) placeholder.remove();
+
+      const tempId = 'temp_' + Date.now();
+      feed.insertBefore(buildDMMessageNode({
+        id: tempId,
+        sender_username: currentUser.username_lower,
+        receiver_username: receiverField,
+        content: payload,
+        created_at: new Date().toISOString()
+      }), feed.firstChild);
+      renderedDMIds.add(tempId);
+      feed.scrollTop = 0;
+
       await supabaseClient.from('direct_messages').insert([{
-        sender_username: currentUser.username,
-        receiver_username: activeChatId,
+        sender_username: currentUser.username_lower,
+        receiver_username: receiverField,
         content: payload
       }]);
 
-      await refreshFriendshipsAndDMsCache();
+      renderDirectMessages(true);
       renderDMSidebar(true);
-      renderDMMessages(false);
-    }
-
-    function openCreateGroupModal() {
-      document.getElementById('groupNameInput').value = '';
-      document.getElementById('groupMembersInput').value = '';
-      document.getElementById('createGroupModal').classList.remove('hidden');
-    }
-
-    function closeCreateGroupModal() {
-      document.getElementById('createGroupModal').classList.add('hidden');
-    }
-
-    async function createGroupChat(e) {
-      e.preventDefault();
-      const name = document.getElementById('groupNameInput').value.trim();
-      const rawMembers = document.getElementById('groupMembersInput').value
-        .split(',')
-        .map(s => s.trim().toLowerCase().replace(/^@/, ''))
-        .filter(Boolean);
-
-      const memberSet = new Set([currentUser.username_lower, ...rawMembers]);
-      if (!name || memberSet.size < 2) {
-        showToast('Enter a group name and at least 1 other username.', 'error');
-        return;
-      }
-
-      const groupObj = {
-        id: 'group_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        name,
-        members: Array.from(memberSet),
-        createdBy: currentUser.username_lower
-      };
-
-      await broadcastSocialEvent('CREATE_GROUP', { group: groupObj });
-      closeCreateGroupModal();
-      showToast(`Group "${name}" created!`, 'success');
-      openGroupConversation(groupObj.id);
     }
 
     // FRIENDS DIRECTORY & REQUESTS
-    async function renderFriendsTab() {
-      await refreshFriendshipsAndDMsCache();
-      if (!currentUser) return;
-      const me = currentUser.username_lower;
-
-      const incoming = friendshipsCache.filter(f => f.status === 'pending' && f.user_b === me);
-      const accepted = friendshipsCache.filter(f => f.status === 'accepted');
-
-      document.getElementById('requestsCountBadge').innerText = incoming.length;
-      document.getElementById('friendsCountBadge').innerText = accepted.length;
-
-      const reqList = document.getElementById('friendRequestsList');
-      if (incoming.length === 0) {
-        reqList.innerHTML = `<p class="text-xs text-slate-500">No incoming friend requests.</p>`;
-      } else {
-        reqList.innerHTML = incoming.map(req => {
-          const sender = req.user_a;
-          return `
-            <div class="flex items-center justify-between gap-2 bg-eclipse-950/90 border border-darkBorder p-3 rounded-2xl">
-              <div class="flex items-center gap-2.5 cursor-pointer" onclick="openUserProfile('${escapeHTML(sender)}')">
-                ${getAvatarIconHtml(sender, 'w-9 h-9 text-xs')}
-                <div>
-                  <div class="text-xs font-extrabold text-white">${escapeHTML(getUserDisplayName(sender))}</div>
-                  <div class="text-[10px] text-slate-400 font-mono">@${escapeHTML(sender)}</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button onclick="respondFriendRequest('${req.id}', 'accepted')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs">Accept</button>
-                <button onclick="respondFriendRequest('${req.id}', 'declined')" class="px-3 py-1.5 bg-darkCard hover:bg-red-500/20 text-slate-300 hover:text-red-300 font-bold rounded-xl text-xs">Decline</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      const fList = document.getElementById('friendsHorizontalList');
-      if (accepted.length === 0) {
-        fList.innerHTML = `<p class="text-xs text-slate-500">No friends added yet.</p>`;
-      } else {
-        fList.innerHTML = accepted.map(f => {
-          const partner = f.user_a === me ? f.user_b : f.user_a;
-          return `
-            <div class="flex items-center justify-between gap-2 bg-eclipse-950/90 border border-darkBorder p-3 rounded-2xl">
-              <div class="flex items-center gap-2.5 cursor-pointer" onclick="openUserProfile('${escapeHTML(partner)}')">
-                ${getAvatarIconHtml(partner, 'w-10 h-10 text-xs')}
-                <div>
-                  <div class="text-xs font-extrabold text-white">${escapeHTML(getUserDisplayName(partner))}</div>
-                  <div class="text-[10px] text-slate-400 font-mono">@${escapeHTML(partner)}</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button onclick="startDMFromFriend('${escapeHTML(partner)}')" class="px-3.5 py-1.5 bg-eclipse-600 hover:bg-eclipse-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5">
-                  <i class="fa-solid fa-paper-plane"></i> Message
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
-    function startDMFromFriend(partnerLower) {
-      switchMainTab('dms');
-      openDMConversation(partnerLower);
-    }
-
     async function sendFriendRequestByInput(e) {
       e.preventDefault();
-      const raw = document.getElementById('friendSearchInput').value.trim().toLowerCase().replace(/^@/, '');
-      document.getElementById('friendSearchInput').value = '';
-      if (!raw) return;
-      await sendFriendRequestToUser(raw);
+      const input = document.getElementById('friendSearchInput');
+      const target = input.value.trim().toLowerCase().replace(/^@/, '');
+      if (!target) return;
+      input.value = '';
+      await sendFriendRequestToUser(target);
     }
 
     async function sendFriendRequestToUser(targetLower) {
       if (!supabaseClient || !currentUser) return;
       const me = currentUser.username_lower;
       if (targetLower === me) {
-        showToast('You cannot add yourself.', 'error');
+        showToast('You cannot add yourself as a friend.', 'error');
         return;
       }
 
       const { data: targetUser } = await supabaseClient
         .from('users')
-        .select('id, username_lower')
-        .ilike('username_lower', targetLower)
+        .select('username_lower')
+        .eq('username_lower', targetLower)
         .maybeSingle();
 
       if (!targetUser) {
@@ -4885,257 +4928,335 @@
       }]);
 
       showToast(`Friend request sent to @${targetLower}!`, 'success');
-      await refreshFriendshipsAndDMsCache();
       if (activeTab === 'friends') renderFriendsTab();
       if (activeTab === 'profile') renderProfileTab();
     }
 
-    async function respondFriendRequest(friendshipId, status) {
+    async function respondToFriendRequest(id, accept) {
       if (!supabaseClient) return;
-      if (String(friendshipId).startsWith('leg_')) {
-        showToast('Legacy friend request cannot be modified.', 'info');
-        return;
-      }
-      if (status === 'accepted') {
-        await supabaseClient.from('friendships').update({ status: 'accepted' }).eq('id', friendshipId);
+      if (accept) {
+        await supabaseClient.from('friendships').update({ status: 'accepted' }).eq('id', id);
         showToast('Friend request accepted!', 'success');
       } else {
-        await supabaseClient.from('friendships').delete().eq('id', friendshipId);
+        await supabaseClient.from('friendships').delete().eq('id', id);
         showToast('Friend request declined.', 'info');
       }
-      await refreshFriendshipsAndDMsCache();
       renderFriendsTab();
     }
 
-    // SUPPORT TICKETS (WITH REPLIES), MODERATOR PANEL, & ADMIN PANEL
+    function startDMFromFriend(friendLower) {
+      switchMainTab('dms');
+      selectConversation(friendLower, 'dm', getUserDisplayName(friendLower));
+    }
+
+    async function renderFriendsTab() {
+      if (!currentUser) return;
+      const me = currentUser.username_lower;
+
+      const paintFriendsUI = (list) => {
+        const incoming = (list || []).filter(f => f.status === 'pending' && f.user_b === me);
+        const accepted = (list || []).filter(f => f.status === 'accepted');
+
+        document.getElementById('requestsCountBadge').innerText = incoming.length;
+        document.getElementById('friendsCountBadge').innerText = accepted.length;
+
+        const reqContainer = document.getElementById('friendRequestsList');
+        if (incoming.length === 0) {
+          reqContainer.innerHTML = `<p class="text-xs text-slate-500">No incoming friend requests.</p>`;
+        } else {
+          reqContainer.innerHTML = incoming.map(req => `
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-eclipse-950/90 border border-darkBorder">
+              <button type="button" onclick="openUserProfile('${escapeHTML(req.user_a)}')" class="flex items-center gap-2.5 text-left">
+                ${getAvatarIconHtml(req.user_a, 'w-9 h-9 text-xs')}
+                <div>
+                  <div class="text-xs font-extrabold text-white">${escapeHTML(getUserDisplayName(req.user_a))}</div>
+                  <div class="text-[10px] text-slate-400 font-mono">@${escapeHTML(req.user_a)}</div>
+                </div>
+              </button>
+              <div class="flex items-center gap-2">
+                <button onclick="respondToFriendRequest('${req.id}', true)" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold">Accept</button>
+                <button onclick="respondToFriendRequest('${req.id}', false)" class="px-3 py-1.5 bg-darkCard hover:bg-red-500/20 text-slate-300 hover:text-red-400 border border-darkBorder rounded-xl text-xs font-bold">Decline</button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const friendsContainer = document.getElementById('friendsHorizontalList');
+        if (accepted.length === 0) {
+          friendsContainer.innerHTML = `<p class="text-xs text-slate-500">No friends yet. Add someone by username above!</p>`;
+        } else {
+          friendsContainer.innerHTML = accepted.map(f => {
+            const friendUser = f.user_a === me ? f.user_b : f.user_a;
+            return `
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-eclipse-950/90 border border-darkBorder hover:border-eclipse-500/40 transition-all">
+                <button type="button" onclick="openUserProfile('${escapeHTML(friendUser)}')" class="flex items-center gap-3 text-left">
+                  ${getAvatarIconHtml(friendUser, 'w-10 h-10 text-xs')}
+                  <div>
+                    <div class="text-xs sm:text-sm font-extrabold text-white">${escapeHTML(getUserDisplayName(friendUser))}</div>
+                    <div class="text-[11px] text-slate-400 font-mono">@${escapeHTML(friendUser)}</div>
+                  </div>
+                </button>
+                <div class="flex items-center gap-2">
+                  <button onclick="openUserProfile('${escapeHTML(friendUser)}')" class="px-3 py-1.5 bg-darkCard hover:bg-slate-800 border border-darkBorder text-slate-200 rounded-xl text-xs font-bold">Profile</button>
+                  <button onclick="startDMFromFriend('${escapeHTML(friendUser)}')" class="px-3.5 py-1.5 bg-eclipse-600 hover:bg-eclipse-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-paper-plane"></i> Message
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      };
+
+      paintFriendsUI(friendshipsCache);
+      await refreshFriendshipsAndDMsCache();
+      paintFriendsUI(friendshipsCache);
+    }
+
+    // SUPPORT TAB, MODERATOR PANEL & ADMIN PANEL
     function toggleSupportTargetField() {
       const cat = document.getElementById('supportReportType').value;
-      const wrap = document.getElementById('supportTargetUserWrapper');
-      if (cat === 'User Report') wrap.classList.remove('hidden');
-      else wrap.classList.add('hidden');
+      const wrapper = document.getElementById('supportTargetUserWrapper');
+      if (cat === 'User Report') wrapper.classList.remove('hidden');
+      else wrapper.classList.add('hidden');
     }
 
     async function submitSupportTicket(e) {
       e.preventDefault();
-      if (!currentUser) return;
       const category = document.getElementById('supportReportType').value;
       const targetUser = (document.getElementById('supportTargetUser').value || '').trim().replace(/^@/, '');
-      const description = (document.getElementById('supportDescription').value || '').trim();
-      if (!description) return;
+      const rawDesc = document.getElementById('supportDescription').value.trim();
+      if (!rawDesc) return;
+
+      const modCheck = checkAutoModeration(rawDesc);
+      const cleanDesc = modCheck.sanitized;
 
       const ticket = {
         id: 'tkt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        author: currentUser.username_lower,
+        reporter: currentUser.username_lower,
         category,
         targetUser: category === 'User Report' ? targetUser : '',
-        description,
-        replies: [],
+        description: cleanDesc,
         status: 'Open',
-        createdAt: Date.now()
+        replies: [],
+        ts: Date.now()
       };
 
+      await broadcastSocialEvent('SUPPORT_TICKET', { ticket });
       document.getElementById('supportDescription').value = '';
       document.getElementById('supportTargetUser').value = '';
-      await broadcastSocialEvent('SUPPORT_TICKET', { ticket });
-      showToast('Support ticket sent to Admins!', 'success');
+      showToast('Report sent to Eclipse Admins!', 'success');
       renderSupportTab();
     }
 
-    async function replyToSupportTicket(ticketId, inputId) {
+    async function sendTicketReply(ticketId, inputId) {
       const inp = document.getElementById(inputId);
-      if (!inp || !currentUser) return;
+      if (!inp) return;
       const rawText = inp.value.trim();
       if (!rawText) return;
 
       const modCheck = checkAutoModeration(rawText);
-      const cleanText = (isAdminUser(currentUser) || isModeratorUser(currentUser)) ? rawText : modCheck.sanitized;
+      const cleanText = isAdminUser(currentUser) ? rawText : modCheck.sanitized;
 
-      const replyObj = {
+      inp.value = '';
+      const reply = {
         id: 'trep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
         sender: currentUser.username_lower,
-        role: isAdminUser(currentUser) ? 'Admin' : (isModeratorUser(currentUser) ? 'Moderator' : 'Member'),
+        isAdmin: isAdminUser(currentUser),
         text: cleanText,
         ts: Date.now()
       };
 
-      inp.value = '';
-      await broadcastSocialEvent('TICKET_REPLY', { ticketId, reply: replyObj });
-      if (isAdminUser(currentUser) || isModeratorUser(currentUser)) {
-        recordAdminLog('TICKET_REPLY', ticketId, `Replied to support ticket: "${cleanText.slice(0, 60)}"`);
-      }
+      await broadcastSocialEvent('TICKET_REPLY', { ticketId, reply });
       showToast('Reply sent!', 'success');
       renderSupportTab();
     }
 
-    async function resolveSupportTicket(ticketId) {
+    async function adminResolveTicket(ticketId) {
       await broadcastSocialEvent('TICKET_RESOLVE', { ticketId, status: 'Resolved' });
-      recordAdminLog('RESOLVE_TICKET', ticketId, 'Marked support ticket as Resolved');
+      await recordAdminLog('TICKET_RESOLVED', ticketId, 'Marked support ticket resolved');
+      showToast('Ticket marked as resolved.', 'success');
       renderSupportTab();
     }
 
-    // MODERATOR RANK MANAGEMENT & MODERATOR POWERS
-    async function adminAssignModerator(explicitUser = null) {
-      const inp = document.getElementById('adminModRankTargetInput');
-      const target = (explicitUser || (inp ? inp.value : '') || '').trim().toLowerCase().replace(/^@/, '');
+    // MODERATOR ACTIONS
+    async function modApplyTwoMinuteTimeout() {
+      if (!isModeratorUser(currentUser) && !isAdminUser(currentUser)) return;
+      const target = (document.getElementById('modTimeoutTargetInput').value || '').trim().toLowerCase().replace(/^@/, '');
+      const reason = (document.getElementById('modTimeoutReasonInput').value || '').trim() || 'Disruptive behavior';
       if (!target) {
-        showToast('Enter a username to assign Moderator.', 'error');
+        showToast('Enter a target username.', 'error');
+        return;
+      }
+      if (isAdminUser(target) || (isModeratorUser(target) && !isAdminUser(currentUser))) {
+        showToast('You cannot timeout an Admin or fellow Moderator.', 'error');
+        return;
+      }
+
+      const untilMs = Date.now() + (2 * 60 * 1000);
+      await broadcastSocialEvent('RESTRICT_USER', { target, chatMutedUntil: untilMs });
+      await recordAdminLog('MOD_TIMEOUT_2M', target, `Timed out for 2 minutes • Reason: ${reason}`);
+      document.getElementById('modTimeoutTargetInput').value = '';
+      document.getElementById('modTimeoutReasonInput').value = '';
+      showToast(`@${target} timed out from chat for 2 minutes.`, 'success');
+    }
+
+    async function modQuickTimeoutFromProfile(targetLower) {
+      if (!isModeratorUser(currentUser) && !isAdminUser(currentUser)) return;
+      if (isAdminUser(targetLower) || isModeratorUser(targetLower)) {
+        showToast('Cannot timeout staff.', 'error');
+        return;
+      }
+      const untilMs = Date.now() + (2 * 60 * 1000);
+      await broadcastSocialEvent('RESTRICT_USER', { target: targetLower, chatMutedUntil: untilMs });
+      await recordAdminLog('MOD_TIMEOUT_2M', targetLower, 'Timed out for 2 minutes from profile');
+      showToast(`@${targetLower} timed out for 2 minutes!`, 'success');
+    }
+
+    async function modSubmitBanRequest(e) {
+      e.preventDefault();
+      if (!isModeratorUser(currentUser) && !isAdminUser(currentUser)) return;
+      const target = (document.getElementById('modBanReqTargetInput').value || '').trim().toLowerCase().replace(/^@/, '');
+      const banType = document.getElementById('modBanReqTypeSelect').value;
+      const reason = (document.getElementById('modBanReqReasonInput').value || '').trim();
+      if (!target || !reason) return;
+
+      if (isAdminUser(target)) {
+        showToast('You cannot request a ban on an Admin.', 'error');
+        return;
+      }
+
+      const request = {
+        id: 'mreq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        modUser: currentUser.username_lower,
+        target,
+        banType,
+        reason,
+        status: 'Pending',
+        ts: Date.now()
+      };
+
+      await broadcastSocialEvent('MOD_BAN_REQUEST', { request });
+      await recordAdminLog('MOD_BAN_REQUEST', target, `${banType}: ${reason}`);
+      document.getElementById('modBanReqTargetInput').value = '';
+      document.getElementById('modBanReqReasonInput').value = '';
+      showToast(`Ban request for @${target} sent to Admins!`, 'success');
+      renderSupportTab();
+    }
+
+    // ADMIN ACTIONS
+    async function adminAssignModerator() {
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminModRankTargetInput').value || '').trim().toLowerCase().replace(/^@/, '');
+      if (!target) {
+        showToast('Enter a username first.', 'error');
         return;
       }
       if (isAdminUser(target)) {
         showToast(`@${target} is already an Admin.`, 'info');
         return;
       }
-      if (inp && !explicitUser) inp.value = '';
       await broadcastSocialEvent('MOD_ROLE_UPDATE', { target, isMod: true });
       if (supabaseClient) {
-        await supabaseClient.from('users').update({ role: 'Moderator' }).ilike('username_lower', target);
+        try { await supabaseClient.from('users').update({ role: 'Moderator' }).ilike('username_lower', target); } catch (e) {}
       }
-      recordAdminLog('ASSIGN_MOD', target, 'Promoted user to Moderator rank');
+      await recordAdminLog('MOD_ASSIGNED', target, 'Granted Moderator rank');
+      document.getElementById('adminModRankTargetInput').value = '';
       showToast(`@${target} is now a Moderator!`, 'success');
       renderSupportTab();
-      if (activeTab === 'profile') renderProfileTab();
     }
 
-    async function adminRemoveModerator(explicitUser = null) {
-      const inp = document.getElementById('adminModRankTargetInput');
-      const target = (explicitUser || (inp ? inp.value : '') || '').trim().toLowerCase().replace(/^@/, '');
+    async function adminRemoveModerator(explicitTarget = null) {
+      if (!isAdminUser(currentUser)) return;
+      const target = (explicitTarget || document.getElementById('adminModRankTargetInput').value || '').trim().toLowerCase().replace(/^@/, '');
       if (!target) {
-        showToast('Enter a username to remove Moderator.', 'error');
+        showToast('Enter a username first.', 'error');
         return;
       }
-      if (inp && !explicitUser) inp.value = '';
       await broadcastSocialEvent('MOD_ROLE_UPDATE', { target, isMod: false });
       if (supabaseClient) {
-        await supabaseClient.from('users').update({ role: 'Member' }).ilike('username_lower', target);
+        try { await supabaseClient.from('users').update({ role: 'Member' }).ilike('username_lower', target); } catch (e) {}
       }
-      recordAdminLog('REMOVE_MOD', target, 'Removed Moderator rank');
-      showToast(`Removed Moderator rank from @${target}.`, 'info');
+      await recordAdminLog('MOD_REMOVED', target, 'Revoked Moderator rank');
+      document.getElementById('adminModRankTargetInput').value = '';
+      showToast(`Moderator rank removed from @${target}.`, 'info');
       renderSupportTab();
-      if (activeTab === 'profile') renderProfileTab();
     }
 
     async function quickToggleModFromProfile(targetLower, makeMod) {
-      if (makeMod) await adminAssignModerator(targetLower);
-      else await adminRemoveModerator(targetLower);
+      if (!isAdminUser(currentUser)) return;
+      await broadcastSocialEvent('MOD_ROLE_UPDATE', { target: targetLower, isMod: makeMod });
+      if (supabaseClient) {
+        try { await supabaseClient.from('users').update({ role: makeMod ? 'Moderator' : 'Member' }).ilike('username_lower', targetLower); } catch (e) {}
+      }
+      await recordAdminLog(makeMod ? 'MOD_ASSIGNED' : 'MOD_REMOVED', targetLower, 'Updated from profile');
+      showToast(makeMod ? `@${targetLower} is now a Moderator!` : `Removed Moderator from @${targetLower}.`, 'success');
+      renderProfileTab();
     }
 
-    async function adminAssignVip(explicitUser = null) {
-      const inp = document.getElementById('adminVipTargetInput');
-      const target = (explicitUser || (inp ? inp.value : '') || '').trim().toLowerCase().replace(/^@/, '');
-      if (!target) {
-        showToast('Enter a username to grant VIP.', 'error');
-        return;
-      }
-      if (inp && !explicitUser) inp.value = '';
+    async function adminAssignVip() {
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminVipTargetInput').value || '').trim().toLowerCase().replace(/^@/, '');
+      if (!target) { showToast('Enter a username first.', 'error'); return; }
       await broadcastSocialEvent('VIP_ROLE_UPDATE', { target, isVip: true });
-      recordAdminLog('ASSIGN_VIP', target, 'Granted VIP rank (2x Troll Tokens)');
+      await recordAdminLog('VIP_ASSIGNED', target, 'Granted VIP rank (2x Troll Tokens)');
+      document.getElementById('adminVipTargetInput').value = '';
       showToast(`@${target} is now VIP (2x Troll Tokens)!`, 'success');
       renderSupportTab();
-      if (activeTab === 'profile') renderProfileTab();
     }
 
-    async function adminRemoveVip(explicitUser = null) {
-      const inp = document.getElementById('adminVipTargetInput');
-      const target = (explicitUser || (inp ? inp.value : '') || '').trim().toLowerCase().replace(/^@/, '');
-      if (!target) {
-        showToast('Enter a username to remove VIP.', 'error');
-        return;
-      }
-      if (inp && !explicitUser) inp.value = '';
+    async function adminRemoveVip(explicitTarget = null) {
+      if (!isAdminUser(currentUser)) return;
+      const target = (explicitTarget || document.getElementById('adminVipTargetInput').value || '').trim().toLowerCase().replace(/^@/, '');
+      if (!target) { showToast('Enter a username first.', 'error'); return; }
       await broadcastSocialEvent('VIP_ROLE_UPDATE', { target, isVip: false });
-      recordAdminLog('REMOVE_VIP', target, 'Removed VIP rank');
-      showToast(`Removed VIP rank from @${target}.`, 'info');
+      await recordAdminLog('VIP_REMOVED', target, 'Revoked VIP rank');
+      document.getElementById('adminVipTargetInput').value = '';
+      showToast(`VIP removed from @${target}.`, 'info');
       renderSupportTab();
-      if (activeTab === 'profile') renderProfileTab();
     }
 
     async function adminGiftTrollTokens() {
-      const inp = document.getElementById('adminVipTargetInput');
-      const target = (inp ? inp.value : '').trim().toLowerCase().replace(/^@/, '');
-      if (!target) {
-        showToast('Enter a username to gift Troll Tokens.', 'error');
-        return;
-      }
-      inp.value = '';
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminVipTargetInput').value || '').trim().toLowerCase().replace(/^@/, '');
+      if (!target) { showToast('Enter a username first.', 'error'); return; }
       await broadcastSocialEvent('TROLL_TOKENS_UPDATE', { target, delta: 5 });
-      recordAdminLog('GIFT_TROLL_TOKENS', target, 'Gifted +5 Troll Tokens');
+      await recordAdminLog('TROLL_TOKENS_GIFT', target, 'Gifted +5 Troll Tokens');
       showToast(`Gifted +5 Troll Tokens to @${target}!`, 'success');
     }
 
     async function quickToggleVipFromProfile(targetLower, makeVip) {
-      if (makeVip) await adminAssignVip(targetLower);
-      else await adminRemoveVip(targetLower);
+      if (!isAdminUser(currentUser)) return;
+      await broadcastSocialEvent('VIP_ROLE_UPDATE', { target: targetLower, isVip: makeVip });
+      await recordAdminLog(makeVip ? 'VIP_ASSIGNED' : 'VIP_REMOVED', targetLower, 'Updated from profile');
+      showToast(makeVip ? `@${targetLower} is now VIP!` : `Removed VIP from @${targetLower}.`, 'success');
+      renderProfileTab();
     }
 
-    // LOOTLABS & TROLL PANEL SYSTEM
-    const LOOTLABS_TASK_URL = 'https://loot-link.com/s?564MkE1d';
+    // 15-SECOND SPONSOR AD CHECKPOINT (reward.html) & TROLL PANEL SYSTEM
     const TROLL_COOLDOWN_MS = 5 * 60 * 1000;
+    const ECLIPSE_REWARD_SALT = 'ECLIPSE_V175_REWARD_VERIFY_9941';
+    const REWARD_CHECKPOINT_URL = 'reward.html';
 
-    const TROLL_CATALOG = [
-      {
-        id: 'flip_screen',
-        name: 'Flip Screen Upside Down',
-        cost: 1,
-        icon: 'fa-rotate',
-        color: 'text-sky-400',
-        desc: 'Flips their entire Eclipse screen 180° upside down for 20 seconds.'
-      },
-      {
-        id: 'earthquake',
-        name: 'Earthquake Shake',
-        cost: 1,
-        icon: 'fa-house-crack',
-        color: 'text-orange-400',
-        desc: 'Violently shakes their chat window for 15 seconds.'
-      },
-      {
-        id: 'clown_mode',
-        name: 'Clown Chat Mode',
-        cost: 1,
-        icon: 'fa-masks-theater',
-        color: 'text-pink-400',
-        desc: 'Turns their Global Chat messages into 🤡 HONK HONK clown speak for 30s.'
-      },
-      {
-        id: 'vine_boom',
-        name: 'Loud Vine Boom + Airhorn',
-        cost: 1,
-        icon: 'fa-volume-high',
-        color: 'text-purple-400',
-        desc: 'Blasts a sudden bass boom & airhorn sound effect on their screen.'
-      },
-      {
-        id: 'rainbow_disco',
-        name: 'Rainbow Disco Flash',
-        cost: 1,
-        icon: 'fa-rainbow',
-        color: 'text-emerald-400',
-        desc: 'Flashes bright neon disco party lights over their screen for 15s.'
-      },
-      {
-        id: 'fake_ban',
-        name: 'Fake Ban Jumpscare',
-        cost: 1,
-        icon: 'fa-skull-crossbones',
-        color: 'text-rose-400',
-        desc: 'Pops up a fake ban screen for 5s before revealing they got trolled!'
-      },
-      {
-        id: 'mute_1m',
-        name: 'Mute User (1 Minute)',
-        cost: 2,
-        icon: 'fa-comment-slash',
-        color: 'text-amber-400',
-        desc: 'Mutes the target from chatting for 1 minute (Cannot mute Admins).'
-      },
-      {
-        id: 'mute_10m',
-        name: 'Mute User (10 Minutes)',
-        cost: 5,
-        icon: 'fa-microphone-slash',
-        color: 'text-red-400',
-        desc: 'Mutes the target from chatting for 10 minutes (Cannot mute Admins).'
+    function computeRewardSignature(usernameLower, timestampSec, sessionId = '') {
+      const raw = `${ECLIPSE_REWARD_SALT}|${usernameLower}|${timestampSec}|${sessionId || ''}`;
+      let hash = 2166136261;
+      for (let i = 0; i < raw.length; i++) {
+        hash ^= raw.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
       }
+      return (hash >>> 0).toString(36);
+    }
+
+    const TROLL_ACTIONS = [
+      { id: 'flip_screen', name: 'Flip Screen Upside Down', desc: 'Flips their entire screen 180° for 15 seconds!', icon: 'fa-rotate', color: 'text-sky-400' },
+      { id: 'earthquake', name: 'Screen Earthquake', desc: 'Violently shakes their screen for 10 seconds!', icon: 'fa-house-crack', color: 'text-amber-400' },
+      { id: 'clown_mode', name: 'Clown Chat Filter (30s)', desc: 'Turns every chat they send into 🤡 HONK HONK!', icon: 'fa-masks-theater', color: 'text-pink-400' },
+      { id: 'vine_boom', name: 'Bass Boosted Vine Boom', desc: 'Blasts a loud bass boom + flash on their screen!', icon: 'fa-volume-high', color: 'text-purple-400' },
+      { id: 'rainbow_disco', name: 'Rainbow Disco Flash', desc: 'Flashes neon disco colors across their screen for 8s!', icon: 'fa-bolt', color: 'text-emerald-400' },
+      { id: 'fake_ban', name: 'Fake Ban Jumpscare', desc: 'Shows a fake PERMANENT BAN screen for 5s, then "Just kidding!"', icon: 'fa-ban', color: 'text-rose-400' },
+      { id: 'mute_1m', name: '1-Minute Troll Mute', desc: 'Mutes target for 1 minute (Cannot mute Admins!)', icon: 'fa-comment-slash', color: 'text-orange-400' },
+      { id: 'mute_10m', name: '10-Minute Mega Mute', desc: 'Mutes target for 10 minutes (Cannot mute Admins!)', icon: 'fa-volume-xmark', color: 'text-red-400' }
     ];
 
     function getTrollCooldownRemainingMs() {
@@ -5157,263 +5278,839 @@
 
     function renderTrollPanelModal() {
       if (!currentUser) return;
+      const me = currentUser.username_lower;
       const isAdm = isAdminUser(currentUser);
-      const isVip = isVipUser(currentUser);
-      const bal = isAdm ? '∞' : getUserTrollTokens(currentUser.username_lower);
+      const isVip = isVipUser(me);
+      const tokens = isAdm ? '∞' : getUserTrollTokens(me);
 
-      document.getElementById('trollModalBalance').innerText = bal;
+      document.getElementById('trollModalBalance').innerText = tokens;
       document.getElementById('trollModalEarnRate').innerText = isVip
-        ? '(VIP Active: +2 Tokens per LootLabs task!)'
-        : '(+1 Token per LootLabs task)';
+        ? '(VIP BONUS: +2 Tokens per 15s Sponsor Checkpoint!)'
+        : '(+1 Token per 15s Sponsor Checkpoint • VIPs get +2)';
 
       const vipBadge = document.getElementById('trollModalVipBadge');
       if (isVip) vipBadge.classList.remove('hidden');
       else vipBadge.classList.add('hidden');
 
-      const pendingTs = Number(localStorage.getItem('eclipse_lootlabs_pending_ts') || '0');
-      const claimBtn = document.getElementById('claimPendingLootBtn');
-      if (pendingTs && (Date.now() - pendingTs) >= 8000) {
-        claimBtn.classList.remove('hidden');
-      } else {
-        claimBtn.classList.add('hidden');
-      }
-
       const cdMs = getTrollCooldownRemainingMs();
       const cdEl = document.getElementById('trollCooldownStatusText');
       if (cdMs > 0) {
-        const m = Math.floor(cdMs / 60000);
-        const s = Math.ceil((cdMs % 60000) / 1000);
-        cdEl.innerText = `Cooldown: ${m}m ${s}s remaining before next troll`;
+        const mins = Math.floor(cdMs / 60000);
+        const secs = Math.ceil((cdMs % 60000) / 1000);
+        cdEl.innerText = `Cooldown active: ${mins}m ${secs}s remaining before next troll`;
         cdEl.className = 'text-[11px] text-amber-400 font-bold mt-1';
       } else {
-        cdEl.innerText = '1 troll every 5 minutes, if you cannot access lootlabs just wait until you receive the token.';
+        cdEl.innerText = 'Ready to troll! (Costs 1 Token • 5 min cooldown)';
         cdEl.className = 'text-[11px] text-emerald-400 font-bold mt-1';
       }
 
       const grid = document.getElementById('trollActionsGrid');
-      grid.innerHTML = TROLL_CATALOG.map(t => `
-        <button type="button" onclick="triggerTrollAction('${t.id}')" class="p-3.5 rounded-2xl bg-eclipse-950/90 hover:bg-slate-900 border border-darkBorder hover:border-amber-500/50 text-left space-y-1.5 transition-all active:scale-[0.98] flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2 w-full">
-            <span class="text-xs font-extrabold text-white flex items-center gap-1.5">
-              <i class="fa-solid ${t.icon} ${t.color}"></i>
-              <span>${escapeHTML(t.name)}</span>
-            </span>
-            <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono text-[10px] font-extrabold shrink-0">
-              ${isAdm ? 'FREE' : `${t.cost} ${t.cost === 1 ? 'Token' : 'Tokens'}`}
-            </span>
+      grid.innerHTML = TROLL_ACTIONS.map(act => `
+        <button type="button" onclick="triggerTrollAction('${act.id}')" class="p-3 rounded-2xl bg-eclipse-950/90 hover:bg-slate-900 border border-darkBorder hover:border-amber-400/50 text-left transition-all active:scale-98 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid ${act.icon} ${act.color} text-base"></i>
           </div>
-          <p class="text-[11px] text-slate-400 leading-snug">${escapeHTML(t.desc)}</p>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold text-white">${escapeHTML(act.name)}</div>
+            <p class="text-[10px] text-slate-400 leading-snug mt-0.5">${escapeHTML(act.desc)}</p>
+            <div class="text-[10px] font-mono text-amber-300 font-bold mt-1">Cost: 1 Token</div>
+          </div>
         </button>
       `).join('');
     }
 
-    function startLootLabsTask() {
-      localStorage.setItem('eclipse_lootlabs_pending_ts', String(Date.now()));
-      window.open(LOOTLABS_TASK_URL, '_blank');
-      showToast('Complete the LootLabs task, then return here to claim your Troll Token!', 'info');
-      renderTrollPanelModal();
+    async function startLootLabsTask() {
+      if (!currentUser) return;
+      const returnUrl = window.location.href.split('?')[0];
+      const sid = `rs_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+      safeStorageSet('eclipse_pending_reward_v1', JSON.stringify({
+        user: currentUser.username_lower,
+        sid,
+        startedAt: Date.now()
+      }));
+
+      await broadcastSocialEvent('REWARD_SESSION_START', {
+        username_lower: currentUser.username_lower,
+        sid
+      });
+
+      const targetHref = `${REWARD_CHECKPOINT_URL}?u=${encodeURIComponent(currentUser.username_lower)}&sid=${encodeURIComponent(sid)}&return_url=${encodeURIComponent(returnUrl)}`;
+      showToast('Opening 15-second Sponsor Checkpoint...', 'info');
+      setTimeout(() => {
+        window.location.href = targetHref;
+      }, 250);
+    }
+
+    async function verifyRewardSessionInDb(usernameLower, sid) {
+      if (!sid) return false;
+      const targetLower = String(usernameLower || '').toLowerCase();
+
+      if (supabaseClient) {
+        try {
+          const { data: rows } = await supabaseClient
+            .from('global_messages')
+            .select('content')
+            .like('content', `${SOCIAL_EVENT_PREFIX}%`)
+            .order('created_at', { ascending: false })
+            .limit(80);
+
+          const hasDone = (rows || []).some(r => {
+            const evt = extractSocialEventFromContent(r.content);
+            return evt &&
+              evt.type === 'REWARD_SESSION_DONE' &&
+              evt.sid === sid &&
+              String(evt.username_lower || '').toLowerCase() === targetLower;
+          });
+          if (hasDone) return true;
+        } catch (e) {}
+      }
+
+      // Direct REST fallback if SDK query had any issue
+      try {
+        const restHeaders = { 'apikey': SUPABASE_ANON_KEY };
+        if (!SUPABASE_ANON_KEY.startsWith('sb_publishable_')) {
+          restHeaders['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
+        }
+        const url = `${SUPABASE_URL}/rest/v1/global_messages?select=content&content=like.${encodeURIComponent(SOCIAL_EVENT_PREFIX + '%')}&order=created_at.desc&limit=80`;
+        const res = await fetch(url, { headers: restHeaders });
+        if (res.ok) {
+          const rows = await res.json();
+          const hasDone = (rows || []).some(r => {
+            const evt = extractSocialEventFromContent(r.content);
+            return evt &&
+              evt.type === 'REWARD_SESSION_DONE' &&
+              evt.sid === sid &&
+              String(evt.username_lower || '').toLowerCase() === targetLower;
+          });
+          if (hasDone) return true;
+        }
+      } catch (e) {}
+
+      return false;
     }
 
     async function checkUrlForLootLabsClaim() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('claim_token') === '1') {
-        const cleanUrl = window.location.origin + window.location.pathname;
-        window.history.replaceState({}, document.title, cleanUrl);
-        await claimPendingLootLabsToken(false);
-      }
-    }
-
-    async function claimPendingLootLabsToken(manualClick = false) {
       if (!currentUser) return;
-      const pendingTs = Number(localStorage.getItem('eclipse_lootlabs_pending_ts') || '0');
-      if (!pendingTs) {
-        if (manualClick) showToast('Click "Earn Token (LootLabs)" first to start a task!', 'error');
+      const urlParams = new URLSearchParams(window.location.search);
+      const claimFlag = urlParams.get('claim_token');
+      const sidParam = urlParams.get('sid') || '';
+      const tsParam = parseInt(urlParams.get('t') || '0', 10);
+      const sigParam = urlParams.get('sig') || '';
+
+      let pendingSession = null;
+      try {
+        pendingSession = JSON.parse(safeStorageGet('eclipse_pending_reward_v1') || 'null');
+      } catch (e) {}
+
+      if (claimFlag !== '1') {
+        if (pendingSession && pendingSession.user === currentUser.username_lower) {
+          safeStorageRemove('eclipse_pending_reward_v1');
+          const ageSec = Math.max(0, Math.round((Date.now() - (pendingSession.startedAt || Date.now())) / 1000));
+          await broadcastSocialEvent('REWARD_SESSION_CANCELLED', {
+            username_lower: currentUser.username_lower,
+            sid: pendingSession.sid || '',
+            reason: 'left_early',
+            elapsedSeconds: ageSec
+          });
+          showToast('Sponsor checkpoint cancelled — you left before the 15s timer finished.', 'error');
+        }
         return;
       }
-      if ((Date.now() - pendingTs) < 8000) {
-        showToast('Please finish the LootLabs task first before claiming!', 'error');
+
+      window.history.replaceState({}, document.title, window.location.pathname);
+      safeStorageRemove('eclipse_pending_reward_v1');
+
+      const nowSec = Math.floor(Date.now() / 1000);
+      const expectedSig = computeRewardSignature(currentUser.username_lower, tsParam, sidParam);
+      if (!tsParam || !sigParam || sigParam !== expectedSig || Math.abs(nowSec - tsParam) > 120) {
+        showToast('Invalid or expired reward link. Please complete the 15s Sponsor Checkpoint.', 'error');
         return;
       }
-      localStorage.removeItem('eclipse_lootlabs_pending_ts');
-      const reward = isVipUser(currentUser) ? 2 : 1;
+
+      const verifiedInDb = await verifyRewardSessionInDb(currentUser.username_lower, sidParam);
+      if (!verifiedInDb) {
+        showToast('Reward could not be verified in database. Complete the full 15s checkpoint.', 'error');
+        return;
+      }
+
+      const claimKey = `eclipse_claimed_sig_${sigParam}`;
+      if (safeStorageGet(claimKey)) {
+        showToast('This reward checkpoint was already claimed.', 'info');
+        return;
+      }
+      safeStorageSet(claimKey, '1');
+
+      const rewardAmount = isVipUser(currentUser.username_lower) ? 2 : 1;
       await broadcastSocialEvent('TROLL_TOKENS_UPDATE', {
         target: currentUser.username_lower,
-        delta: reward
+        delta: rewardAmount
       });
-      showToast(`LootLabs Task Complete! Earned +${reward} Troll ${reward === 1 ? 'Token' : 'Tokens'}!`, 'success');
-      if (!document.getElementById('trollPanelModal').classList.contains('hidden')) {
-        renderTrollPanelModal();
-      }
+      await recordAdminLog('TROLL_TOKEN_CLAIMED', currentUser.username_lower, `Verified 15s checkpoint (${sidParam}) (+${rewardAmount} Token)`);
+      showToast(`15s Sponsor Checkpoint verified! +${rewardAmount} Troll Token${rewardAmount > 1 ? 's' : ''} added!`, 'success');
+      updateTrollHeaderBadge();
     }
 
     async function triggerTrollAction(trollId) {
       if (!currentUser) return;
-      const trollDef = TROLL_CATALOG.find(t => t.id === trollId);
-      if (!trollDef) return;
-
+      const me = currentUser.username_lower;
       const isAdm = isAdminUser(currentUser);
       const target = (document.getElementById('trollTargetUserInput').value || '').trim().toLowerCase().replace(/^@/, '');
+
       if (!target) {
         showToast('Enter a target username first!', 'error');
         return;
       }
 
-      if ((trollId === 'mute_1m' || trollId === 'mute_10m') && isAdminUser(target)) {
-        showToast('Nice try! Admins cannot be muted.', 'error');
-        return;
-      }
-
       const cdMs = getTrollCooldownRemainingMs();
-      if (cdMs > 0 && !isAdm) {
-        const m = Math.floor(cdMs / 60000);
-        const s = Math.ceil((cdMs % 60000) / 1000);
-        showToast(`Troll cooldown: wait ${m}m ${s}s before using another troll.`, 'error');
+      if (cdMs > 0) {
+        const mins = Math.floor(cdMs / 60000);
+        const secs = Math.ceil((cdMs % 60000) / 1000);
+        showToast(`Troll cooldown: wait ${mins}m ${secs}s.`, 'error');
         return;
       }
 
-      const currentTokens = getUserTrollTokens(currentUser.username_lower);
-      if (!isAdm && currentTokens < trollDef.cost) {
-        showToast(`You need ${trollDef.cost} Troll Tokens for ${trollDef.name}! Complete a LootLabs task to earn more.`, 'error');
+      const myTokens = getUserTrollTokens(me);
+      if (!isAdm && myTokens < 1) {
+        showToast('You need at least 1 Troll Token! Tap "Earn Token (15s Ad)".', 'error');
+        return;
+      }
+
+      if ((trollId === 'mute_1m' || trollId === 'mute_10m') && isAdminUser(target)) {
+        showToast('Admins CANNOT be muted by Troll Tokens!', 'error');
         return;
       }
 
       if (!isAdm) {
-        if (!socialState.lastTrollUsedBy) socialState.lastTrollUsedBy = {};
-        socialState.lastTrollUsedBy[currentUser.username_lower] = Date.now();
-        saveSocialStateLocal();
-        await broadcastSocialEvent('TROLL_TOKENS_UPDATE', {
-          target: currentUser.username_lower,
-          delta: -trollDef.cost
+        await broadcastSocialEvent('TROLL_TOKENS_UPDATE', { target: me, delta: -1 });
+      }
+      if (!socialState.lastTrollUsedBy) socialState.lastTrollUsedBy = {};
+      socialState.lastTrollUsedBy[me] = Date.now();
+      saveSocialStateLocal();
+
+      if (trollId === 'mute_1m' || trollId === 'mute_10m') {
+        const mins = trollId === 'mute_10m' ? 10 : 1;
+        await broadcastSocialEvent('RESTRICT_USER', {
+          target,
+          chatMutedUntil: Date.now() + (mins * 60 * 1000)
         });
       }
 
-      if (trollId === 'mute_1m') {
-        await broadcastSocialEvent('RESTRICT_USER', {
+      const actionObj = TROLL_ACTIONS.find(a => a.id === trollId);
+      await broadcastSocialEvent('TROLL_TRIGGER', {
+        troll: {
+          id: 'trl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          sender: me,
           target,
-          chatMutedUntil: Date.now() + (60 * 1000)
-        });
-      } else if (trollId === 'mute_10m') {
-        await broadcastSocialEvent('RESTRICT_USER', {
-          target,
-          chatMutedUntil: Date.now() + (10 * 60 * 1000)
-        });
-      }
+          trollId,
+          trollName: actionObj ? actionObj.name : trollId,
+          ts: Date.now()
+        }
+      });
 
-      const trollPayload = {
-        id: 'tr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        trollId: trollDef.id,
-        trollName: trollDef.name,
-        sender: currentUser.username_lower,
-        target,
-        ts: Date.now()
-      };
-
-      await broadcastSocialEvent('TROLL_TRIGGER', { troll: trollPayload });
-      recordAdminLog('TROLL_USED', target, `@${currentUser.username_lower} used "${trollDef.name}" on @${target}`);
-      showToast(`Trolled @${target} with ${trollDef.name}!`, 'success');
+      await recordAdminLog('TROLL_USED', target, `@${me} used "${actionObj ? actionObj.name : trollId}" on @${target}`);
+      showToast(`Trolled @${target} with ${actionObj ? actionObj.name : trollId}!`, 'success');
       renderTrollPanelModal();
+      updateTrollHeaderBadge();
     }
 
-    function playTrollAudioEffect() {
+    function playSynthSound(type) {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
         const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(140, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(32, ctx.currentTime + 0.9);
-        gain.gain.setValueAtTime(0.9, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.0);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 1.0);
 
-        [440, 554, 659].forEach(freq => {
-          const horn = ctx.createOscillator();
-          const hGain = ctx.createGain();
-          horn.type = 'sawtooth';
-          horn.frequency.setValueAtTime(freq, ctx.currentTime + 0.15);
-          hGain.gain.setValueAtTime(0.25, ctx.currentTime + 0.15);
-          hGain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.85);
-          horn.connect(hGain);
-          hGain.connect(ctx.destination);
-          horn.start(ctx.currentTime + 0.15);
-          horn.stop(ctx.currentTime + 0.85);
-        });
+        if (type === 'boom') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(32, ctx.currentTime + 0.65);
+          gain.gain.setValueAtTime(0.6, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.7);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.72);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, ctx.currentTime);
+          osc.frequency.setValueAtTime(780, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.3, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.36);
+        }
       } catch (e) {}
     }
 
     function executeIncomingTrollEffect(troll) {
-      if (!troll) return;
+      if (!troll || !troll.trollId) return;
       const shell = document.getElementById('mainAppShell');
-      showToast(`😈 You got trolled by @${troll.sender}: ${troll.trollName}!`, 'info');
+      const sender = troll.sender || 'Someone';
 
-      if (troll.trollId === 'flip_screen' && shell) {
-        shell.classList.add('troll-flip-active');
-        setTimeout(() => shell.classList.remove('troll-flip-active'), 20000);
-      } else if (troll.trollId === 'earthquake' && shell) {
-        shell.classList.add('troll-shake-active');
-        setTimeout(() => shell.classList.remove('troll-shake-active'), 15000);
+      if (troll.trollId === 'flip_screen') {
+        showToast(`🙃 @${sender} flipped your screen upside down for 15s!`, 'info');
+        if (shell) {
+          shell.classList.add('troll-flip-active');
+          setTimeout(() => shell.classList.remove('troll-flip-active'), 15000);
+        }
+      } else if (troll.trollId === 'earthquake') {
+        showToast(`🌋 @${sender} triggered a Screen Earthquake!`, 'info');
+        playSynthSound('boom');
+        if (shell) {
+          shell.classList.add('troll-shake-active');
+          setTimeout(() => shell.classList.remove('troll-shake-active'), 10000);
+        }
+      } else if (troll.trollId === 'clown_mode') {
+        showToast(`🤡 @${sender} cursed you with Clown Mode for 30s!`, 'info');
       } else if (troll.trollId === 'vine_boom') {
-        playTrollAudioEffect();
+        showToast(`🔊 @${sender} hit you with a Bass Boosted Vine Boom!`, 'info');
+        playSynthSound('boom');
+        if (shell) {
+          shell.classList.add('troll-shake-active');
+          setTimeout(() => shell.classList.remove('troll-shake-active'), 1200);
+        }
       } else if (troll.trollId === 'rainbow_disco') {
-        const rb = document.getElementById('trollRainbowOverlay');
-        if (rb) {
-          rb.classList.remove('hidden');
-          setTimeout(() => rb.classList.add('hidden'), 15000);
+        showToast(`🌈 @${sender} activated Rainbow Disco Mode!`, 'info');
+        const ov = document.getElementById('trollRainbowOverlay');
+        if (ov) {
+          ov.classList.remove('hidden');
+          setTimeout(() => ov.classList.add('hidden'), 8000);
         }
       } else if (troll.trollId === 'fake_ban') {
-        const overlay = document.getElementById('trollFakeBanOverlay');
-        const reveal = document.getElementById('trollFakeBanReveal');
-        if (overlay && reveal) {
-          reveal.classList.add('hidden');
-          overlay.classList.remove('hidden');
+        const banOv = document.getElementById('trollFakeBanOverlay');
+        const rev = document.getElementById('trollFakeBanReveal');
+        if (banOv && rev) {
+          rev.classList.add('hidden');
+          banOv.classList.remove('hidden');
+          playSynthSound('boom');
           setTimeout(() => {
-            reveal.innerText = `😂 JUST KIDDING! You got trolled by @${troll.sender}!`;
-            reveal.classList.remove('hidden');
-          }, 3000);
-          setTimeout(() => overlay.classList.add('hidden'), 6000);
+            rev.innerText = `😂 JUST KIDDING! You were trolled by @${sender}!`;
+            rev.classList.remove('hidden');
+          }, 3200);
+          setTimeout(() => {
+            banOv.classList.add('hidden');
+          }, 5600);
+        }
+      } else if (troll.trollId === 'mute_1m' || troll.trollId === 'mute_10m') {
+        const mins = troll.trollId === 'mute_10m' ? 10 : 1;
+        showToast(`🤐 @${sender} muted you for ${mins} minute${mins > 1 ? 's' : ''} using a Troll Token!`, 'error');
+      }
+    }
+
+    async function adminApproveModBanRequest(reqId) {
+      if (!isAdminUser(currentUser)) return;
+      const req = (socialState.modBanRequests || []).find(r => r.id === reqId);
+      if (!req) return;
+
+      const target = req.target;
+      const type = req.banType || '';
+      const reason = `[Mod Request by @${req.modUser}] ${req.reason}`;
+
+      if (type === 'IP + Device Ban') {
+        const telem = (socialState.userTelemetry || {})[target] || {};
+        const entry = {
+          id: 'ipban_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          username: target,
+          ip: telem.ip || '',
+          deviceFp: telem.deviceFp || '',
+          reason,
+          ts: Date.now()
+        };
+        await broadcastSocialEvent('IP_DEVICE_BAN', { entry });
+        await broadcastSocialEvent('BAN_TOGGLE', { target, banned: true, permanent: true, reason });
+      } else if (type === 'Permanent Account Ban') {
+        await broadcastSocialEvent('BAN_TOGGLE', { target, banned: true, permanent: true, reason });
+      } else {
+        let durationMs = 30 * 60 * 1000;
+        if (type.includes('2 Hours')) durationMs = 2 * 3600 * 1000;
+        else if (type.includes('1 Day')) durationMs = 24 * 3600 * 1000;
+        else if (type.includes('7 Days')) durationMs = 7 * 24 * 3600 * 1000;
+        await broadcastSocialEvent('BAN_TOGGLE', {
+          target,
+          banned: true,
+          permanent: false,
+          until: Date.now() + durationMs,
+          reason
+        });
+      }
+
+      await broadcastSocialEvent('MOD_BAN_REQ_STATUS', { reqId, status: 'Approved' });
+      await recordAdminLog('MOD_REQ_APPROVED', target, `Approved ${type} requested by @${req.modUser}`);
+      showToast(`Approved ${type} for @${target}!`, 'success');
+      renderSupportTab();
+    }
+
+    async function adminDismissModBanRequest(reqId) {
+      if (!isAdminUser(currentUser)) return;
+      await broadcastSocialEvent('MOD_BAN_REQ_STATUS', { reqId, status: 'Dismissed' });
+      await recordAdminLog('MOD_REQ_DISMISSED', reqId, 'Dismissed Moderator ban request');
+      showToast('Moderator request dismissed.', 'info');
+      renderSupportTab();
+    }
+
+    const BAN_TIME_UNITS = [
+      { label: 'Seconds', singular: 'Second', ms: 1000 },
+      { label: 'Minutes', singular: 'Minute', ms: 60 * 1000 },
+      { label: 'Hours', singular: 'Hour', ms: 60 * 60 * 1000 },
+      { label: 'Days', singular: 'Day', ms: 24 * 60 * 60 * 1000 },
+      { label: 'Weeks', singular: 'Week', ms: 7 * 24 * 60 * 60 * 1000 },
+      { label: 'Months', singular: 'Month', ms: 30 * 24 * 60 * 60 * 1000 },
+      { label: 'Years', singular: 'Year', ms: 365 * 24 * 60 * 60 * 1000 }
+    ];
+
+    function getSelectedSliderBanDuration() {
+      const amount = Math.max(1, Math.min(100, parseInt(document.getElementById('banAmountSlider').value || '10', 10)));
+      const unitIdx = Math.max(0, Math.min(6, parseInt(document.getElementById('banUnitSlider').value || '1', 10)));
+      const unit = BAN_TIME_UNITS[unitIdx];
+      const label = `${amount} ${amount === 1 ? unit.singular : unit.label}`;
+      return { amount, unit, ms: amount * unit.ms, label };
+    }
+
+    function updateBanSliderPreview() {
+      const { amount, unit, label } = getSelectedSliderBanDuration();
+      document.getElementById('banAmountValueLabel').innerText = amount;
+      document.getElementById('banUnitValueLabel').innerText = unit.label;
+      document.getElementById('banDurationPreviewBadge').innerText = label;
+    }
+
+    function jumpToAdminModerateUser(targetLower) {
+      switchMainTab('support');
+      document.getElementById('adminBanTargetUser').value = targetLower;
+      document.getElementById('adminRestrictTargetUser').value = targetLower;
+      showToast(`Loaded @${targetLower} into Admin Moderation tools.`, 'info');
+    }
+
+    async function adminApplyTempBan() {
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminBanTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
+      const reason = (document.getElementById('adminBanReasonInput').value || '').trim() || 'Temp banned by Admin';
+      if (!target) {
+        showToast('Enter a target username first.', 'error');
+        return;
+      }
+      if (isAdminUser(target)) {
+        showToast('Cannot ban an Admin account.', 'error');
+        return;
+      }
+
+      const { ms, label } = getSelectedSliderBanDuration();
+      const until = Date.now() + ms;
+
+      await broadcastSocialEvent('BAN_TOGGLE', {
+        target,
+        banned: true,
+        permanent: false,
+        until,
+        reason
+      });
+      await recordAdminLog('TEMP_BAN', target, `Temp banned for ${label} • Reason: ${reason}`);
+      showToast(`Temp banned @${target} for ${label}.`, 'success');
+      renderSupportTab();
+    }
+
+    async function adminApplyPermaBan() {
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminBanTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
+      const reason = (document.getElementById('adminBanReasonInput').value || '').trim() || 'Permanently banned by Admin';
+      if (!target) {
+        showToast('Enter a target username first.', 'error');
+        return;
+      }
+      if (isAdminUser(target)) {
+        showToast('Cannot ban an Admin account.', 'error');
+        return;
+      }
+
+      await broadcastSocialEvent('BAN_TOGGLE', {
+        target,
+        banned: true,
+        permanent: true,
+        until: null,
+        reason
+      });
+      await recordAdminLog('PERMA_BAN', target, `Permanently banned • Reason: ${reason}`);
+      showToast(`Permanently banned @${target}.`, 'success');
+      renderSupportTab();
+    }
+
+    async function adminApplyIpDeviceBan() {
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminBanTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
+      const reason = (document.getElementById('adminBanReasonInput').value || '').trim() || 'IP & Device Banned by Admin';
+      if (!target) {
+        showToast('Enter a target username first.', 'error');
+        return;
+      }
+      if (isAdminUser(target)) {
+        showToast('Cannot IP/Device ban an Admin account.', 'error');
+        return;
+      }
+
+      const telem = (socialState.userTelemetry || {})[target] || {};
+      const entry = {
+        id: 'ipban_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        username: target,
+        ip: telem.ip || '',
+        deviceFp: telem.deviceFp || '',
+        reason,
+        ts: Date.now()
+      };
+
+      await broadcastSocialEvent('IP_DEVICE_BAN', { entry });
+      await broadcastSocialEvent('BAN_TOGGLE', {
+        target,
+        banned: true,
+        permanent: true,
+        until: null,
+        reason
+      });
+      await recordAdminLog('IP_DEVICE_BAN', target, `IP (${entry.ip || 'unknown'}) & Device (${entry.deviceFp || 'tracked'}) banned • Reason: ${reason}`);
+      showToast(`IP & Device Banned @${target}!`, 'success');
+      renderSupportTab();
+    }
+
+    async function adminRemoveIpDeviceBan(banId, usernameLower) {
+      if (!isAdminUser(currentUser)) return;
+      await broadcastSocialEvent('IP_DEVICE_UNBAN', { id: banId, username: usernameLower });
+      if (usernameLower) {
+        await broadcastSocialEvent('BAN_TOGGLE', { target: usernameLower, banned: false });
+      }
+      await recordAdminLog('IP_DEVICE_UNBAN', usernameLower || banId, 'Lifted IP & Device ban');
+      showToast('IP & Device ban removed.', 'success');
+      renderSupportTab();
+    }
+
+    async function adminLiftAllBansForUser() {
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminBanTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
+      if (!target) {
+        showToast('Enter a target username first.', 'error');
+        return;
+      }
+      await broadcastSocialEvent('BAN_TOGGLE', { target, banned: false });
+      await broadcastSocialEvent('IP_DEVICE_UNBAN', { username: target });
+      await broadcastSocialEvent('RESTRICT_USER', { target, noPfp: false, noPost: false, chatMutedUntil: 0 });
+      await recordAdminLog('UNBAN_ALL', target, 'Lifted account, IP/device, and feature restrictions');
+      showToast(`All bans & restrictions cleared for @${target}.`, 'success');
+      renderSupportTab();
+    }
+
+    async function adminRemoveUserPfp() {
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminRestrictTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
+      if (!target) { showToast('Enter a target username first.', 'error'); return; }
+
+      if (supabaseClient) {
+        try { await supabaseClient.from('users').update({ avatar_url: null }).ilike('username_lower', target); } catch (e) {}
+      }
+      await broadcastSocialEvent('PROFILE_UPDATE', { username_lower: target, avatarUrl: null });
+      await recordAdminLog('REMOVE_PFP', target, 'Removed user profile picture');
+      showToast(`Removed profile picture for @${target}.`, 'success');
+    }
+
+    async function adminTogglePfpSystemBan() {
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminRestrictTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
+      if (!target) { showToast('Enter a target username first.', 'error'); return; }
+      const curr = getUserRestrictions(target);
+      const next = !curr.noPfp;
+      if (next) {
+        await broadcastSocialEvent('PROFILE_UPDATE', { username_lower: target, avatarUrl: null });
+      }
+      await broadcastSocialEvent('RESTRICT_USER', { target, noPfp: next });
+      await recordAdminLog('PFP_SYSTEM_BAN', target, next ? 'Banned from PFP system' : 'Unbanned from PFP system');
+      showToast(next ? `Banned @${target} from PFP system.` : `Unbanned @${target} from PFP system.`, 'info');
+    }
+
+    async function adminTogglePostingBan() {
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminRestrictTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
+      if (!target) { showToast('Enter a target username first.', 'error'); return; }
+      const curr = getUserRestrictions(target);
+      const next = !curr.noPost;
+      await broadcastSocialEvent('RESTRICT_USER', { target, noPost: next });
+      await recordAdminLog('POSTING_BAN', target, next ? 'Banned from posting clips' : 'Unbanned from posting clips');
+      showToast(next ? `Banned @${target} from posting.` : `Unbanned @${target} from posting.`, 'info');
+    }
+
+    async function adminTempBanFromChat() {
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminRestrictTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
+      const mins = Math.max(1, parseInt(document.getElementById('adminChatMuteMinutes').value || '15', 10));
+      if (!target) { showToast('Enter a target username first.', 'error'); return; }
+      const until = Date.now() + (mins * 60 * 1000);
+      await broadcastSocialEvent('RESTRICT_USER', { target, chatMutedUntil: until });
+      await recordAdminLog('CHAT_TEMP_MUTE', target, `Muted from chat for ${mins} minutes`);
+      showToast(`Muted @${target} from chat for ${mins} minutes.`, 'success');
+    }
+
+    async function adminToggleGlobalLockdown() {
+      if (!isAdminUser(currentUser)) return;
+      const next = !socialState.globalLockdown;
+      await broadcastSocialEvent('GLOBAL_LOCKDOWN', { locked: next });
+      await recordAdminLog('GLOBAL_LOCKDOWN', 'Global Lounge', next ? 'Enabled Global Chat Lockdown' : 'Disabled Global Chat Lockdown');
+      showToast(next ? 'Global Chat Lockdown enabled.' : 'Global Chat Lockdown disabled.', 'info');
+    }
+
+    function renderTicketRepliesThreadHtml(tkt, inputDomId) {
+      const replies = tkt.replies || [];
+      const repliesListHtml = replies.length === 0
+        ? `<p class="text-[11px] text-slate-500 italic">No replies yet.</p>`
+        : replies.map(r => `
+            <div class="p-2.5 rounded-xl ${r.isAdmin ? 'bg-indigo-500/15 border border-indigo-400/30' : 'bg-black/30 border border-white/10'} text-xs space-y-0.5">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-extrabold ${r.isAdmin ? 'text-indigo-300' : 'text-slate-300'}">
+                  ${r.isAdmin ? '<i class="fa-solid fa-shield-halved mr-1"></i>Admin' : '@' + escapeHTML(r.sender)}
+                </span>
+                <span class="text-slate-500">${formatTime(r.ts)}</span>
+              </div>
+              <p class="text-slate-100 break-words">${escapeHTML(r.text)}</p>
+            </div>
+          `).join('');
+
+      return `
+        <div class="pt-2 border-t border-white/10 space-y-2">
+          <div class="space-y-1.5">${repliesListHtml}</div>
+          ${tkt.status !== 'Resolved' ? `
+            <div class="flex items-center gap-2 pt-1">
+              <input type="text" id="${inputDomId}" maxlength="300" placeholder="${isAdminUser(currentUser) ? 'Reply to user for more info...' : 'Reply to Admin...'}" class="flex-1 px-3 py-2 bg-darkCard border border-darkBorder rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500">
+              <button type="button" onclick="sendTicketReply('${tkt.id}', '${inputDomId}')" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold rounded-xl text-xs shrink-0">
+                Reply
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderSupportTab() {
+      if (!currentUser) return;
+      const memberView = document.getElementById('memberSupportContainer');
+      const modView = document.getElementById('modSupportContainer');
+      const adminView = document.getElementById('adminSupportContainer');
+
+      memberView.classList.add('hidden');
+      modView.classList.add('hidden');
+      adminView.classList.add('hidden');
+
+      if (isAdminUser(currentUser)) {
+        adminView.classList.remove('hidden');
+        updateBanSliderPreview();
+        updateGlobalLockdownUI();
+
+        const modReqs = socialState.modBanRequests || [];
+        const pendingModReqs = modReqs.filter(r => r.status === 'Pending');
+        document.getElementById('adminModReqBadge').innerText = `${pendingModReqs.length} Pending`;
+        const modReqListEl = document.getElementById('adminModBanRequestsList');
+        if (modReqs.length === 0) {
+          modReqListEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">No ban requests from Moderators.</p>`;
+        } else {
+          modReqListEl.innerHTML = modReqs.map(r => `
+            <div class="p-3.5 rounded-2xl bg-eclipse-950/90 border ${r.status === 'Pending' ? 'border-amber-500/40' : 'border-darkBorder opacity-70'} space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-extrabold">${escapeHTML(r.banType)}</span>
+                  <span class="font-bold text-white">Target: @${escapeHTML(r.target)}</span>
+                  <span class="text-slate-400">by Mod @${escapeHTML(r.modUser)}</span>
+                </div>
+                <span class="text-[10px] font-mono text-slate-400">${r.status} • ${formatSidebarTime(r.ts)}</span>
+              </div>
+              <p class="text-xs text-slate-200">${escapeHTML(r.reason)}</p>
+              ${r.status === 'Pending' ? `
+                <div class="flex items-center gap-2 pt-1">
+                  <button type="button" onclick="adminApproveModBanRequest('${r.id}')" class="px-3.5 py-1.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-extrabold">
+                    Approve &amp; Ban
+                  </button>
+                  <button type="button" onclick="adminDismissModBanRequest('${r.id}')" class="px-3.5 py-1.5 bg-darkCard hover:bg-slate-800 border border-darkBorder text-slate-300 rounded-xl text-xs font-bold">
+                    Dismiss
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `).join('');
+        }
+
+        const tickets = socialState.supportTickets || [];
+        const openCount = tickets.filter(t => t.status !== 'Resolved').length;
+        document.getElementById('adminInboxCountBadge').innerText = `${openCount} Open`;
+
+        const inboxEl = document.getElementById('adminSupportInboxList');
+        if (tickets.length === 0) {
+          inboxEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No support reports in the inbox yet.</p>`;
+        } else {
+          inboxEl.innerHTML = tickets.map(tkt => `
+            <div class="p-3.5 rounded-2xl bg-eclipse-950/90 border ${tkt.status === 'Resolved' ? 'border-darkBorder opacity-75' : 'border-indigo-500/35'} space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-extrabold">${escapeHTML(tkt.category)}</span>
+                  <span class="text-xs font-bold text-white">from @${escapeHTML(tkt.reporter)}</span>
+                  ${tkt.targetUser ? `<span class="text-[11px] text-rose-400 font-mono">→ @${escapeHTML(tkt.targetUser)}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] text-slate-400">${formatSidebarTime(tkt.ts)}</span>
+                  ${tkt.status !== 'Resolved'
+                    ? `<button onclick="adminResolveTicket('${tkt.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600 text-emerald-300 hover:text-white text-[10px] font-extrabold transition-all">Mark Resolved</button>`
+                    : `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">Resolved</span>`
+                  }
+                </div>
+              </div>
+              <p class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap">${escapeHTML(tkt.description)}</p>
+              ${renderTicketRepliesThreadHtml(tkt, `admin_tkt_reply_${tkt.id}`)}
+            </div>
+          `).join('');
+        }
+
+        const mods = socialState.moderators || [];
+        const modsListEl = document.getElementById('adminCurrentModeratorsList');
+        if (mods.length === 0) {
+          modsListEl.innerHTML = `<span class="text-[11px] text-slate-500">No Moderators assigned yet.</span>`;
+        } else {
+          modsListEl.innerHTML = mods.map(m => `
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs font-bold">
+              <i class="fa-solid fa-user-shield text-[10px]"></i> @${escapeHTML(m)}
+              <button type="button" onclick="adminRemoveModerator('${escapeHTML(m)}')" class="text-rose-300 hover:text-white text-[10px]">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </span>
+          `).join('');
+        }
+
+        const vips = socialState.vips || [];
+        const vipsListEl = document.getElementById('adminCurrentVipsList');
+        if (vipsListEl) {
+          if (vips.length === 0) {
+            vipsListEl.innerHTML = `<span class="text-[11px] text-slate-500">No VIPs assigned yet.</span>`;
+          } else {
+            vipsListEl.innerHTML = vips.map(v => `
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200 text-xs font-bold">
+                <i class="fa-solid fa-crown text-[10px]"></i> @${escapeHTML(v)}
+                <button type="button" onclick="adminRemoveVip('${escapeHTML(v)}')" class="text-rose-300 hover:text-white text-[10px]">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </span>
+            `).join('');
+          }
+        }
+
+        const ipBans = socialState.ipDeviceBans || [];
+        document.getElementById('activeIpBansCount').innerText = `${ipBans.length} active`;
+        const ipListEl = document.getElementById('activeIpBansList');
+        if (ipBans.length === 0) {
+          ipListEl.innerHTML = `<p class="text-[11px] text-slate-500">No active IP or device bans.</p>`;
+        } else {
+          ipListEl.innerHTML = ipBans.map(b => `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-eclipse-950 border border-rose-500/30 text-[11px]">
+              <div class="min-w-0">
+                <div class="font-bold text-rose-300">@${escapeHTML(b.username || 'unknown')} • IP: ${escapeHTML(b.ip || 'Device-Only')}</div>
+                <div class="text-slate-400 truncate">${escapeHTML(b.reason || '')}</div>
+              </div>
+              <button type="button" onclick="adminRemoveIpDeviceBan('${b.id}', '${escapeHTML(b.username || '')}')" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white font-bold shrink-0">
+                Unban
+              </button>
+            </div>
+          `).join('');
+        }
+
+        const logs = socialState.adminLogs || [];
+        document.getElementById('adminLogCountBadge').innerText = `${logs.length} entries`;
+        const logsEl = document.getElementById('adminAuditLogsList');
+        if (logs.length === 0) {
+          logsEl.innerHTML = `<p class="text-slate-500 text-center py-4">No audit logs recorded yet.</p>`;
+        } else {
+          logsEl.innerHTML = logs.map(l => `
+            <div class="p-2.5 rounded-xl bg-eclipse-950/90 border border-darkBorder flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <div>
+                <span class="text-emerald-400 font-bold">[${escapeHTML(l.action)}]</span>
+                <span class="text-white font-bold">@${escapeHTML(l.actor)}</span>
+                <span class="text-slate-400">→</span>
+                <span class="text-amber-300 font-bold">@${escapeHTML(l.target)}</span>
+                <span class="text-slate-300 ml-1">${escapeHTML(l.details)}</span>
+              </div>
+              <span class="text-[10px] text-slate-500 shrink-0">${formatSidebarTime(l.ts)}</span>
+            </div>
+          `).join('');
+        }
+      } else if (isModeratorUser(currentUser)) {
+        modView.classList.remove('hidden');
+        const myReqs = (socialState.modBanRequests || []).filter(r => r.modUser === currentUser.username_lower);
+        const modOwnEl = document.getElementById('modOwnBanRequestsList');
+        if (myReqs.length === 0) {
+          modOwnEl.innerHTML = `<p class="text-xs text-slate-500">You haven't submitted any ban requests yet.</p>`;
+        } else {
+          modOwnEl.innerHTML = myReqs.map(r => `
+            <div class="p-3 rounded-2xl bg-eclipse-950/90 border border-darkBorder flex items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="font-extrabold text-amber-300">${escapeHTML(r.banType)}</span>
+                <span class="text-white font-bold ml-1">→ @${escapeHTML(r.target)}</span>
+                <p class="text-slate-400 mt-0.5">${escapeHTML(r.reason)}</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full ${r.status === 'Approved' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-300'} text-[10px] font-bold shrink-0">${escapeHTML(r.status)}</span>
+            </div>
+          `).join('');
+        }
+      } else {
+        memberView.classList.remove('hidden');
+        const myTickets = (socialState.supportTickets || []).filter(t => t.reporter === currentUser.username_lower);
+        const myTicketsEl = document.getElementById('memberSubmittedTicketsList');
+        if (myTickets.length === 0) {
+          myTicketsEl.innerHTML = `<p class="text-xs text-slate-500">You have not submitted any reports yet.</p>`;
+        } else {
+          myTicketsEl.innerHTML = myTickets.map(t => `
+            <div class="p-3.5 rounded-2xl bg-eclipse-950/90 border border-darkBorder space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-eclipse-400">${escapeHTML(t.category)}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${t.status === 'Resolved' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHTML(t.status)}</span>
+              </div>
+              <p class="text-xs text-slate-200">${escapeHTML(t.description)}</p>
+              ${renderTicketRepliesThreadHtml(t, `member_tkt_reply_${t.id}`)}
+            </div>
+          `).join('');
         }
       }
     }
 
-    // MODALS: PATCH NOTES, LIGHTBOX, SETTINGS, & SERVER RESTART
+    // PATCH NOTES, LIGHTBOX & SETTINGS MODALS
     function openPatchNotesModal() {
       document.getElementById('patchNotesModal').classList.remove('hidden');
     }
-
     function closePatchNotesModal() {
       document.getElementById('patchNotesModal').classList.add('hidden');
     }
-
     function openImageLightbox(src) {
       document.getElementById('lightboxImg').src = src;
       document.getElementById('imageLightbox').classList.remove('hidden');
     }
-
     function closeImageLightbox() {
       document.getElementById('imageLightbox').classList.add('hidden');
-      document.getElementById('lightboxImg').src = '';
     }
 
     function openSettingsModal() {
-      const currentThemeId = localStorage.getItem('eclipse_theme_v1') || 'midnight';
+      const currentThemeId = safeStorageGet('eclipse_theme_v1') || 'midnight';
       const grid = document.getElementById('themeSelectorGrid');
       grid.innerHTML = ECLIPSE_THEMES.map(t => {
         const active = t.id === currentThemeId;
         return `
-          <button type="button" onclick="selectAppTheme('${t.id}')" class="p-3 rounded-2xl border text-left flex items-center gap-2.5 transition-all ${active ? 'border-white bg-white/10 shadow-lg' : 'border-darkBorder bg-eclipse-950/80 hover:border-slate-500'}">
-            <span class="w-5 h-5 rounded-full shrink-0 border border-white/30" style="background: linear-gradient(135deg, ${t.a500}, ${t.bg900});"></span>
-            <span class="text-xs font-bold text-white truncate">${t.name}</span>
+          <button type="button" onclick="selectAppTheme('${t.id}')" class="p-3 rounded-2xl border text-left transition-all flex items-center justify-between ${active ? 'border-white bg-white/10 shadow-lg' : 'border-darkBorder bg-eclipse-950/80 hover:border-slate-600'}">
+            <div>
+              <div class="text-xs font-extrabold text-white">${t.name}</div>
+              <div class="flex items-center gap-1.5 mt-1.5">
+                <span class="w-4 h-4 rounded-full border border-white/20" style="background:${t.bg950}"></span>
+                <span class="w-4 h-4 rounded-full border border-white/20" style="background:${t.card}"></span>
+                <span class="w-4 h-4 rounded-full border border-white/20" style="background:${t.a500}"></span>
+              </div>
+            </div>
+            ${active ? '<i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>' : ''}
           </button>
         `;
       }).join('');
 
       const adminControls = document.getElementById('adminServerControls');
-      if (isAdminUser(currentUser)) adminControls.classList.remove('hidden');
-      else adminControls.classList.add('hidden');
+      if (adminControls) {
+        if (isAdminUser(currentUser)) adminControls.classList.remove('hidden');
+        else adminControls.classList.add('hidden');
+      }
 
       document.getElementById('settingsModal').classList.remove('hidden');
     }
@@ -5430,492 +6127,93 @@
 
     async function changeAccountPassword(e) {
       e.preventDefault();
-      if (!currentUser || !supabaseClient) return;
-      const currPass = document.getElementById('currentPasswordInput').value;
-      const newPass = document.getElementById('newPasswordInput').value;
-      const confirmPass = document.getElementById('confirmNewPasswordInput').value;
+      if (!currentUser) return;
 
+      const currInput = document.getElementById('currentPasswordInput');
+      const newInput = document.getElementById('newPasswordInput');
+      const confirmInput = document.getElementById('confirmNewPasswordInput');
+      const btn = document.getElementById('changePasswordSubmitBtn');
+
+      const currentPass = currInput.value;
+      const newPass = newInput.value;
+      const confirmPass = confirmInput.value;
+
+      if (newPass.length < 6 || newPass.length > 20) {
+        showToast('New password must be 6-20 characters long.', 'error');
+        return;
+      }
       if (newPass !== confirmPass) {
         showToast('New passwords do not match.', 'error');
         return;
       }
-      if (newPass.length < 6 || newPass.length > 20) {
-        showToast('Password must be 6-20 characters.', 'error');
-        return;
+
+      btn.disabled = true;
+      btn.innerText = 'Updating password...';
+
+      try {
+        let verifiedCurrent = false;
+        const lower = currentUser.username_lower;
+
+        if (supabaseClient) {
+          const { data: dbRow } = await supabaseClient
+            .from('users')
+            .select('id, password')
+            .eq('username_lower', lower)
+            .maybeSingle();
+
+          if (dbRow && dbRow.password) {
+            verifiedCurrent = String(dbRow.password).trim() === String(currentPass).trim();
+          }
+        }
+
+        if (!verifiedCurrent) {
+          const localStored = currentUser.password || savedAccountsVault[lower]?.password || '';
+          if (localStored && String(localStored).trim() === String(currentPass).trim()) {
+            verifiedCurrent = true;
+          }
+        }
+
+        if (!verifiedCurrent) {
+          showToast('Current password is incorrect.', 'error');
+          return;
+        }
+
+        if (supabaseClient) {
+          const { error: updateErr } = await supabaseClient
+            .from('users')
+            .update({ password: newPass })
+            .eq('username_lower', lower);
+
+          if (updateErr) {
+            showToast('Failed to update password in database: ' + updateErr.message, 'error');
+            return;
+          }
+        }
+
+        currentUser.password = newPass;
+        saveAccountToLocalVault(currentUser, newPass);
+        saveDeviceSession(currentUser, newPass);
+
+        currInput.value = '';
+        newInput.value = '';
+        confirmInput.value = '';
+        showToast('Password updated successfully!', 'success');
+      } catch (err) {
+        showToast('Error updating password: ' + (err.message || 'Unknown error'), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Update Password';
       }
-
-      const { data: userRow } = await supabaseClient
-        .from('users')
-        .select('id, password')
-        .eq('username_lower', currentUser.username_lower)
-        .maybeSingle();
-
-      if (!userRow || userRow.password !== currPass) {
-        showToast('Current password is incorrect.', 'error');
-        return;
-      }
-
-      await supabaseClient.from('users').update({ password: newPass }).eq('id', userRow.id);
-      currentUser.password = newPass;
-      saveAccountToLocalVault(currentUser, newPass);
-      document.getElementById('currentPasswordInput').value = '';
-      document.getElementById('newPasswordInput').value = '';
-      document.getElementById('confirmNewPasswordInput').value = '';
-      closeSettingsModal();
-      showToast('Password updated successfully!', 'success');
     }
 
     async function adminRestartServers() {
       if (!isAdminUser(currentUser)) return;
-      await recordAdminLog('SERVER_RESTART', 'ALL', 'Triggered remote session reload');
-      await broadcastSocialEvent('SERVER_RESTART', { ts: Date.now() });
-      showToast('Restarting all active sessions...', 'info');
-      setTimeout(() => location.reload(), 1000);
+      showToast('Broadcasting server restart to all connected clients...', 'info');
+      await broadcastSocialEvent('SERVER_RESTART', { ts: Date.now(), by: currentUser.username });
+      setTimeout(() => location.reload(), 900);
     }
 
-    // MODERATOR 2-MINUTE TIMEOUT & BAN REQUESTS
-    async function modApplyTwoMinuteTimeout(explicitTarget = null) {
-      if (!isModeratorUser(currentUser) && !isAdminUser(currentUser)) return;
-      const targetInp = document.getElementById('modTimeoutTargetInput');
-      const reasonInp = document.getElementById('modTimeoutReasonInput');
-      const target = (explicitTarget || (targetInp ? targetInp.value : '') || '').trim().toLowerCase().replace(/^@/, '');
-      const reason = ((reasonInp ? reasonInp.value : '') || '2-minute timeout by Moderator').trim();
-
-      if (!target) {
-        showToast('Enter a username to timeout.', 'error');
-        return;
-      }
-      if (isAdminUser(target) || isModeratorUser(target)) {
-        showToast('You cannot timeout Admins or fellow Moderators.', 'error');
-        return;
-      }
-
-      if (targetInp && !explicitTarget) targetInp.value = '';
-      if (reasonInp && !explicitTarget) reasonInp.value = '';
-
-      const until = Date.now() + (2 * 60 * 1000);
-      await broadcastSocialEvent('RESTRICT_USER', { target, chatMutedUntil: until });
-      await recordAdminLog('MOD_TIMEOUT_2M', target, reason);
-      showToast(`Timed out @${target} for 2 minutes.`, 'success');
-    }
-
-    async function modQuickTimeoutFromProfile(targetLower) {
-      await modApplyTwoMinuteTimeout(targetLower);
-    }
-
-    async function modSubmitBanRequest(e) {
-      e.preventDefault();
-      if (!currentUser) return;
-      const target = (document.getElementById('modBanReqTargetInput').value || '').trim().toLowerCase().replace(/^@/, '');
-      const punishment = document.getElementById('modBanReqTypeSelect').value;
-      const reason = (document.getElementById('modBanReqReasonInput').value || '').trim();
-      if (!target || !reason) return;
-
-      if (isAdminUser(target)) {
-        showToast('Cannot submit a ban request against an Admin.', 'error');
-        return;
-      }
-
-      const reqObj = {
-        id: 'mreq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        moderator: currentUser.username_lower,
-        target,
-        punishment,
-        reason,
-        status: 'Pending',
-        createdAt: Date.now()
-      };
-
-      document.getElementById('modBanReqTargetInput').value = '';
-      document.getElementById('modBanReqReasonInput').value = '';
-      await broadcastSocialEvent('MOD_BAN_REQUEST', { request: reqObj });
-      await recordAdminLog('MOD_BAN_REQUEST', target, `${punishment}: ${reason}`);
-      showToast('Ban request sent to Admins!', 'success');
-      renderSupportTab();
-    }
-
-    async function adminApproveModBanRequest(reqId) {
-      const req = (socialState.modBanRequests || []).find(r => r.id === reqId);
-      if (!req || !isAdminUser(currentUser)) return;
-      const target = req.target.toLowerCase();
-
-      if (req.punishment.includes('IP + Device')) {
-        await adminApplyIpDeviceBan(target, req.reason);
-      } else if (req.punishment.includes('Permanent')) {
-        await broadcastSocialEvent('BAN_TOGGLE', {
-          target,
-          banned: true,
-          permanent: true,
-          until: null,
-          reason: req.reason
-        });
-      } else {
-        let durationMs = 30 * 60 * 1000;
-        if (req.punishment.includes('2 Hours')) durationMs = 2 * 3600 * 1000;
-        else if (req.punishment.includes('1 Day')) durationMs = 24 * 3600 * 1000;
-        else if (req.punishment.includes('7 Days')) durationMs = 7 * 24 * 3600 * 1000;
-
-        await broadcastSocialEvent('BAN_TOGGLE', {
-          target,
-          banned: true,
-          permanent: false,
-          until: Date.now() + durationMs,
-          reason: req.reason
-        });
-      }
-
-      await broadcastSocialEvent('MOD_BAN_REQ_STATUS', { reqId, status: 'Approved' });
-      await recordAdminLog('APPROVE_MOD_REQ', target, `Approved ${req.punishment} requested by @${req.moderator}`);
-      showToast(`Approved ban for @${target}!`, 'success');
-      renderSupportTab();
-    }
-
-    async function adminDismissModBanRequest(reqId) {
-      await broadcastSocialEvent('MOD_BAN_REQ_STATUS', { reqId, status: 'Dismissed' });
-      showToast('Ban request dismissed.', 'info');
-      renderSupportTab();
-    }
-
-    // ADMIN BAN SLIDERS & IP/DEVICE BAN CONTROLS
-    const BAN_UNITS = [
-      { label: 'Seconds', ms: 1000 },
-      { label: 'Minutes', ms: 60 * 1000 },
-      { label: 'Hours', ms: 3600 * 1000 },
-      { label: 'Days', ms: 24 * 3600 * 1000 },
-      { label: 'Weeks', ms: 7 * 24 * 3600 * 1000 },
-      { label: 'Months', ms: 30 * 24 * 3600 * 1000 },
-      { label: 'Years', ms: 365 * 24 * 3600 * 1000 }
-    ];
-
-    function updateBanSliderPreview() {
-      const amtEl = document.getElementById('banAmountSlider');
-      const unitEl = document.getElementById('banUnitSlider');
-      if (!amtEl || !unitEl) return;
-      const amt = Number(amtEl.value || 10);
-      const unit = BAN_UNITS[Number(unitEl.value || 1)] || BAN_UNITS[1];
-      document.getElementById('banAmountValueLabel').innerText = amt;
-      document.getElementById('banUnitValueLabel').innerText = unit.label;
-      document.getElementById('banDurationPreviewBadge').innerText = `${amt} ${unit.label}`;
-    }
-
-    function jumpToAdminModerateUser(targetLower) {
-      switchMainTab('support');
-      const bInp = document.getElementById('adminBanTargetUser');
-      const rInp = document.getElementById('adminRestrictTargetUser');
-      if (bInp) bInp.value = targetLower;
-      if (rInp) rInp.value = targetLower;
-    }
-
-    async function adminApplyTempBan() {
-      if (!isAdminUser(currentUser)) return;
-      const target = (document.getElementById('adminBanTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
-      const reason = (document.getElementById('adminBanReasonInput').value || 'Temporarily banned by Admin').trim();
-      if (!target || isAdminUser(target)) {
-        showToast('Enter a valid non-admin username.', 'error');
-        return;
-      }
-      const amt = Number(document.getElementById('banAmountSlider').value || 10);
-      const unit = BAN_UNITS[Number(document.getElementById('banUnitSlider').value || 1)] || BAN_UNITS[1];
-      const until = Date.now() + (amt * unit.ms);
-
-      await broadcastSocialEvent('BAN_TOGGLE', { target, banned: true, permanent: false, until, reason });
-      await recordAdminLog('TEMP_BAN', target, `${amt} ${unit.label} — ${reason}`);
-      showToast(`Temp-banned @${target} for ${amt} ${unit.label}.`, 'success');
-      renderSupportTab();
-    }
-
-    async function adminApplyPermaBan() {
-      if (!isAdminUser(currentUser)) return;
-      const target = (document.getElementById('adminBanTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
-      const reason = (document.getElementById('adminBanReasonInput').value || 'Permanently banned by Admin').trim();
-      if (!target || isAdminUser(target)) {
-        showToast('Enter a valid non-admin username.', 'error');
-        return;
-      }
-      await broadcastSocialEvent('BAN_TOGGLE', { target, banned: true, permanent: true, until: null, reason });
-      await recordAdminLog('PERMA_BAN', target, reason);
-      showToast(`Permanently banned @${target}.`, 'success');
-      renderSupportTab();
-    }
-
-    async function adminApplyIpDeviceBan(explicitTarget = null, explicitReason = null) {
-      if (!isAdminUser(currentUser)) return;
-      const target = (explicitTarget || document.getElementById('adminBanTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
-      const reason = (explicitReason || document.getElementById('adminBanReasonInput').value || 'IP & Device Banned by Admin').trim();
-      if (!target || isAdminUser(target)) {
-        showToast('Enter a valid non-admin username.', 'error');
-        return;
-      }
-
-      const telemetry = (socialState.userTelemetry || {})[target] || {};
-      const entry = {
-        id: 'ipban_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        username: target,
-        ip: telemetry.ip || '',
-        deviceFp: telemetry.deviceFp || '',
-        reason,
-        createdAt: Date.now()
-      };
-
-      await broadcastSocialEvent('BAN_TOGGLE', { target, banned: true, permanent: true, until: null, reason });
-      await broadcastSocialEvent('IP_DEVICE_BAN', { entry });
-      await recordAdminLog('IP_DEVICE_BAN', target, `IP: ${entry.ip || 'unknown'} | Device: ${entry.deviceFp || 'unknown'}`);
-      showToast(`IP & Device Banned @${target}!`, 'success');
-      renderSupportTab();
-    }
-
-    async function adminUnbanIpDeviceEntry(banId, username = '') {
-      if (!isAdminUser(currentUser)) return;
-      await broadcastSocialEvent('IP_DEVICE_UNBAN', { id: banId, username });
-      if (username) {
-        await broadcastSocialEvent('BAN_TOGGLE', { target: username, banned: false });
-      }
-      await recordAdminLog('IP_DEVICE_UNBAN', username || banId, 'Lifted IP/Device ban');
-      showToast(`Unbanned ${username ? '@' + username : 'entry'}!`, 'success');
-      renderSupportTab();
-    }
-
-    async function adminLiftAllBansForUser() {
-      if (!isAdminUser(currentUser)) return;
-      const target = (document.getElementById('adminBanTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
-      if (!target) {
-        showToast('Enter a username to unban.', 'error');
-        return;
-      }
-      await broadcastSocialEvent('BAN_TOGGLE', { target, banned: false });
-      await broadcastSocialEvent('IP_DEVICE_UNBAN', { username: target });
-      await broadcastSocialEvent('RESTRICT_USER', { target, noPfp: false, noPost: false, chatMutedUntil: 0 });
-      await recordAdminLog('UNBAN_ALL', target, 'Cleared account, IP/device, and chat bans');
-      showToast(`Cleared all bans & restrictions for @${target}!`, 'success');
-      renderSupportTab();
-    }
-
-    // TARGETED FEATURE RESTRICTIONS
-    async function adminRemoveUserPfp() {
-      const target = (document.getElementById('adminRestrictTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
-      if (!target || isAdminUser(target)) return showToast('Enter a valid non-admin username.', 'error');
-      await broadcastSocialEvent('PROFILE_UPDATE', { username_lower: target, avatarUrl: null });
-      await recordAdminLog('REMOVE_PFP', target, 'Removed user profile picture');
-      showToast(`Removed @${target}'s profile picture.`, 'info');
-    }
-
-    async function adminTogglePfpSystemBan() {
-      const target = (document.getElementById('adminRestrictTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
-      if (!target || isAdminUser(target)) return showToast('Enter a valid non-admin username.', 'error');
-      const next = !getUserRestrictions(target).noPfp;
-      await broadcastSocialEvent('RESTRICT_USER', { target, noPfp: next });
-      await recordAdminLog('TOGGLE_PFP_BAN', target, `PFP Ban: ${next ? 'ON' : 'OFF'}`);
-      showToast(`PFP System Ban for @${target}: ${next ? 'ENABLED' : 'DISABLED'}`, 'info');
-    }
-
-    async function adminTogglePostingBan() {
-      const target = (document.getElementById('adminRestrictTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
-      if (!target || isAdminUser(target)) return showToast('Enter a valid non-admin username.', 'error');
-      const next = !getUserRestrictions(target).noPost;
-      await broadcastSocialEvent('RESTRICT_USER', { target, noPost: next });
-      await recordAdminLog('TOGGLE_POST_BAN', target, `Posting Ban: ${next ? 'ON' : 'OFF'}`);
-      showToast(`Posting Ban for @${target}: ${next ? 'ENABLED' : 'DISABLED'}`, 'info');
-    }
-
-    async function adminTempBanFromChat() {
-      const target = (document.getElementById('adminRestrictTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
-      const mins = Math.max(1, Number(document.getElementById('adminChatMuteMinutes').value || 15));
-      if (!target || isAdminUser(target)) return showToast('Enter a valid non-admin username.', 'error');
-      await broadcastSocialEvent('RESTRICT_USER', { target, chatMutedUntil: Date.now() + mins * 60 * 1000 });
-      await recordAdminLog('CHAT_MUTE', target, `Muted from chat for ${mins}m`);
-      showToast(`Muted @${target} from chat for ${mins} minutes.`, 'success');
-    }
-
-    async function adminToggleGlobalLockdown() {
-      if (!isAdminUser(currentUser)) return;
-      const next = !socialState.globalLockdown;
-      await broadcastSocialEvent('GLOBAL_LOCKDOWN', { locked: next });
-      await recordAdminLog('GLOBAL_LOCKDOWN', 'GLOBAL', next ? 'Enabled Global Chat Lockdown' : 'Disabled Global Chat Lockdown');
-    }
-
-    // RENDER SUPPORT, MODERATOR, & ADMIN PANELS
-    function renderSupportTab() {
-      if (!currentUser) return;
-      const isAdm = isAdminUser(currentUser);
-      const isMod = isModeratorUser(currentUser);
-
-      const memberBox = document.getElementById('memberSupportContainer');
-      const modBox = document.getElementById('modSupportContainer');
-      const adminBox = document.getElementById('adminSupportContainer');
-
-      memberBox.classList.toggle('hidden', isAdm || isMod);
-      modBox.classList.toggle('hidden', !isMod);
-      adminBox.classList.toggle('hidden', !isAdm);
-
-      if (isAdm) {
-        // 1. Moderator Ban Requests Queue
-        const reqs = socialState.modBanRequests || [];
-        const pendingReqs = reqs.filter(r => r.status === 'Pending');
-        document.getElementById('adminModReqBadge').innerText = `${pendingReqs.length} Pending`;
-        const reqListEl = document.getElementById('adminModBanRequestsList');
-        reqListEl.innerHTML = reqs.length === 0
-          ? `<p class="text-xs text-slate-500">No Moderator ban requests yet.</p>`
-          : reqs.map(r => `
-              <div class="p-3.5 rounded-2xl bg-eclipse-950/90 border border-darkBorder space-y-2">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <div class="text-xs font-extrabold text-white">
-                    <span class="text-emerald-400">@${escapeHTML(r.moderator)}</span> requested <span class="text-amber-300">${escapeHTML(r.punishment)}</span> for <span class="text-rose-400">@${escapeHTML(r.target)}</span>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Pending' ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-700 text-slate-300'}">${escapeHTML(r.status)}</span>
-                </div>
-                <p class="text-xs text-slate-300">${escapeHTML(r.reason)}</p>
-                ${r.status === 'Pending' ? `
-                  <div class="flex items-center gap-2 pt-1">
-                    <button type="button" onclick="adminApproveModBanRequest('${r.id}')" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs">Approve &amp; Ban</button>
-                    <button type="button" onclick="adminDismissModBanRequest('${r.id}')" class="px-3 py-1.5 rounded-xl bg-darkCard hover:bg-slate-800 text-slate-300 font-bold text-xs">Dismiss</button>
-                  </div>
-                ` : ''}
-              </div>
-            `).join('');
-
-        // 2. Support Inbox with Direct Reply Thread
-        const tickets = socialState.supportTickets || [];
-        const openCount = tickets.filter(t => t.status !== 'Resolved').length;
-        document.getElementById('adminInboxCountBadge').innerText = `${openCount} Open`;
-        const inboxEl = document.getElementById('adminSupportInboxList');
-        inboxEl.innerHTML = tickets.length === 0
-          ? `<p class="text-xs text-slate-500">No support tickets submitted yet.</p>`
-          : tickets.map(t => {
-              const repliesHtml = (t.replies || []).map(rep => `
-                <div class="pl-3 border-l-2 ${rep.role === 'Admin' ? 'border-indigo-400' : 'border-slate-600'} text-xs py-1">
-                  <span class="font-extrabold ${rep.role === 'Admin' ? 'text-indigo-300' : 'text-slate-200'}">@${escapeHTML(rep.sender)} (${escapeHTML(rep.role)}):</span>
-                  <span class="text-slate-300 ml-1">${escapeHTML(rep.text)}</span>
-                </div>
-              `).join('');
-              return `
-                <div class="p-3.5 rounded-2xl bg-eclipse-950/90 border border-darkBorder space-y-2.5">
-                  <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <div class="text-xs font-extrabold text-white">
-                      [${escapeHTML(t.category)}] from <span class="text-indigo-300">@${escapeHTML(t.author)}</span>
-                      ${t.targetUser ? ` → Target: <span class="text-rose-400">@${escapeHTML(t.targetUser)}</span>` : ''}
-                    </div>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.status === 'Resolved' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHTML(t.status || 'Open')}</span>
-                  </div>
-                  <p class="text-xs text-slate-200 whitespace-pre-wrap">${escapeHTML(t.description)}</p>
-                  ${repliesHtml ? `<div class="space-y-1.5 pt-1">${repliesHtml}</div>` : ''}
-                  <div class="flex items-center gap-2 pt-1">
-                    <input type="text" id="adminReplyInput_${t.id}" placeholder="Reply to @${escapeHTML(t.author)}..." class="flex-1 px-3 py-1.5 bg-darkCard border border-darkBorder rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500">
-                    <button type="button" onclick="replyToSupportTicket('${t.id}', 'adminReplyInput_${t.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs">Reply</button>
-                    ${t.status !== 'Resolved' ? `<button type="button" onclick="resolveSupportTicket('${t.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600/25 hover:bg-emerald-600 text-emerald-200 hover:text-white font-bold text-xs">Resolve</button>` : ''}
-                  </div>
-                </div>
-              `;
-            }).join('');
-
-        // 3. Current Moderators List
-        const mods = socialState.moderators || [];
-        const modListEl = document.getElementById('adminCurrentModeratorsList');
-        modListEl.innerHTML = mods.length === 0
-          ? `<span class="text-xs text-slate-500">No Moderators assigned yet.</span>`
-          : mods.map(m => `
-              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-bold text-emerald-300">
-                <span>@${escapeHTML(m)}</span>
-                <button type="button" onclick="adminRemoveModerator('${escapeHTML(m)}')" title="Remove Mod" class="text-rose-400 hover:text-rose-300">
-                  <i class="fa-solid fa-xmark"></i>
-                </button>
-              </div>
-            `).join('');
-
-        // 3b. Current VIP Members List
-        const vips = socialState.vips || [];
-        const vipListEl = document.getElementById('adminCurrentVipsList');
-        if (vipListEl) {
-          vipListEl.innerHTML = vips.length === 0
-            ? `<span class="text-xs text-slate-500">No VIPs assigned yet (0 auto-VIPs).</span>`
-            : vips.map(v => `
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs font-bold text-amber-300">
-                  <i class="fa-solid fa-crown text-[10px]"></i>
-                  <span>@${escapeHTML(v)}</span>
-                  <button type="button" onclick="adminRemoveVip('${escapeHTML(v)}')" title="Remove VIP" class="text-rose-400 hover:text-rose-300">
-                    <i class="fa-solid fa-xmark"></i>
-                  </button>
-                </div>
-              `).join('');
-        }
-
-        // 4. Active IP & Device Bans List
-        const ipBans = socialState.ipDeviceBans || [];
-        document.getElementById('activeIpBansCount').innerText = `${ipBans.length} active`;
-        const ipListEl = document.getElementById('activeIpBansList');
-        ipListEl.innerHTML = ipBans.length === 0
-          ? `<p class="text-xs text-slate-500">No active IP or Device bans.</p>`
-          : ipBans.map(b => `
-              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-eclipse-950 border border-rose-500/30 text-xs">
-                <div class="min-w-0">
-                  <div class="font-extrabold text-rose-300">@${escapeHTML(b.username || 'unknown')} <span class="text-[10px] font-mono text-slate-400">(${escapeHTML(b.ip || 'Device FP')})</span></div>
-                  <div class="text-[11px] text-slate-400 truncate">${escapeHTML(b.reason || '')}</div>
-                </div>
-                <button type="button" onclick="adminUnbanIpDeviceEntry('${b.id}', '${escapeHTML(b.username || '')}')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shrink-0">
-                  Unban
-                </button>
-              </div>
-            `).join('');
-
-        // 5. Audit Logs
-        const logs = socialState.adminLogs || [];
-        document.getElementById('adminLogCountBadge').innerText = `${logs.length} entries`;
-        const logsEl = document.getElementById('adminAuditLogsList');
-        logsEl.innerHTML = logs.length === 0
-          ? `<p class="text-slate-500">No audit log entries yet.</p>`
-          : logs.map(l => `
-              <div class="p-2 rounded-xl bg-eclipse-950/90 border border-darkBorder text-slate-300">
-                <span class="text-slate-500">[${formatTime(l.ts)}]</span>
-                <strong class="text-emerald-400">${escapeHTML(l.action)}</strong>
-                <span class="text-indigo-300">@${escapeHTML(l.actor)}</span> →
-                <span class="text-amber-300">@${escapeHTML(l.target)}</span>: ${escapeHTML(l.details)}
-              </div>
-            `).join('');
-      } else if (isMod) {
-        const myReqs = (socialState.modBanRequests || []).filter(r => r.moderator === currentUser.username_lower);
-        const listEl = document.getElementById('modOwnBanRequestsList');
-        listEl.innerHTML = myReqs.length === 0
-          ? `<p class="text-xs text-slate-500">You haven't submitted any ban requests yet.</p>`
-          : myReqs.map(r => `
-              <div class="p-3 rounded-2xl bg-eclipse-950 border border-darkBorder flex items-center justify-between gap-2 text-xs">
-                <div>
-                  <strong class="text-white">@${escapeHTML(r.target)}</strong> • <span class="text-amber-300">${escapeHTML(r.punishment)}</span>
-                  <div class="text-[11px] text-slate-400">${escapeHTML(r.reason)}</div>
-                </div>
-                <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold">${escapeHTML(r.status)}</span>
-              </div>
-            `).join('');
-      } else {
-        const myTickets = (socialState.supportTickets || []).filter(t => t.author === currentUser.username_lower);
-        const listEl = document.getElementById('memberSubmittedTicketsList');
-        listEl.innerHTML = myTickets.length === 0
-          ? `<p class="text-xs text-slate-500">You haven't submitted any support reports yet.</p>`
-          : myTickets.map(t => {
-              const repliesHtml = (t.replies || []).map(rep => `
-                <div class="pl-3 border-l-2 ${rep.role === 'Admin' ? 'border-indigo-400' : 'border-slate-600'} text-xs py-1">
-                  <span class="font-extrabold ${rep.role === 'Admin' ? 'text-indigo-300' : 'text-slate-200'}">@${escapeHTML(rep.sender)} (${escapeHTML(rep.role)}):</span>
-                  <span class="text-slate-300 ml-1">${escapeHTML(rep.text)}</span>
-                </div>
-              `).join('');
-              return `
-                <div class="p-3.5 rounded-2xl bg-eclipse-950/90 border border-darkBorder space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-white">${escapeHTML(t.category)}</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.status === 'Resolved' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHTML(t.status || 'Open')}</span>
-                  </div>
-                  <p class="text-xs text-slate-300">${escapeHTML(t.description)}</p>
-                  ${repliesHtml ? `<div class="space-y-1.5 pt-1">${repliesHtml}</div>` : ''}
-                  ${t.status !== 'Resolved' ? `
-                    <div class="flex items-center gap-2 pt-1">
-                      <input type="text" id="memberReplyInput_${t.id}" placeholder="Reply with more info..." class="flex-1 px-3 py-1.5 bg-darkCard border border-darkBorder rounded-xl text-xs text-white focus:outline-none focus:border-eclipse-500">
-                      <button type="button" onclick="replyToSupportTicket('${t.id}', 'memberReplyInput_${t.id}')" class="px-3 py-1.5 rounded-xl bg-eclipse-600 hover:bg-eclipse-500 text-white font-bold text-xs">Send</button>
-                    </div>
-                  ` : ''}
-                </div>
-              `;
-            }).join('');
-      }
-    }
-
+    // LIVE POLLING ENGINE & AUTO-LOGIN ON LOAD
     function startPollingFallback() {
       if (pollingInterval) clearInterval(pollingInterval);
       pollingInterval = setInterval(async () => {
@@ -5924,25 +6222,64 @@
         if (activeTab === 'global') {
           await renderGlobalMessages(true);
         } else if (activeTab === 'dms') {
-          await refreshFriendshipsAndDMsCache();
-          renderDMSidebar(false);
-          if (activeChatId) await renderDMMessages(true);
-        } else if (activeTab === 'support') {
+          await renderDMSidebar();
+          if (activeChatId) await renderDirectMessages(true);
+        } else if (activeTab === 'support' && isAdminUser(currentUser)) {
           renderSupportTab();
         }
-        if (!document.getElementById('trollPanelModal').classList.contains('hidden')) {
-          renderTrollPanelModal();
-        }
-      }, 2800);
+      }, 2500);
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      updateBanSliderPreview();
       try {
-        const savedSession = JSON.parse(localStorage.getItem('eclipse_last_session_v1') || 'null');
-        if (savedSession && savedSession.username_lower && savedSession.password) {
+        const savedSession = readDeviceSession();
+        if (savedSession && savedSession.username_lower) {
           document.getElementById('loginUser').value = savedSession.username_lower;
-          document.getElementById('loginPass').value = savedSession.password;
+          if (savedSession.password) {
+            document.getElementById('loginPass').value = savedSession.password;
+          }
+
+          await resolveClientPublicIp();
+          await syncSocialEventsFromDB();
+
+          const lowerName = savedSession.username_lower.toLowerCase();
+          const ipBan = checkCurrentIpOrDeviceBanned(lowerName);
+          const banInfo = getActiveBanInfo(lowerName);
+
+          if ((ipBan || banInfo) && !isAdminUser(lowerName)) {
+            clearDeviceSession();
+            return;
+          }
+
+          let restoredUser = null;
+          if (supabaseClient) {
+            try {
+              const { data: rows } = await supabaseClient
+                .from('users')
+                .select('id, username, username_lower, password, role')
+                .ilike('username_lower', lowerName)
+                .limit(1);
+              if (rows && rows.length > 0) {
+                restoredUser = rows[0];
+              }
+            } catch (e) {}
+          }
+
+          if (!restoredUser) {
+            restoredUser = savedAccountsVault[lowerName] || {
+              id: savedSession.id || ('local_' + lowerName),
+              username: savedSession.username || lowerName,
+              username_lower: lowerName,
+              password: savedSession.password || '',
+              role: isAdminUser(lowerName) ? 'Admin' : (savedSession.role || 'Member')
+            };
+          }
+
+          restoredUser = await ensureFareedAdmin(restoredUser);
+          saveAccountToLocalVault(restoredUser, savedSession.password || restoredUser.password || '');
+          saveDeviceSession(restoredUser, savedSession.password || restoredUser.password || '');
+          currentUser = restoredUser;
+          openApp(false);
         }
       } catch (e) {}
     });
