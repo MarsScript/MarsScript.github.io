@@ -1429,10 +1429,15 @@
         const entryFp = String(entry.deviceFp || entry.device_fp || '').trim();
         const entryHw = String(entry.hwHash || entry.hw_hash || (entryFp.startsWith('hw_') ? entryFp.split('_').slice(0, 2).join('_') : '')).trim();
         const entryUser = String(entry.username || entry.username_lower || '').toLowerCase().trim();
-        return (myIp && entryIp && entryIp === myIp) ||
-               (myIpv6 && entryIpv6 && entryIpv6 === myIpv6) ||
-               (myIp && entryIpv6 && entryIpv6 === myIp) ||
-               (myIpv6 && entryIp && entryIp === myIpv6) ||
+        const hasDeviceId = !!(entryFp || entryHw);
+        // Only match by IP if no device fingerprint exists (e.g. manual IP-only ban); otherwise ban only that 1 device
+        const ipMatch = !hasDeviceId && (
+          (myIp && entryIp && entryIp === myIp) ||
+          (myIpv6 && entryIpv6 && entryIpv6 === myIpv6) ||
+          (myIp && entryIpv6 && entryIpv6 === myIp) ||
+          (myIpv6 && entryIp && entryIp === myIpv6)
+        );
+        return ipMatch ||
                (myFp && entryFp && entryFp === myFp) ||
                (myHw && entryHw && entryHw === myHw) ||
                (lower && entryUser && entryUser === lower);
@@ -1447,9 +1452,9 @@
       const screen = document.getElementById('hardIpLockoutScreen');
       const reasonEl = document.getElementById('hardIpLockoutReason');
       const metaEl = document.getElementById('hardIpLockoutMeta');
-      if (reasonEl) reasonEl.innerText = `Reason: ${banEntry.reason || 'Permanent IP & Device Ban'}`;
+      if (reasonEl) reasonEl.innerText = `Reason: ${banEntry.reason || 'Permanent Device Ban'}`;
       if (metaEl) {
-        metaEl.innerText = `Matched IP: ${banEntry.ip || currentClientIp || 'Detected'} • Device: ${getLocalDeviceFingerprint()}`;
+        metaEl.innerText = `Banned Device ID: ${getLocalDeviceFingerprint()}`;
       }
       if (screen) screen.classList.remove('hidden');
     }
@@ -1731,7 +1736,7 @@
       const countEl = document.getElementById('headerPointsCount');
       const shopBal = document.getElementById('shopPointsBalance');
       if (!currentUser) return;
-      if (btn) btn.classList.remove('hidden');
+      if (btn) btn.classList.add('hidden');
       const pts = isAdminUser(currentUser) ? '∞' : getUserPoints(currentUser.username_lower);
       if (countEl) countEl.innerText = pts;
       if (shopBal) shopBal.innerText = pts;
@@ -1821,15 +1826,271 @@
     async function fetchAllUsersFromDB() {
       if (!supabaseClient) return;
       try {
-        const { data } = await supabaseClient.from('users').select('id, username, username_lower, role').limit(300);
+        const { data } = await supabaseClient.from('users').select('*').limit(300);
         if (Array.isArray(data) && data.length > 0) {
-          allUsersCache = data.map(u => ({
-            ...u,
-            username_lower: (u.username_lower || u.username || '').toLowerCase()
-          }));
+          allUsersCache = data.map(u => {
+            const lower = (u.username_lower || u.username || '').toLowerCase();
+            const dbAvatar = u.avatar_url || u.pfp_url || u.avatar || '';
+            if (dbAvatar) {
+              avatarUrlCache[lower] = dbAvatar;
+              if (!socialState.profiles[lower]) socialState.profiles[lower] = {};
+              if (!socialState.profiles[lower].avatarUrl) socialState.profiles[lower].avatarUrl = dbAvatar;
+            }
+            if (u.bio) {
+              if (!socialState.profiles[lower]) socialState.profiles[lower] = {};
+              if (!socialState.profiles[lower].bio) socialState.profiles[lower].bio = u.bio;
+            }
+            if (u.display_name) {
+              if (!socialState.profiles[lower]) socialState.profiles[lower] = {};
+              if (!socialState.profiles[lower].displayName) socialState.profiles[lower].displayName = u.display_name;
+            }
+            return {
+              ...u,
+              username_lower: lower
+            };
+          });
           safeStorageSet('eclipse_users_cache', JSON.stringify(allUsersCache));
+          saveSocialStateLocal();
         }
       } catch (e) {}
+    }
+
+    async function hydrateHistoricalProfileEvents() {
+      if (!supabaseClient) return;
+      try {
+        const { data } = await supabaseClient
+          .from('global_messages')
+          .select('content')
+          .like('content', `${SOCIAL_EVENT_PREFIX}%"PROFILE_UPDATE"%`)
+          .order('created_at', { ascending: true })
+          .limit(200);
+        (data || []).forEach(row => {
+          const evt = extractSocialEventFromContent(row.content);
+          if (evt && evt.type === 'PROFILE_UPDATE') applySocialEvent(evt);
+        });
+      } catch (e) {}
+    }
+
+    function openUserProfile(usernameLower) {
+      if (!currentUser) return;
+      const target = String(usernameLower || currentUser.username_lower).toLowerCase().replace(/^@/, '').trim();
+      viewingProfileUsername = target;
+      switchMainTab('profile');
+    }
+
+    function setProfileSubTab(sub) {
+      currentProfileSubTab = sub;
+      ['posts', 'favorites', 'liked'].forEach(k => {
+        const btn = document.getElementById(`profSubTab${k.charAt(0).toUpperCase() + k.slice(1)}`);
+        if (btn) {
+          btn.className = k === sub
+            ? 'py-3 text-xs font-extrabold text-white border-b-2 border-eclipse-500 flex items-center justify-center gap-1.5'
+            : 'py-3 text-xs font-bold text-slate-400 hover:text-white flex items-center justify-center gap-1.5';
+        }
+      });
+      renderProfileTab();
+    }
+
+    function renderProfileTab() {
+      if (!currentUser) return;
+      const target = (viewingProfileUsername || currentUser.username_lower).toLowerCase();
+      const isMe = target === currentUser.username_lower;
+
+      document.getElementById('viewingOtherUserBar')?.classList.toggle('hidden', isMe);
+      document.getElementById('changeIconBtn')?.classList.toggle('hidden', !isMe);
+
+      const avatarBox = document.getElementById('profileAvatarContainer');
+      if (avatarBox) avatarBox.innerHTML = getAvatarIconHtml(target, 'w-24 h-24 text-3xl');
+
+      const displayEl = document.getElementById('profileDisplayName');
+      const handleEl = document.getElementById('profileHandle');
+      if (displayEl) displayEl.innerText = getUserDisplayName(target);
+      if (handleEl) handleEl.innerText = `@${target}`;
+
+      document.getElementById('profileVerifiedBadge')?.classList.toggle('hidden', !isAdminUser(target));
+      document.getElementById('profileAdminBadge')?.classList.toggle('hidden', !isAdminUser(target));
+      document.getElementById('profileModBadge')?.classList.toggle('hidden', !isModeratorUser(target));
+      document.getElementById('profileVipBadge')?.classList.toggle('hidden', !isVipUser(target));
+      document.getElementById('profileBannedBadge')?.classList.toggle('hidden', !isAccountBanned(target));
+
+      const followingMap = socialState.follows || {};
+      const myFollowing = Array.isArray(followingMap[target]) ? followingMap[target] : [];
+      const followersCount = Object.values(followingMap).filter(arr => Array.isArray(arr) && arr.includes(target)).length;
+      const userPosts = (socialState.posts || []).filter(p => (p.author || '').toLowerCase() === target);
+      const totalLikes = userPosts.reduce((acc, p) => acc + (Array.isArray(p.likes) ? p.likes.length : 0), 0);
+      const friendsCount = friendshipsCache.filter(f =>
+        f.status === 'accepted' && (f.user_a === target || f.user_b === target)
+      ).length;
+
+      document.getElementById('statFollowing').innerText = myFollowing.length;
+      document.getElementById('statFollowers').innerText = followersCount;
+      document.getElementById('statTotalLikes').innerText = totalLikes;
+      document.getElementById('statFriends').innerText = friendsCount;
+
+      const bioEl = document.getElementById('profileBioText');
+      if (bioEl) bioEl.innerText = getUserBio(target) || (isMe ? 'No bio yet. Click "Edit Profile" to add one!' : 'No bio added.');
+
+      const actionRow = document.getElementById('profileActionRow');
+      if (actionRow) {
+        if (isMe) {
+          actionRow.innerHTML = `
+            <button type="button" onclick="openEditProfileModal()" class="px-4 py-2 rounded-xl bg-eclipse-600 hover:bg-eclipse-500 text-white font-extrabold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-pen"></i> Edit Profile
+            </button>
+            <button type="button" onclick="openSettingsModal()" class="px-4 py-2 rounded-xl bg-darkCard hover:bg-slate-800 border border-darkBorder text-slate-200 font-bold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-gear text-eclipse-400"></i> Settings &amp; Themes
+            </button>
+          `;
+        } else {
+          const isFollowing = Array.isArray(followingMap[currentUser.username_lower]) && followingMap[currentUser.username_lower].includes(target);
+          actionRow.innerHTML = `
+            <button type="button" onclick="toggleFollowUser('${escapeHTML(target)}')" class="px-4 py-2 rounded-xl ${isFollowing ? 'bg-darkCard border border-darkBorder text-slate-200' : 'bg-eclipse-600 hover:bg-eclipse-500 text-white'} font-extrabold text-xs">
+              ${isFollowing ? 'Following' : '+ Follow'}
+            </button>
+          `;
+        }
+      }
+
+      const grid = document.getElementById('profilePostsGrid');
+      if (grid) {
+        let filteredPosts = userPosts;
+        if (currentProfileSubTab === 'favorites') {
+          filteredPosts = (socialState.posts || []).filter(p => Array.isArray(p.favorites) && p.favorites.includes(target));
+        } else if (currentProfileSubTab === 'liked') {
+          filteredPosts = (socialState.posts || []).filter(p => Array.isArray(p.likes) && p.likes.includes(target));
+        }
+        grid.innerHTML = filteredPosts.length === 0
+          ? `<div class="col-span-full py-8 text-center text-xs text-slate-500">Nothing in ${currentProfileSubTab} yet.</div>`
+          : filteredPosts.map(p => `
+              <div class="rounded-2xl overflow-hidden bg-black border border-darkBorder aspect-square relative flex items-center justify-center">
+                ${p.mediaType === 'video'
+                  ? `<video src="${escapeHTML(p.mediaUrl)}" class="w-full h-full object-cover" muted></video>`
+                  : `<img src="${escapeHTML(p.mediaUrl)}" alt="Post" onclick="openImageLightbox(this.src)" class="w-full h-full object-cover cursor-zoom-in">`}
+              </div>
+            `).join('');
+      }
+    }
+
+    async function handlePfpUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !currentUser) return;
+      const restrict = getUserRestrictions(currentUser.username_lower);
+      if (restrict.noPfp && !isAdminUser(currentUser)) {
+        showToast('Your profile picture permissions are currently restricted.', 'error');
+        return;
+      }
+      try {
+        showToast('Uploading profile picture...', 'info');
+        const { blob, previewUrl } = await compressImageToBlob(file, 400, 0.85);
+        let finalUrl = await uploadBinaryToSupabaseStorage(blob, 'avatars', 'jpg');
+        if (!finalUrl) finalUrl = previewUrl;
+
+        const lower = currentUser.username_lower;
+        avatarUrlCache[lower] = finalUrl;
+        if (!socialState.profiles[lower]) socialState.profiles[lower] = {};
+        socialState.profiles[lower].avatarUrl = finalUrl;
+        saveSocialStateLocal();
+
+        await broadcastSocialEvent('PROFILE_UPDATE', { username_lower: lower, avatarUrl: finalUrl });
+        if (supabaseClient) {
+          try { await supabaseClient.from('users').update({ avatar_url: finalUrl }).eq('username_lower', lower); } catch (err) {}
+        }
+        renderProfileTab();
+        if (activeTab === 'global') renderGlobalMessages();
+        showToast('Profile picture updated!', 'success');
+      } catch (err) {
+        showToast('Failed to upload profile picture.', 'error');
+      }
+      e.target.value = '';
+    }
+
+    function openEditProfileModal() {
+      if (!currentUser) return;
+      const lower = currentUser.username_lower;
+      document.getElementById('editDisplayNameInput').value = getUserDisplayName(lower);
+      document.getElementById('editBioInput').value = getUserBio(lower);
+      updateBioCounter();
+      document.getElementById('editProfileModal').classList.remove('hidden');
+    }
+    function closeEditProfileModal() { document.getElementById('editProfileModal').classList.add('hidden'); }
+    function updateBioCounter() {
+      const len = (document.getElementById('editBioInput')?.value || '').length;
+      const el = document.getElementById('bioCharCounter');
+      if (el) el.innerText = `${len} / 400`;
+    }
+
+    async function saveProfileEdits(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const lower = currentUser.username_lower;
+      const newDisplay = censorSwearWords(document.getElementById('editDisplayNameInput').value.trim()) || currentUser.username;
+      const newBio = censorSwearWords(document.getElementById('editBioInput').value.trim());
+
+      if (!socialState.profiles[lower]) socialState.profiles[lower] = {};
+      socialState.profiles[lower].displayName = newDisplay;
+      socialState.profiles[lower].bio = newBio;
+      saveSocialStateLocal();
+
+      await broadcastSocialEvent('PROFILE_UPDATE', {
+        username_lower: lower,
+        displayName: newDisplay,
+        bio: newBio
+      });
+      closeEditProfileModal();
+      renderProfileTab();
+      showToast('Profile updated!', 'success');
+    }
+
+    function openSettingsModal() {
+      const grid = document.getElementById('themeSelectorGrid');
+      const activeTheme = safeStorageGet('eclipse_theme_v1') || 'midnight';
+      if (grid) {
+        grid.innerHTML = ECLIPSE_THEMES.map(t => `
+          <button type="button" onclick="applyTheme('${t.id}'); openSettingsModal();" class="p-3 rounded-2xl border ${activeTheme === t.id ? 'border-white bg-white/10' : 'border-darkBorder bg-eclipse-950'} flex items-center gap-2.5 text-left">
+            <span class="w-4 h-4 rounded-full shrink-0" style="background:${t.a500}"></span>
+            <span class="text-xs font-extrabold text-white truncate">${escapeHTML(t.name)}</span>
+          </button>
+        `).join('');
+      }
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+    function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
+
+    async function changeAccountPassword(e) {
+      e.preventDefault();
+      if (!currentUser || !supabaseClient) return;
+      const cur = document.getElementById('currentPasswordInput').value;
+      const next = document.getElementById('newPasswordInput').value;
+      const conf = document.getElementById('confirmNewPasswordInput').value;
+      if (next !== conf) {
+        showToast('New passwords do not match.', 'error');
+        return;
+      }
+      if (currentUser.password && String(currentUser.password) !== String(cur)) {
+        showToast('Current password is incorrect.', 'error');
+        return;
+      }
+      const { error } = await supabaseClient.from('users').update({ password: next }).eq('username_lower', currentUser.username_lower);
+      if (error) {
+        showToast('Could not update password.', 'error');
+        return;
+      }
+      currentUser.password = next;
+      saveDeviceSession(currentUser, next);
+      closeSettingsModal();
+      showToast('Password updated!', 'success');
+    }
+
+    async function toggleFollowUser(targetLower) {
+      if (!currentUser) return;
+      const me = currentUser.username_lower;
+      if (!socialState.follows) socialState.follows = {};
+      if (!Array.isArray(socialState.follows[me])) socialState.follows[me] = [];
+      const idx = socialState.follows[me].indexOf(targetLower);
+      if (idx >= 0) socialState.follows[me].splice(idx, 1);
+      else socialState.follows[me].push(targetLower);
+      saveSocialStateLocal();
+      renderProfileTab();
     }
 
     async function openDailyModElectionModal(allowClose = false) {
@@ -2292,19 +2553,20 @@
       if (!isAdminUser(currentUser)) return;
       const target = (document.getElementById('adminBanTargetUser').value || '').trim().toLowerCase().replace(/^@/, '');
       const manualIp = normalizeIpAddress(document.getElementById('adminBanDirectIpInput')?.value || '');
-      const reason = (document.getElementById('adminBanReasonInput').value || '').trim() || 'Permanent IP & Device Ban';
+      const reason = (document.getElementById('adminBanReasonInput').value || '').trim() || 'Permanent Device Ban';
       if (!target && !manualIp) {
         showToast('Enter a username or an IP address to ban.', 'error');
         return;
       }
       if (target && isAdminUser(target)) {
-        showToast('Cannot IP ban an Admin.', 'error');
+        showToast('Cannot device ban an Admin.', 'error');
         return;
       }
 
       const telem = (socialState.userTelemetry || {})[target] || {};
-      const resolvedIp = manualIp || normalizeIpAddress(telem.ip || '');
-      const resolvedIpv6 = normalizeIpAddress(telem.ipv6 || '');
+      // Only attach an IP if manually typed so others on the same Wi-Fi (like siblings/friends) are not banned
+      const resolvedIp = manualIp || '';
+      const resolvedIpv6 = '';
       const resolvedFp = telem.deviceFp || '';
       const resolvedHw = telem.hwHash || (resolvedFp.startsWith('hw_') ? resolvedFp.split('_').slice(0, 2).join('_') : '');
       const banId = 'ipban_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
@@ -2326,7 +2588,7 @@
           await supabaseClient.from('banned_ips').insert([{
             id: banId,
             ip_address: resolvedIp || null,
-            ipv6_address: resolvedIpv6 || null,
+            ipv6_address: null,
             device_fp: resolvedFp || null,
             hw_hash: resolvedHw || null,
             username_lower: target || null,
@@ -2341,8 +2603,8 @@
         await broadcastSocialEvent('BAN_TOGGLE', { target, banned: true, permanent: true, reason });
       }
       await broadcastSocialEvent('IP_DEVICE_BAN', { entry });
-      await recordAdminLog('IP_DEVICE_BAN', target || resolvedIp, `IPv4: ${resolvedIp || 'N/A'} | IPv6: ${resolvedIpv6 || 'N/A'} | HW: ${resolvedHw || 'N/A'} | ${reason}`);
-      showToast(`Hardened IP & Device Ban saved for ${target ? '@' + target : resolvedIp}!`, 'success');
+      await recordAdminLog('DEVICE_BAN', target || resolvedIp, `Device: ${resolvedFp || 'N/A'} | HW: ${resolvedHw || 'N/A'} | ${reason}`);
+      showToast(`Single-Device Ban saved for ${target ? '@' + target : resolvedIp}!`, 'success');
       renderSupportTab();
     }
 
@@ -2380,9 +2642,35 @@
       showToast(`Gifted +250 Points to @${target}!`, 'success');
     }
 
-    // =========================================================================
-    // EVENT SYNC, BOOT & AUTHENTICATION
-    // =========================================================================
+    async function adminDeleteAccount() {
+      if (!isAdminUser(currentUser)) return;
+      const target = (document.getElementById('adminDeleteAccountInput')?.value || '').trim().toLowerCase().replace(/^@/, '');
+      if (!target) {
+        showToast('Enter a username to delete.', 'error');
+        return;
+      }
+      if (isAdminUser(target)) {
+        showToast('Cannot delete an Admin account.', 'error');
+        return;
+      }
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('users').delete().eq('username_lower', target);
+          await supabaseClient.from('global_messages').delete().ilike('sender_username', target);
+        } catch (e) {}
+      }
+      allUsersCache = allUsersCache.filter(u => (u.username_lower || '').toLowerCase() !== target);
+      safeStorageSet('eclipse_users_cache', JSON.stringify(allUsersCache));
+      delete socialState.profiles[target];
+      delete socialState.presence[target];
+      saveSocialStateLocal();
+      await broadcastSocialEvent('DELETE_USER_ACCOUNT', { target, deletedBy: currentUser.username_lower });
+      await recordAdminLog('DELETE_ACCOUNT', target, 'Account permanently deleted by Admin');
+      document.getElementById('adminDeleteAccountInput').value = '';
+      showToast(`Account @${target} permanently deleted.`, 'success');
+      renderSupportTab();
+    }
+
     function extractSocialEventFromContent(content) {
       if (typeof content !== 'string') return null;
       if (content.startsWith(SOCIAL_EVENT_PREFIX)) {
@@ -2431,6 +2719,12 @@
           (evt.id ? b.id !== evt.id : true) &&
           (evt.username ? b.username !== evt.username.toLowerCase() : true)
         );
+      } else if (evt.type === 'DELETE_USER_ACCOUNT' && evt.target) {
+        const t = evt.target.toLowerCase();
+        allUsersCache = allUsersCache.filter(u => (u.username_lower || '').toLowerCase() !== t);
+        safeStorageSet('eclipse_users_cache', JSON.stringify(allUsersCache));
+        delete socialState.profiles[t];
+        delete socialState.presence[t];
       } else if (evt.type === 'BAN_TOGGLE' && evt.target) {
         const t = evt.target.toLowerCase();
         if (evt.banned) socialState.bans[t] = { banned: true, permanent: !!evt.permanent, until: evt.until || null, reason: evt.reason || 'Banned by Admin' };
@@ -2594,7 +2888,15 @@
       const p = (socialState.presence || {})[u];
       return !!(p && p.lastSeen && (Date.now() - p.lastSeen) < ONLINE_THRESHOLD_MS);
     }
-    function formatLastOnlineText(u) { return isUserOnlineNow(u) ? 'Online now' : 'Offline'; }
+    function formatLastOnlineText(u) {
+      if (isUserOnlineNow(u)) return 'Online now';
+      const p = (socialState.presence || {})[u];
+      const userObj = allUsersCache.find(x => (x.username_lower || '').toLowerCase() === u);
+      const rawTs = (p && p.lastSeen) || (userObj && (userObj.last_seen || userObj.updated_at || userObj.created_at));
+      if (!rawTs) return 'Last online at Unknown';
+      const formatted = formatTime(rawTs);
+      return formatted ? `Last online at ${formatted}` : 'Last online at Unknown';
+    }
     function updateOnlineCountersUI() {
       const count = getAllMergedAccountsList().filter(u => isUserOnlineNow(u.username_lower)).length;
       const el = document.getElementById('headerOnlineCount');
@@ -2621,6 +2923,9 @@
 
     function switchMainTab(tab) {
       activeTab = tab;
+      if (tab === 'profile' && !viewingProfileUsername && currentUser) {
+        viewingProfileUsername = currentUser.username_lower;
+      }
       const mapEl = { global: 'globalChatTab', feed: 'feedTab', dms: 'dmsTab', friends: 'friendsTab', online: 'onlineTab', polls: 'pollsTab', shop: 'shopTab', profile: 'profileTab', support: 'supportTab' };
       const mapBtn = { global: 'navBtnGlobal', feed: 'navBtnFeed', dms: 'navBtnDms', friends: 'navBtnFriends', online: 'navBtnOnline', polls: 'navBtnPolls', shop: 'navBtnShop', profile: 'navBtnProfile', support: 'navBtnSupport' };
       Object.keys(mapEl).forEach(t => {
@@ -2631,31 +2936,37 @@
       if (tab === 'polls') renderPollsTab();
       if (tab === 'shop') renderShopTab();
       if (tab === 'online') renderOnlineTab();
+      if (tab === 'profile') renderProfileTab();
       if (tab === 'support') renderSupportTab();
     }
 
     function renderSupportTab() {
+      if (!currentUser) return;
       const isAdm = isAdminUser(currentUser);
       const isMod = isModeratorUser(currentUser);
-      document.getElementById('adminSupportContainer').classList.toggle('hidden', !isAdm);
-      document.getElementById('modSupportContainer').classList.toggle('hidden', isAdm || !isMod);
-      document.getElementById('memberSupportContainer').classList.toggle('hidden', isAdm || isMod);
+      document.getElementById('memberSupportContainer')?.classList.toggle('hidden', isAdm || isMod);
+      document.getElementById('modSupportContainer')?.classList.toggle('hidden', !isMod);
+      document.getElementById('adminSupportContainer')?.classList.toggle('hidden', !isAdm);
 
       if (isAdm) {
-        const ipList = document.getElementById('activeIpBansList');
-        const bans = socialState.ipDeviceBans || [];
-        document.getElementById('activeIpBansCount').innerText = `${bans.length} active`;
-        ipList.innerHTML = bans.length === 0
-          ? `<p class="text-xs text-slate-500">No active IP or device bans.</p>`
-          : bans.map(b => `
-            <div class="p-2.5 rounded-xl bg-eclipse-950 border border-red-500/30 flex items-center justify-between gap-2 text-xs">
-              <div class="min-w-0">
-                <div class="font-extrabold text-white truncate">@${escapeHTML(b.username || 'unknown')} • <span class="font-mono text-rose-300">${escapeHTML(b.ip || 'No IP')}</span></div>
-                <div class="text-[10px] text-slate-400 truncate">Device: ${escapeHTML(b.deviceFp || 'N/A')} • ${escapeHTML(b.reason || '')}</div>
+        updateBanSliderPreview();
+        const ipListEl = document.getElementById('activeIpBansList');
+        const ipCountEl = document.getElementById('activeIpBansCount');
+        const activeBans = socialState.ipDeviceBans || [];
+        if (ipCountEl) ipCountEl.innerText = `${activeBans.length} active`;
+        if (ipListEl) {
+          ipListEl.innerHTML = activeBans.length === 0
+            ? `<p class="text-[11px] text-slate-500">No active device/IP bans.</p>`
+            : activeBans.map(b => `
+              <div class="p-2.5 rounded-xl bg-eclipse-950 border border-darkBorder flex items-center justify-between gap-2 text-[11px]">
+                <div class="min-w-0">
+                  <div class="font-extrabold text-rose-300 truncate">@${escapeHTML(b.username || 'unknown')} ${b.ip ? `(${escapeHTML(b.ip)})` : ''}</div>
+                  <div class="text-slate-400 truncate">${escapeHTML(b.reason || 'Banned by Admin')}</div>
+                </div>
+                <button type="button" onclick="adminRemoveIpDeviceBan('${escapeHTML(b.id)}', '${escapeHTML(b.username || '')}')" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600 text-emerald-200 hover:text-white font-bold text-[11px] shrink-0">Unban</button>
               </div>
-              <button type="button" onclick="adminRemoveIpDeviceBan('${escapeHTML(b.id)}', '${escapeHTML(b.username || '')}')" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600 text-emerald-200 hover:text-white font-bold text-[11px] shrink-0">Unban</button>
-            </div>
-          `).join('');
+            `).join('');
+        }
       }
     }
 
@@ -2866,6 +3177,12 @@
       feed.innerHTML = visibleRows.map(m => {
         const senderLower = (m.sender_username || '').toLowerCase();
         const isMe = currentUser && senderLower === currentUser.username_lower;
+        const senderIsAdmin = isAdminUser(senderLower);
+        const senderIsMod = isModeratorUser(senderLower);
+        const nameColorClass = senderIsMod ? 'text-emerald-400' : 'text-slate-200';
+        const verifiedCheckHtml = senderIsAdmin
+          ? `<i class="fa-solid fa-circle-check text-sky-400 text-[11px]" title="Verified"></i>`
+          : '';
         const canDelete = isMe || isStaff;
         const deleteBtnHtml = canDelete
           ? `<button type="button" onclick="deleteGlobalMessage('${escapeHTML(String(m.id))}')" title="Delete Message" class="opacity-65 hover:opacity-100 text-slate-400 hover:text-rose-400 px-1.5 py-0.5 rounded transition-all text-[11px]"><i class="fa-solid fa-trash-can"></i></button>`
@@ -2873,8 +3190,11 @@
         return `
           <div id="gmsg-${escapeHTML(String(m.id))}" class="flex flex-col ${isMe ? 'items-end' : 'items-start'} group">
             <div class="flex items-center gap-1.5 mb-1 ${isMe ? 'flex-row-reverse' : ''}">
-              ${getAvatarIconHtml(senderLower, 'w-6 h-6 text-[10px]')}
-              <span class="text-[11px] font-bold text-slate-200">${escapeHTML(m.sender_username)}</span>
+              <button type="button" onclick="openUserProfile('${escapeHTML(senderLower)}')" class="flex items-center gap-1.5 hover:opacity-85">
+                ${getAvatarIconHtml(senderLower, 'w-6 h-6 text-[10px]')}
+                <span class="text-[11px] font-bold ${nameColorClass}">${escapeHTML(getUserDisplayName(senderLower) || m.sender_username)}</span>
+                ${verifiedCheckHtml}
+              </button>
               <span class="text-[10px] font-mono text-slate-500">${escapeHTML(formatTime(m.created_at))}</span>
               ${deleteBtnHtml}
             </div>
@@ -3033,6 +3353,7 @@
       if (showIpNotice) triggerIpBanLoginNotice();
 
       await fetchAllUsersFromDB();
+      await hydrateHistoricalProfileEvents();
       updatePointsHeaderBadge();
       updateOnlineCountersUI();
       switchMainTab('global');
