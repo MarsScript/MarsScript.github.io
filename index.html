@@ -75,7 +75,40 @@
       animation: goldCommandPulse 1.6s infinite ease-in-out;
     }
 
-    /* Name & Text Animations */
+    /* VIP Custom Chat Text Bubbles */
+    .chat-bubble-nebula {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.92), rgba(168, 85, 247, 0.92)) !important;
+      border: 1px solid rgba(196, 181, 253, 0.55) !important;
+      box-shadow: 0 6px 20px -4px rgba(139, 92, 246, 0.55);
+    }
+    .chat-bubble-cyber {
+      background: linear-gradient(135deg, rgba(8, 51, 68, 0.96), rgba(14, 116, 144, 0.92)) !important;
+      border: 1px solid rgba(34, 211, 238, 0.75) !important;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+    }
+    .chat-bubble-gold {
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.95), rgba(180, 83, 9, 0.92)) !important;
+      border: 1.5px solid rgba(251, 191, 36, 0.85) !important;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.4);
+    }
+    .chat-bubble-crimson {
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.95), rgba(225, 29, 72, 0.88)) !important;
+      border: 1px solid rgba(251, 113, 133, 0.65) !important;
+      box-shadow: 0 6px 18px -4px rgba(244, 63, 94, 0.5);
+    }
+    .chat-bubble-emerald {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.96), rgba(5, 150, 105, 0.9)) !important;
+      border: 1px solid rgba(52, 211, 153, 0.7) !important;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+    }
+    .chat-bubble-aurora {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.88), rgba(76, 29, 149, 0.78), rgba(15, 118, 110, 0.82)) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.32) !important;
+      box-shadow: 0 8px 24px -6px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Name Animations */
     @keyframes nameRainbow {
       0% { filter: hue-rotate(0deg); }
       100% { filter: hue-rotate(360deg); }
@@ -137,39 +170,6 @@
       100% { filter: brightness(1); }
     }
     .name-anim-shine { animation: nameShine 1.8s ease-in-out infinite; }
-
-    /* VIP Custom Text Bubbles */
-    .chat-bubble-nebula {
-      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 52%, #ec4899 100%) !important;
-      border: 1px solid rgba(244, 114, 182, 0.55) !important;
-      box-shadow: 0 6px 20px -6px rgba(168, 85, 247, 0.65);
-    }
-    .chat-bubble-cyber {
-      background: linear-gradient(135deg, #091526 0%, #0e7490 100%) !important;
-      border: 1px solid rgba(34, 211, 238, 0.7) !important;
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
-    }
-    .chat-bubble-gold {
-      background: linear-gradient(135deg, #451a03 0%, #b45309 55%, #d97706 100%) !important;
-      border: 1px solid rgba(251, 191, 36, 0.8) !important;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.4);
-    }
-    .chat-bubble-crimson {
-      background: linear-gradient(135deg, #4c0519 0%, #be123c 60%, #e11d48 100%) !important;
-      border: 1px solid rgba(251, 113, 133, 0.65) !important;
-      box-shadow: 0 6px 18px -6px rgba(225, 29, 72, 0.55);
-    }
-    .chat-bubble-emerald {
-      background: linear-gradient(135deg, #022c22 0%, #047857 60%, #10b981 100%) !important;
-      border: 1px solid rgba(52, 211, 153, 0.65) !important;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
-    }
-    .chat-bubble-aurora {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25) 0%, rgba(168, 85, 247, 0.28) 50%, rgba(244, 63, 94, 0.25) 100%) !important;
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.32) !important;
-      box-shadow: 0 8px 24px -8px rgba(99, 102, 241, 0.5);
-    }
 
     /* PFP Rings */
     .pfp-ring-royal { box-shadow: 0 0 0 2.5px #818cf8, 0 0 14px rgba(99, 102, 241, 0.85); }
@@ -350,7 +350,7 @@
             <i class="fa-solid fa-terminal text-amber-300"></i>
             <span>Cmds</span>
           </button>
-          <input id="globalChatInput" type="text" maxlength="500" placeholder="Message Global Chat (max 200 chars)..." class="flex-1 px-4 py-2.5 rounded-full bg-eclipse-950 border border-darkBorder text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-eclipse-500" />
+          <input id="globalChatInput" type="text" maxlength="500" autocomplete="off" placeholder="Message Global Chat (max 200 chars)..." class="flex-1 px-4 py-2.5 rounded-full bg-eclipse-950 border border-darkBorder text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-eclipse-500 select-text" />
           <button type="submit" class="w-10 h-10 rounded-full bg-eclipse-600 hover:bg-eclipse-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-indigo-600/25 transition-all" title="Send">
             <i class="fa-solid fa-paper-plane text-xs"></i>
           </button>
@@ -488,24 +488,27 @@
           </div>
         </div>
 
+        <!-- VIP MEMBERSHIP AT TOP OF SHOP -->
         <div class="glass-card rounded-3xl p-4 sm:p-5 border border-amber-400/40 bg-gradient-to-r from-amber-500/15 via-purple-500/10 to-indigo-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1">
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold uppercase">
               <i class="fa-solid fa-crown"></i> VIP Membership
             </div>
             <h3 class="text-base font-extrabold text-white">Unlock Permanent VIP Rank &amp; 2x Ad Points</h3>
-            <p class="text-xs text-slate-300">Golden VIP badge, +100 Points per 15s Sponsor Ad, custom VIP chat bubbles, and full profile customization.</p>
+            <p class="text-xs text-slate-300">Golden VIP badge, +100 Points per 15s Sponsor Ad, custom VIP text bubbles, and full profile customization.</p>
           </div>
           <button id="buyVipShopBtn" type="button" onclick="purchaseVipMembership()" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs shrink-0 shadow-lg">
             Unlock VIP (500 Pts)
           </button>
         </div>
 
+        <!-- TARGET USERNAME INPUT -->
         <div class="glass-card rounded-3xl p-4 space-y-2">
           <label class="text-xs font-extrabold text-slate-300">Target Username to Troll</label>
           <input id="trollTargetUserInput" type="text" placeholder="e.g. @username (or leave blank to troll Global Chat)" class="w-full px-4 py-2.5 rounded-xl bg-eclipse-950 border border-darkBorder text-xs text-white focus:outline-none focus:border-eclipse-500" />
         </div>
 
+        <!-- 2-COLUMN TROLLS GRID -->
         <div id="trollActionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </section>
 
@@ -527,6 +530,7 @@
             </div>
             <p id="profileBioText" class="text-xs sm:text-sm text-slate-200 mt-4"></p>
 
+            <!-- VIDEOS / FAVORITES / LIKED TABS -->
             <div class="flex items-center gap-5 border-b border-darkBorder mt-5 pt-2">
               <button id="profSubTabPosts" type="button" onclick="setProfileSubTab('posts')" class="pb-2.5 text-xs font-extrabold text-white border-b-2 border-white flex items-center gap-1.5">
                 <i class="fa-solid fa-table-cells"></i> Videos
@@ -584,7 +588,7 @@
   <!-- MODALS                                                                -->
   <!-- ===================================================================== -->
 
-  <!-- STAFF COMMANDS & COMMUNITY INBOX MODAL -->
+  <!-- COMMAND-ONLY STAFF REFERENCE & PUBLIC INBOX -->
   <div id="staffCommandsModal" class="fixed inset-0 bg-black/85 backdrop-blur-lg z-[80] flex items-center justify-center p-4 hidden">
     <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden border border-amber-400/35">
       <div class="p-4 sm:p-5 border-b border-darkBorder flex items-center justify-between">
@@ -652,6 +656,10 @@
               <div class="flex items-center justify-between"><span class="font-mono font-extrabold text-amber-300">?timeout (user) (reason)</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">Mod+</span></div>
               <p class="text-[11px] text-slate-400">Applies a 1-minute chat timeout.</p>
             </button>
+            <button type="button" onclick="prefillChatCommand('?untimeout ')" class="p-3 rounded-2xl bg-eclipse-950 border border-amber-400/30 hover:border-amber-400 text-left space-y-1">
+              <div class="flex items-center justify-between"><span class="font-mono font-extrabold text-amber-300">?untimeout (user)</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">Head Mod+</span></div>
+              <p class="text-[11px] text-slate-400">Immediately removes a user's active timeout.</p>
+            </button>
             <button type="button" onclick="prefillChatCommand('?logs')" class="p-3 rounded-2xl bg-eclipse-950 border border-amber-400/30 hover:border-amber-400 text-left space-y-1">
               <div class="flex items-center justify-between"><span class="font-mono font-extrabold text-amber-300">?logs</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">Mod+</span></div>
               <p class="text-[11px] text-slate-400">Opens the live command &amp; moderation audit logs.</p>
@@ -665,7 +673,7 @@
               <h4 class="text-xs sm:text-sm font-extrabold text-amber-300">Community Inbox &amp; Ban Requests</h4>
               <p class="text-[11px] text-slate-400">Visible to everyone — submit reports, feedback, or ban requests here.</p>
             </div>
-            <span id="publicInboxCountBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 font-mono text-[11px]">0 items</span>
+            <span id="publicInboxCountBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 font-mono text-[11px]">0 pending</span>
           </div>
 
           <form onsubmit="submitPublicInboxItem(event)" class="flex flex-col sm:flex-row gap-2">
@@ -690,11 +698,62 @@
     </div>
   </div>
 
-  <!-- EDIT PROFILE & CUSTOMIZATION MODAL (WITH VIP TEXT BUBBLES + TIKTOK-STYLE LIVE PREVIEW) -->
+  <!-- ?MAKERANK MODAL (ADMIN CUSTOM RANK CREATOR WITH 40 PERMISSIONS & COLOR PICKER) -->
+  <div id="makeRankModal" class="fixed inset-0 bg-black/85 backdrop-blur-lg z-[85] flex items-center justify-center p-4 hidden">
+    <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden border border-amber-400/35">
+      <div class="p-4 border-b border-darkBorder flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-amber-300">Custom Rank Creator (?makerank)</h3>
+            <p class="text-[11px] text-slate-400">Pick a name, badge color, and toggle from 40 granular permissions</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeMakeRankModal()" class="w-8 h-8 rounded-xl bg-eclipse-950 text-slate-400 hover:text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form onsubmit="submitMakeRankForm(event)" class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div class="sm:col-span-2 space-y-1">
+            <label class="text-[11px] font-bold uppercase text-slate-400">Rank Name</label>
+            <input id="makeRankNameInput" type="text" required maxlength="24" oninput="updateMakeRankPreview()" placeholder="e.g. Spectator, Event Host, Helper..." class="w-full px-3.5 py-2.5 rounded-xl bg-eclipse-950 border border-darkBorder text-xs text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold uppercase text-slate-400">Rank Badge Color</label>
+            <div class="flex items-center gap-2">
+              <input id="makeRankColorInput" type="color" value="#38bdf8" oninput="updateMakeRankPreview()" class="w-12 h-10 rounded-xl bg-eclipse-950 border border-darkBorder cursor-pointer" />
+              <span id="makeRankBadgePreview" class="px-2 py-1 rounded-md border text-[11px] font-extrabold leading-none">Spectator</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Permissions (40 Controls)</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setAllMakeRankPermissions(true)" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold">Check All</button>
+            <button type="button" onclick="setAllMakeRankPermissions(false)" class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-300 text-[10px] font-extrabold">Uncheck All (Spectator)</button>
+          </div>
+        </div>
+
+        <div id="makeRankPermissionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+
+        <div id="existingCustomRanksSection" class="space-y-2 pt-1 hidden">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Existing Custom Ranks (Click to Edit)</div>
+          <div id="existingCustomRanksList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs sm:text-sm">Save Custom Rank</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT PROFILE & CUSTOMIZATION MODAL (WITH VIP TEXT BUBBLE PREVIEW) -->
   <div id="editProfileModal" class="fixed inset-0 bg-black/85 backdrop-blur-lg z-[80] flex items-center justify-center p-4 hidden">
     <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-4 border-b border-darkBorder flex items-center justify-between">
-        <h3 class="text-sm sm:text-base font-extrabold text-white">Edit Profile, Font, VIP Bubbles &amp; PFP Ring</h3>
+        <h3 class="text-sm sm:text-base font-extrabold text-white">Edit Profile, Font, Color, VIP Bubble &amp; PFP Ring</h3>
         <button type="button" onclick="closeEditProfileModal()" class="w-8 h-8 rounded-xl bg-eclipse-950 text-slate-400 hover:text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
@@ -714,7 +773,7 @@
           <input id="editBioInput" type="text" maxlength="140" placeholder="Write your bio..." class="w-full px-3.5 py-2 rounded-xl bg-eclipse-950 border border-darkBorder text-xs text-white" />
         </div>
 
-        <!-- NAME FONT, TEXT COLOR & ANIMATION WITH SIDE-BY-SIDE PANGRAM PREVIEW -->
+        <!-- FONT, TEXT COLOR & ANIMATION -->
         <div class="p-4 rounded-2xl bg-eclipse-950 border border-darkBorder grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
           <div class="space-y-3">
             <div class="space-y-1">
@@ -759,7 +818,7 @@
           </div>
         </div>
 
-        <!-- CHATTING TEXT FONT, TEXT COLOR & ANIMATION WITH SIDE-BY-SIDE PANGRAM PREVIEW -->
+        <!-- CHATTING TEXT FONT, TEXT COLOR & ANIMATION -->
         <div class="p-4 rounded-2xl bg-eclipse-950 border border-darkBorder grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
           <div class="space-y-3">
             <div class="space-y-1">
@@ -804,17 +863,17 @@
           </div>
         </div>
 
-        <!-- VIP CUSTOM TEXT BUBBLES WITH TIKTOK-STYLE LIVE PREVIEW -->
+        <!-- VIP CUSTOM TEXT BUBBLES (TIKTOK-STYLE LIVE PREVIEW) -->
         <div class="p-4 rounded-2xl bg-eclipse-950 border border-amber-400/35 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
           <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label class="text-[11px] font-bold uppercase text-amber-300 flex items-center gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-[11px] font-extrabold uppercase text-amber-300 flex items-center gap-1.5">
                 <i class="fa-solid fa-crown"></i> VIP Custom Text Bubble
               </label>
-              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[9px] font-extrabold">VIP ONLY</span>
+              <span id="bubblePreviewStatusPill" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[9px] font-extrabold">VIP Only</span>
             </div>
             <select id="editChatBubbleSelect" onchange="updateProfileCustomizerPreviews()" class="w-full px-3 py-2.5 rounded-xl bg-darkCard border border-darkBorder text-xs text-white">
-              <option value="default">Default Eclipse Bubble</option>
+              <option value="default">Default Eclipse Bubble (Free)</option>
               <option value="nebula">Royal Nebula Gradient (VIP)</option>
               <option value="cyber">Cyber Cyan Neon (VIP)</option>
               <option value="gold">VIP Gold Luxe (VIP)</option>
@@ -822,30 +881,26 @@
               <option value="emerald">Emerald Matrix Aura (VIP)</option>
               <option value="aurora">Frosted Aurora Glass (VIP)</option>
             </select>
-            <p id="vipBubbleLockNote" class="text-[10px] text-slate-400">
-              Preview any bubble on the right! Unlock VIP in the Shop (500 Pts) to equip custom bubbles.
+            <p id="vipBubbleLockNote" class="text-[10px] text-slate-400 leading-relaxed">
+              Preview any bubble on the right! Unlock VIP in the Shop (500 Pts) to equip custom bubbles in chat.
             </p>
           </div>
 
-          <!-- TIKTOK-STYLE LIVE CHAT BUBBLE PREVIEW -->
           <div class="p-3.5 rounded-2xl bg-[#070a13] border border-white/10 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Live Chat Bubble Preview</span>
-              <span id="bubblePreviewStatusPill" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[9px] font-extrabold">VIP</span>
-            </div>
-            <div class="flex items-start gap-2.5 pt-1">
-              <div id="bubblePreviewAvatar" class="shrink-0"></div>
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 text-center">Live TikTok-Style Chat Bubble Preview</div>
+            <div class="flex items-start gap-2.5">
+              <div id="bubblePreviewAvatar" class="shrink-0 mt-0.5"></div>
               <div class="flex flex-col items-start gap-1 min-w-0 flex-1">
                 <div id="bubblePreviewHeader" class="flex flex-wrap items-center gap-1 text-[11px]"></div>
-                <div id="bubblePreviewMessageBox" class="px-3.5 py-2 rounded-2xl rounded-bl-sm bg-darkCard border border-darkBorder text-xs text-white break-words max-w-full">
-                  <span id="bubblePreviewMessageText">Yo! Check out my VIP bubble in Eclipse! ✨</span>
+                <div id="bubblePreviewMessageBox" class="px-3.5 py-2 rounded-2xl rounded-bl-sm bg-darkCard border border-darkBorder text-xs break-words max-w-full text-white">
+                  <span id="bubblePreviewMessageText">Yo this VIP bubble looks clean! ✨</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- PFP RING SELECTOR WITH LIVE RING PREVIEW ON THE RIGHT -->
+        <!-- PFP RING SELECTOR -->
         <div class="p-4 rounded-2xl bg-eclipse-950 border border-darkBorder grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
           <div class="space-y-1.5">
             <label class="text-[11px] font-bold uppercase text-slate-400">PFP Ring</label>
@@ -858,7 +913,7 @@
               <option value="emerald">Emerald Matrix Ring</option>
               <option value="rainbow">Prismatic Rainbow Ring</option>
             </select>
-            <p class="text-[10px] text-slate-400">Adds a glowing ring around your profile picture.</p>
+            <p class="text-[10px] text-slate-400">Adds a glowing ring around your PFP across Eclipse.</p>
           </div>
 
           <div class="p-4 rounded-2xl bg-darkCard border border-white/10 flex flex-col items-center justify-center gap-2">
@@ -907,16 +962,24 @@
     </div>
   </div>
 
-  <!-- CREATE FEED POST MODAL -->
+  <!-- CREATE FEED POST MODAL (PHOTO/VIDEO + SIMULTANEOUS MP3 AUDIO) -->
   <div id="createPostModal" class="fixed inset-0 bg-black/85 backdrop-blur-lg z-[80] flex items-center justify-center p-4 hidden">
     <div class="glass-card rounded-3xl w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-extrabold text-white">Share Clip or Photo to Feed</h3>
+        <h3 class="text-sm font-extrabold text-white">Share Clip, Photo &amp; MP3 to Feed</h3>
         <button type="button" onclick="closeCreatePostModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="submitNewSocialPost(event)" class="space-y-3">
-        <input type="file" accept="image/*,video/*" onchange="previewNewPostMedia(event)" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-rose-500 file:text-white file:font-extrabold" />
+        <div class="space-y-1">
+          <label class="text-[11px] font-bold uppercase text-slate-400">Photo or Video (Required)</label>
+          <input id="postMediaFileInput" type="file" accept="image/*,video/*" onchange="previewNewPostMedia(event)" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-rose-500 file:text-white file:font-extrabold" />
+        </div>
         <div id="postMediaPreviewBox" class="hidden flex justify-center bg-black rounded-xl p-2"></div>
+        <div class="space-y-1">
+          <label class="text-[11px] font-bold uppercase text-slate-400">Background MP3 Track (Optional — Plays Simultaneously)</label>
+          <input id="postAudioFileInput" type="file" accept=".mp3,audio/mpeg,audio/mp3" onchange="previewNewPostAudio(event)" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-indigo-600 file:text-white file:font-extrabold" />
+        </div>
+        <div id="postAudioPreviewBox" class="hidden bg-eclipse-950 border border-darkBorder rounded-xl p-2.5"></div>
         <input id="postCaptionInput" type="text" maxlength="180" placeholder="Write a caption..." class="w-full px-3.5 py-2.5 rounded-xl bg-eclipse-950 border border-darkBorder text-xs text-white" />
         <button type="submit" class="w-full py-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs">Publish to Feed</button>
       </form>
@@ -970,10 +1033,10 @@
         <button type="button" onclick="closePatchNotesModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4">
-        <li><strong>Command-Only Staff System &amp; Head Mod Rank:</strong> Type <code>?tempban</code>, <code>?permban</code>, <code>?ipban</code>, <code>?unban</code>, <code>?deleteaccount</code>, <code>?give</code>, <code>?rank</code>, <code>?lockdown</code>, <code>?timeout</code>, <code>?requestban</code>, and <code>?logs</code> directly in chat with golden pulsing bubbles.</li>
-        <li><strong>Community Inbox:</strong> Located right below Commands for everyone to view and submit reports.</li>
-        <li><strong>VIP Custom Text Bubbles &amp; Live Previews:</strong> Equip custom VIP chat bubbles with a live preview in Edit Profile.</li>
-        <li><strong>Instant Global Chat, @Mentions &amp; Auto-Login:</strong> Stay logged in automatically until you click Log Out.</li>
+        <li><strong>Command-Only Staff System &amp; Head Mod Rank:</strong> Type <code>?tempban</code>, <code>?permban</code>, <code>?ipban</code>, <code>?unban</code>, <code>?deleteaccount</code>, <code>?give</code>, <code>?rank</code>, <code>?lockdown</code>, <code>?timeout</code>, <code>?untimeout</code>, <code>?requestban</code>, and <code>?logs</code> directly in chat with golden pulsing bubbles.</li>
+        <li><strong>VIP Custom Text Bubbles:</strong> Preview and equip 6 VIP chat bubble themes right inside Edit Profile.</li>
+        <li><strong>Simultaneous MP3 + Photo/Video Posts:</strong> Attach an MP3 track alongside your photo or video in the Feed.</li>
+        <li><strong>Targeted @Mentions &amp; Rank Pings:</strong> Get notified when tagged directly (<code>@username</code>), via <code>@everybody</code>, or by rank (<code>@mods</code>, <code>@admins</code>, <code>@headmods</code>, <code>@members</code>, <code>@vips</code>).</li>
       </ul>
     </div>
   </div>
@@ -1054,6 +1117,7 @@
     let currentProfileSubTab = 'posts';
     let selectedDailyCandidate = null;
     let pendingPostMedia = null;
+    let pendingPostAudio = null;
     let pendingAvatarDataUrl = null;
     let activeModalPostId = null;
     let allUsersCache = [];
@@ -1069,6 +1133,7 @@
     let lastFullReconcileAt = 0;
     let cachedWorkingInsertBuilder = null;
     let liveBroadcastChannel = null;
+    let isRealtimeSubscribed = false;
     const deletedGlobalMsgIds = new Set();
 
     const processedTrollIds = new Set();
@@ -1088,32 +1153,32 @@
       } catch (e) {}
     }
 
-    // Prevent uncaught SecurityError when WebSockets are blocked in sandboxed iframes
-    window.__eclipseWsBlocked = false;
-    try {
-      if (typeof window.WebSocket === 'function') {
-        const NativeWebSocket = window.WebSocket;
-        window.WebSocket = function(url, protocols) {
-          try {
-            return protocols !== undefined ? new NativeWebSocket(url, protocols) : new NativeWebSocket(url);
-          } catch (err) {
-            window.__eclipseWsBlocked = true;
-            return {
-              readyState: 3,
-              send() {},
-              close() {},
-              addEventListener() {},
-              removeEventListener() {}
-            };
-          }
-        };
-        window.WebSocket.prototype = NativeWebSocket.prototype;
-        window.WebSocket.CONNECTING = NativeWebSocket.CONNECTING;
-        window.WebSocket.OPEN = NativeWebSocket.OPEN;
-        window.WebSocket.CLOSING = NativeWebSocket.CLOSING;
-        window.WebSocket.CLOSED = NativeWebSocket.CLOSED;
-      }
-    } catch (e) {}
+    // Guard WebSockets in sandboxed iframes so blocked wss:// never throws uncaught SecurityError
+    (function guardSandboxedWebSocket() {
+      try {
+        const NativeWS = window.WebSocket;
+        if (typeof NativeWS === 'function') {
+          window.WebSocket = function(url, protocols) {
+            try {
+              return protocols !== undefined ? new NativeWS(url, protocols) : new NativeWS(url);
+            } catch (err) {
+              return {
+                readyState: 3,
+                close() {},
+                send() {},
+                addEventListener() {},
+                removeEventListener() {}
+              };
+            }
+          };
+          window.WebSocket.prototype = NativeWS.prototype;
+          window.WebSocket.CONNECTING = 0;
+          window.WebSocket.OPEN = 1;
+          window.WebSocket.CLOSING = 2;
+          window.WebSocket.CLOSED = 3;
+        }
+      } catch (e) {}
+    })();
 
     function normalizeUserHandle(raw) {
       return String(raw || '').trim().replace(/^@+/, '').toLowerCase();
@@ -1165,26 +1230,27 @@
         stats: {},
         rankUpdatedAt: {},
         profiles: {},
+        posts: [],
+        polls: [],
+        dms: [],
+        follows: {},
+        dailyModVotes: {},
         bans: {},
         deletedAccounts: {},
         timeouts: {},
         lockdown: false,
         inbox: [],
-        logs: [],
-        follows: {},
-        posts: [],
-        polls: [],
-        dailyModVotes: {},
-        dms: []
+        logs: []
       };
     }
 
     let socialState = (() => {
       const base = createDefaultSocialState();
+      base.customRanks = {};
       try {
         const parsed = JSON.parse(localStorage.getItem(LOCAL_SOCIAL_KEY) || '{}');
         if (parsed && typeof parsed === 'object') {
-          return Object.assign(base, parsed);
+          return Object.assign(base, parsed, { lockdown: false });
         }
       } catch (e) {}
       return base;
@@ -1209,7 +1275,7 @@
       try {
         const savedSocial = await idbGetItem(LOCAL_SOCIAL_KEY);
         if (savedSocial && typeof savedSocial === 'object') {
-          socialState = Object.assign(createDefaultSocialState(), savedSocial, socialState);
+          socialState = Object.assign(createDefaultSocialState(), savedSocial, socialState, { lockdown: false });
         }
         const savedMsgs = await idbGetItem(LOCAL_GLOBAL_MSGS_KEY);
         if (Array.isArray(savedMsgs) && savedMsgs.length > globalMessagesCache.length) {
@@ -1289,6 +1355,143 @@
       ]);
     }
 
+    // =========================================================================
+    // ACCOUNT BAN CHECKS, DB PERSISTENCE & INSTANT LOGOUT ENFORCEMENT
+    // =========================================================================
+    function checkAccountBanStatus(usernameLower) {
+      if (CREATOR_ACCOUNTS.includes(usernameLower)) return null;
+      if (socialState.deletedAccounts && socialState.deletedAccounts[usernameLower]) {
+        return 'This account was deleted by an Administrator.';
+      }
+      const ban = (socialState.bans || {})[usernameLower];
+      if (!ban) return null;
+      if (ban.expiresAt) {
+        const remMs = new Date(ban.expiresAt).getTime() - Date.now();
+        if (remMs <= 0) {
+          delete socialState.bans[usernameLower];
+          persistSocialStateLocal();
+          return null;
+        }
+        const minsLeft = Math.max(1, Math.ceil(remMs / 60000));
+        return `You are tempbanned for ${minsLeft} more minute${minsLeft === 1 ? '' : 's'} (${ban.reason || 'Rule violation'}).`;
+      }
+      return `Account suspended (${ban.type || 'banned'}): ${ban.reason || 'Rule violation'}`;
+    }
+
+    function getClientDeviceFingerprint() {
+      try {
+        const raw = [
+          navigator.userAgent || '',
+          navigator.language || '',
+          screen.width + 'x' + screen.height,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+        ].join('|');
+        let h = 2166136261;
+        for (let i = 0; i < raw.length; i++) {
+          h ^= raw.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fp_' + (h >>> 0).toString(36);
+      } catch (e) {
+        return 'fp_unknown';
+      }
+    }
+
+    async function persistBanRecordToDB(targetUsername, banObj) {
+      const t = normalizeUserHandle(targetUsername);
+      if (!t || CREATOR_ACCOUNTS.includes(t)) return;
+      const fp = getClientDeviceFingerprint();
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('banned_ips').upsert([{
+            id: `ban_${t}`,
+            username_lower: t,
+            device_fp: fp,
+            ban_type: banObj.type || 'permban',
+            expires_at: banObj.expiresAt || null,
+            reason: banObj.reason || 'Banned by staff',
+            banned_by: banObj.by || 'Staff',
+            is_active: true
+          }], { onConflict: 'id' });
+        } catch (e) {}
+        try {
+          await supabaseClient.from('users').update({
+            is_banned: true,
+            ban_reason: banObj.reason || 'Banned by staff',
+            ban_expires_at: banObj.expiresAt || null
+          }).eq('username_lower', t);
+        } catch (e) {}
+      }
+    }
+
+    async function clearBanRecordInDB(targetUsername) {
+      const t = normalizeUserHandle(targetUsername);
+      if (!t || !supabaseClient) return;
+      try {
+        await supabaseClient.from('banned_ips').update({ is_active: false }).eq('username_lower', t);
+      } catch (e) {}
+      try {
+        await supabaseClient.from('users').update({
+          is_banned: false,
+          ban_reason: null,
+          ban_expires_at: null
+        }).eq('username_lower', t);
+      } catch (e) {}
+    }
+
+    async function fetchRemoteBanStatusFromDB(usernameLower) {
+      const u = normalizeUserHandle(usernameLower);
+      if (!u || CREATOR_ACCOUNTS.includes(u) || !supabaseClient) return null;
+      try {
+        const { data } = await supabaseClient
+          .from('banned_ips')
+          .select('*')
+          .eq('username_lower', u)
+          .eq('is_active', true)
+          .limit(5);
+        if (Array.isArray(data) && data.length > 0) {
+          for (const row of data) {
+            if (row.expires_at) {
+              const remMs = new Date(row.expires_at).getTime() - Date.now();
+              if (remMs <= 0) {
+                await clearBanRecordInDB(u);
+                continue;
+              }
+            }
+            socialState.bans[u] = {
+              type: row.ban_type || 'permban',
+              reason: row.reason || 'Banned by staff',
+              expiresAt: row.expires_at || null,
+              by: row.banned_by || 'Staff'
+            };
+            persistSocialStateLocal();
+            return checkAccountBanStatus(u);
+          }
+        }
+      } catch (e) {}
+      return checkAccountBanStatus(u);
+    }
+
+    function enforceInstantLogoutIfBanned(usernameLower, explicitMsg = '') {
+      const u = normalizeUserHandle(usernameLower);
+      if (!u || CREATOR_ACCOUNTS.includes(u)) return false;
+      const reasonMsg = explicitMsg || checkAccountBanStatus(u);
+      if (!reasonMsg) return false;
+      clearPersistentSession();
+      currentUser = null;
+      if (realtimeSyncTimer) {
+        clearInterval(realtimeSyncTimer);
+        realtimeSyncTimer = null;
+      }
+      document.getElementById('mainApp')?.classList.add('hidden');
+      document.getElementById('authScreen')?.classList.remove('hidden');
+      showToast(reasonMsg, 'error');
+      return true;
+    }
+
+    // =========================================================================
+    // LOGIN & SIGNUP
+    // =========================================================================
     async function lookupUserInSupabase(usernameLower) {
       if (supabaseClient) {
         try {
@@ -1336,9 +1539,36 @@
           submitBtn.innerText = 'Signing in...';
         }
 
+        const remoteBanReason = await fetchRemoteBanStatusFromDB(usernameLower);
+        if (remoteBanReason) {
+          showToast(remoteBanReason, 'error');
+          return;
+        }
+
         let matchedUser = null;
         const dbRow = await lookupUserInSupabase(usernameLower);
         if (dbRow) {
+          if (dbRow.is_deleted) {
+            socialState.deletedAccounts[usernameLower] = true;
+            persistSocialStateLocal();
+            showToast('This account was deleted by an Administrator.', 'error');
+            return;
+          }
+          if (dbRow.is_banned) {
+            const dbBanReason = dbRow.ban_reason || 'Banned by staff';
+            socialState.bans[usernameLower] = {
+              type: 'permban',
+              reason: dbBanReason,
+              expiresAt: dbRow.ban_expires_at || null,
+              by: 'Staff'
+            };
+            persistSocialStateLocal();
+            const activeBanMsg = checkAccountBanStatus(usernameLower);
+            if (activeBanMsg) {
+              showToast(activeBanMsg, 'error');
+              return;
+            }
+          }
           if (!dbRow.password || dbRow.password === password) {
             matchedUser = dbRow;
           } else {
@@ -1405,6 +1635,9 @@
       }
     }
 
+    // =========================================================================
+    // FAST GLOBAL MESSAGE INSERTION & REALTIME SYNC
+    // =========================================================================
     async function insertGlobalMessageRow(senderUsername, senderRole, content) {
       if (!senderUsername || !content) return null;
       const cleanUser = normalizeUserHandle(senderUsername) || senderUsername;
@@ -1434,18 +1667,24 @@
         return null;
       };
 
-      // Use cached schema builder immediately once discovered (single fast request)
       if (typeof cachedWorkingInsertBuilder === 'function') {
-        const fastBody = cachedWorkingInsertBuilder(cleanUser, cleanRole, displayName, content);
-        const fastRes = await tryInsertSinglePayload(fastBody);
+        const fastRes = await tryInsertSinglePayload(cachedWorkingInsertBuilder(cleanUser, cleanRole, displayName, content));
         if (fastRes) return fastRes;
         cachedWorkingInsertBuilder = null;
       }
 
-      const candidateBuilders = [];
+      const builders = [
+        (u, r, d, c) => ({ sender_username: u, sender_role: r, content: c }),
+        (u, r, d, c) => ({ sender_username: u, content: c }),
+        (u, r, d, c) => ({ sender_username: u, sender_display_name: d, sender_role: r, content: c }),
+        (u, r, d, c) => ({ username: u, content: c }),
+        (u, r, d, c) => ({ sender_username: u, message: c }),
+        (u, r, d, c) => ({ author: u, content: c })
+      ];
+
       if (Array.isArray(detectedGlobalMsgColumns) && detectedGlobalMsgColumns.length > 0) {
         const cols = new Set(detectedGlobalMsgColumns);
-        candidateBuilders.push((u, r, d, c) => {
+        builders.unshift((u, r, d, c) => {
           const obj = {};
           if (cols.has('sender_username')) obj.sender_username = u;
           if (cols.has('username')) obj.username = u;
@@ -1454,35 +1693,33 @@
           if (cols.has('author')) obj.author = u;
           if (cols.has('sender_role')) obj.sender_role = r;
           if (cols.has('role')) obj.role = r;
-          if (cols.has('display_name')) obj.display_name = d;
           if (cols.has('sender_display_name')) obj.sender_display_name = d;
           if (cols.has('content')) obj.content = c;
-          if (cols.has('message')) obj.message = c;
-          if (cols.has('text')) obj.text = c;
-          return Object.keys(obj).length >= 2 ? obj : { sender_username: u, content: c };
+          else if (cols.has('message')) obj.message = c;
+          else if (cols.has('text')) obj.text = c;
+          return obj;
         });
       }
 
-      candidateBuilders.push(
-        (u, r, _d, c) => ({ sender_username: u, sender_role: r, content: c }),
-        (u, _r, _d, c) => ({ sender_username: u, content: c }),
-        (u, r, _d, c) => ({ username: u, role: r, content: c }),
-        (u, _r, _d, c) => ({ username: u, content: c }),
-        (u, _r, _d, c) => ({ sender_username: u, message: c }),
-        (u, _r, _d, c) => ({ username: u, message: c }),
-        (u, _r, _d, c) => ({ username: u, text: c }),
-        (u, _r, _d, c) => ({ sender_username: u, text: c })
-      );
-
-      for (const builder of candidateBuilders) {
+      for (const builder of builders) {
         const bodyObj = builder(cleanUser, cleanRole, displayName, content);
-        const inserted = await tryInsertSinglePayload(bodyObj);
-        if (inserted) {
+        if (!bodyObj || Object.keys(bodyObj).length === 0) continue;
+        const result = await tryInsertSinglePayload(bodyObj);
+        if (result) {
           cachedWorkingInsertBuilder = builder;
-          return inserted;
+          return result;
         }
       }
       return null;
+    }
+
+    function notifyOtherOpenTabs() {
+      try {
+        if (!liveBroadcastChannel && typeof BroadcastChannel !== 'undefined') {
+          liveBroadcastChannel = new BroadcastChannel('eclipse_chat_live_sync_v1');
+        }
+        if (liveBroadcastChannel) liveBroadcastChannel.postMessage({ type: 'NEW_CHAT', ts: Date.now() });
+      } catch (e) {}
     }
 
     function showToast(message, type = 'info') {
@@ -1532,7 +1769,7 @@
         if (perm === 'granted') {
           showToast('Device notifications enabled! You will get alerts when @mentioned.', 'success');
           new Notification('Eclipse Chat', {
-            body: 'Device notifications are now active for @mentions, rank pings, and DMs!',
+            body: 'Device notifications are now active for @mentions and DMs!',
             icon: 'favicon.ico'
           });
         } else if (showFeedback) {
@@ -1613,14 +1850,13 @@
           points: 0,
           coins: 0,
           gems: 0,
-          rank: CREATOR_ACCOUNTS.includes(u) ? 'Admin' : 'Member',
+          rank: 'Member',
           is_vip: CREATOR_ACCOUNTS.includes(u),
           temp_mod_until: null,
           last_seen: 0
         };
       }
       if (CREATOR_ACCOUNTS.includes(u)) {
-        socialState.stats[u].rank = 'Admin';
         socialState.stats[u].is_vip = true;
       }
       return socialState.stats[u];
@@ -1631,7 +1867,6 @@
         ? normalizeUserHandle(userOrName)
         : normalizeUserHandle(userOrName?.username_lower || userOrName?.username);
       if (!u) return 'Member';
-      if (CREATOR_ACCOUNTS.includes(u)) return 'Admin';
       const st = getUserStats(u);
       const r = String(st.rank || 'Member');
       if (r === 'Member' && st.temp_mod_until && new Date(st.temp_mod_until).getTime() > Date.now()) {
@@ -1641,12 +1876,20 @@
       return r;
     }
 
-    function isAdminUser(userOrName) { return getUserRankName(userOrName) === 'Admin'; }
+    function isAdminUser(userOrName) {
+      const u = typeof userOrName === 'string'
+        ? normalizeUserHandle(userOrName)
+        : normalizeUserHandle(userOrName?.username_lower || userOrName?.username);
+      if (CREATOR_ACCOUNTS.includes(u)) return true;
+      return getUserRankName(u) === 'Admin';
+    }
     function isHeadModeratorUser(userOrName) {
+      if (isAdminUser(userOrName)) return true;
       const r = getUserRankName(userOrName);
       return r === 'Head Mod' || r === 'Admin';
     }
     function isAnyStaffUser(userOrName) {
+      if (isAdminUser(userOrName)) return true;
       const r = getUserRankName(userOrName);
       return r === 'Mod' || r === 'Head Mod' || r === 'Admin';
     }
@@ -1658,37 +1901,109 @@
       return !!(st.is_vip || isAnyStaffUser(u));
     }
 
+    const CUSTOM_RANK_PERMISSIONS = [
+      { key: 'send_global_chat', label: 'Type in Global Chat', defaultOn: true },
+      { key: 'send_global_images', label: 'Upload Images in Global Chat', defaultOn: true },
+      { key: 'send_dms', label: 'Send Direct Messages (DMs)', defaultOn: true },
+      { key: 'send_dm_images', label: 'Send Images in DMs', defaultOn: true },
+      { key: 'create_dm_groups', label: 'Create Group Chats', defaultOn: true },
+      { key: 'create_feed_posts', label: 'Publish Clips & Photo Posts', defaultOn: true },
+      { key: 'upload_post_mp3', label: 'Attach MP3 Tracks to Posts', defaultOn: true },
+      { key: 'like_posts', label: 'Like Feed Posts', defaultOn: true },
+      { key: 'favorite_posts', label: 'Favorite / Bookmark Posts', defaultOn: true },
+      { key: 'comment_posts', label: 'Comment on Feed Posts', defaultOn: true },
+      { key: 'follow_users', label: 'Follow / Unfollow Users', defaultOn: true },
+      { key: 'create_polls', label: 'Create Community Polls', defaultOn: true },
+      { key: 'vote_polls', label: 'Vote on Community Polls', defaultOn: true },
+      { key: 'vote_daily_mod', label: 'Vote in Daily Mod Election', defaultOn: true },
+      { key: 'submit_inbox', label: 'Submit Reports to Inbox', defaultOn: true },
+      { key: 'use_shop_trolls', label: 'Activate Trolls in Shop', defaultOn: true },
+      { key: 'earn_ad_points', label: 'Earn Points from Sponsor Ads', defaultOn: true },
+      { key: 'buy_vip', label: 'Purchase VIP in Shop', defaultOn: true },
+      { key: 'vip_ad_bonus', label: '2x VIP Ad Points (+100)', defaultOn: false },
+      { key: 'vip_chat_bubbles', label: 'Equip VIP Chat Bubbles', defaultOn: false },
+      { key: 'edit_display_name', label: 'Edit Display Name', defaultOn: true },
+      { key: 'edit_bio', label: 'Edit Profile Bio', defaultOn: true },
+      { key: 'edit_avatar', label: 'Upload Profile Picture', defaultOn: true },
+      { key: 'edit_name_style', label: 'Customize Name Font/Color/Anim', defaultOn: true },
+      { key: 'edit_chat_style', label: 'Customize Chat Font/Color/Anim', defaultOn: true },
+      { key: 'edit_pfp_ring', label: 'Equip Glowing PFP Rings', defaultOn: true },
+      { key: 'mention_everybody', label: 'Ping @everybody & Rank Tags', defaultOn: true },
+      { key: 'bypass_slowmode', label: 'Bypass Chat Slowmode / Rate Limit', defaultOn: false },
+      { key: 'bypass_lockdown', label: 'Chat During Admin Lockdown', defaultOn: false },
+      { key: 'bypass_timeout', label: 'Immune to Chat Timeouts', defaultOn: false },
+      { key: 'delete_any_message', label: 'Delete Others\' Global Messages', defaultOn: false },
+      { key: 'delete_any_post', label: 'Delete Others\' Feed Posts', defaultOn: false },
+      { key: 'delete_any_comment', label: 'Delete Others\' Post Comments', defaultOn: false },
+      { key: 'cmd_timeout', label: 'Use ?timeout Command', defaultOn: false },
+      { key: 'cmd_untimeout', label: 'Use ?untimeout Command', defaultOn: false },
+      { key: 'cmd_requestban', label: 'Use ?requestban Command', defaultOn: false },
+      { key: 'cmd_tempban', label: 'Use ?tempban Command', defaultOn: false },
+      { key: 'cmd_unban', label: 'Use ?unban Command', defaultOn: false },
+      { key: 'cmd_logs', label: 'View ?logs Audit Modal', defaultOn: false },
+      { key: 'immune_to_trolls', label: 'Immune to Screen/Chat Trolls', defaultOn: false }
+    ];
+
+    function getCustomRankConfig(userOrName) {
+      const rankName = getUserRankName(userOrName);
+      if (!rankName || !socialState.customRanks) return null;
+      return socialState.customRanks[rankName.toLowerCase()] || null;
+    }
+
+    function hasRankPermission(userOrName, permKey, fallbackAllowed = true) {
+      if (isAdminUser(userOrName)) return true;
+      const cfg = getCustomRankConfig(userOrName);
+      if (cfg && cfg.permissions && typeof cfg.permissions[permKey] === 'boolean') {
+        return cfg.permissions[permKey];
+      }
+      return fallbackAllowed;
+    }
+
+    function getRankTagsForCurrentUser() {
+      if (!currentUser) return [];
+      const rank = getUserRankName(currentUser);
+      const tags = [];
+      if (rank === 'Admin') tags.push('@admins', '@admin');
+      if (rank === 'Head Mod') tags.push('@headmods', '@headmod', '@mods', '@mod');
+      if (rank === 'Mod') tags.push('@mods', '@mod');
+      if (rank === 'VIP') tags.push('@vips', '@vip');
+      if (rank === 'Member') tags.push('@members', '@member');
+      return tags;
+    }
+
     function doesMessageTagCurrentUser(text) {
       if (!currentUser || !text) return { matched: false, label: '' };
       const me = currentUser.username_lower;
-      const myRank = getUserRankName(me);
-
-      if (new RegExp(`(^|\\s)@${me}\\b`, 'i').test(text)) {
+      const lowerText = String(text).toLowerCase();
+      const tokens = lowerText.match(/(?:^|\s)@[a-z0-9_]+/g)?.map(t => t.trim()) || [];
+      if (tokens.includes(`@${me}`)) {
         return { matched: true, label: 'tagged you' };
       }
-      if (/(^|\s)@(everybody|everyone)\b/i.test(text)) {
+      if (tokens.includes('@everybody')) {
         return { matched: true, label: 'tagged @everybody' };
       }
-      if (myRank === 'Mod' && /(^|\s)@mods?\b/i.test(text)) {
-        return { matched: true, label: 'tagged @mods' };
-      }
-      if (myRank === 'Admin' && /(^|\s)@admins?\b/i.test(text)) {
-        return { matched: true, label: 'tagged @admins' };
-      }
-      if (myRank === 'Head Mod' && /(^|\s)@headmods?\b/i.test(text)) {
-        return { matched: true, label: 'tagged @headmods' };
-      }
-      if (myRank === 'Member' && /(^|\s)@members?\b/i.test(text)) {
-        return { matched: true, label: 'tagged @members' };
-      }
-      if (myRank === 'VIP' && /(^|\s)@vips?\b/i.test(text)) {
-        return { matched: true, label: 'tagged @vips' };
+      const myRankTags = getRankTagsForCurrentUser();
+      const matchedRankTag = tokens.find(t => myRankTags.includes(t));
+      if (matchedRankTag) {
+        return { matched: true, label: `tagged ${matchedRankTag}` };
       }
       return { matched: false, label: '' };
     }
 
     function getRankBadgeHtml(userOrName) {
+      const u = typeof userOrName === 'string'
+        ? normalizeUserHandle(userOrName)
+        : normalizeUserHandle(userOrName?.username_lower || userOrName?.username);
+      if (CREATOR_ACCOUNTS.includes(u)) return '';
       const rank = getUserRankName(userOrName);
+      if (!rank || rank === 'Member') {
+        return `<span class="px-1.5 py-0.5 rounded-md border text-[10px] font-extrabold leading-none bg-slate-800/90 border-slate-600/50 text-slate-300">Member</span>`;
+      }
+      const customCfg = socialState.customRanks && socialState.customRanks[rank.toLowerCase()];
+      if (customCfg && customCfg.color) {
+        const c = escapeHTML(customCfg.color);
+        return `<span class="px-1.5 py-0.5 rounded-md border text-[10px] font-extrabold leading-none" style="background:${c}26;border-color:${c}88;color:${c};">${escapeHTML(customCfg.name || rank)}</span>`;
+      }
       const styles = {
         'Admin': 'bg-rose-500/20 border-rose-400/50 text-rose-300',
         'Head Mod': 'bg-orange-500/20 border-orange-400/50 text-orange-300',
@@ -1703,8 +2018,8 @@
       const u = typeof userOrName === 'string'
         ? normalizeUserHandle(userOrName)
         : normalizeUserHandle(userOrName?.username_lower || userOrName?.username);
-      if (!CREATOR_ACCOUNTS.includes(u) && !isAdminUser(u)) return '';
-      return `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-500 text-white text-[9px] shrink-0 shadow" title="Verified Admin"><i class="fa-solid fa-check"></i></span>`;
+      if (!CREATOR_ACCOUNTS.includes(u)) return '';
+      return `<i class="fa-solid fa-circle-check text-sky-400 text-[11px]" title="Verified"></i>`;
     }
 
     function getProfileCustomization(username) {
@@ -1731,9 +2046,9 @@
       const u = normalizeUserHandle(username);
       if (!isVipUser(u)) return '';
       const prof = getProfileCustomization(u);
-      const allowed = new Set(['nebula', 'cyber', 'gold', 'crimson', 'emerald', 'aurora']);
-      if (!prof.chatBubble || !allowed.has(prof.chatBubble)) return '';
-      return `chat-bubble-${prof.chatBubble}`;
+      const b = prof.chatBubble || 'default';
+      if (!b || b === 'default') return '';
+      return `chat-bubble-${b}`;
     }
 
     function getChatTextStyleInfo(username) {
@@ -1795,7 +2110,7 @@
     }
 
     // =========================================================================
-    // AUTHENTICATION
+    // AUTHENTICATION (SIGNUP, AUTO-LOGIN, LOGOUT)
     // =========================================================================
     function switchAuthTab(tab) {
       const isLogin = tab === 'login';
@@ -1814,26 +2129,6 @@
     }
     function saveLocalAccounts(map) {
       try { localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(map)); } catch (e) {}
-    }
-
-    function checkAccountBanStatus(usernameLower) {
-      if (CREATOR_ACCOUNTS.includes(usernameLower)) return null;
-      if (socialState.deletedAccounts && socialState.deletedAccounts[usernameLower]) {
-        return 'This account was deleted by an Administrator.';
-      }
-      const ban = (socialState.bans || {})[usernameLower];
-      if (!ban) return null;
-      if (ban.expiresAt) {
-        const remMs = new Date(ban.expiresAt).getTime() - Date.now();
-        if (remMs <= 0) {
-          delete socialState.bans[usernameLower];
-          persistSocialStateLocal();
-          return null;
-        }
-        const minsLeft = Math.max(1, Math.ceil(remMs / 60000));
-        return `You are tempbanned for ${minsLeft} more minute${minsLeft === 1 ? '' : 's'} (${ban.reason || 'Rule violation'}).`;
-      }
-      return `Account suspended (${ban.type || 'banned'}): ${ban.reason || 'Rule violation'}`;
     }
 
     async function handleSignup(e) {
@@ -1902,6 +2197,7 @@
         username_lower: normalizeUserHandle(userObj.username_lower || userObj.username),
         display_name: userObj.display_name || userObj.username_lower
       };
+      if (enforceInstantLogoutIfBanned(currentUser.username_lower)) return;
       savePersistentSession(currentUser);
 
       const st = getUserStats(currentUser.username_lower);
@@ -1922,12 +2218,24 @@
       loadPlayerStatsFromDB();
       loadDailyModVotesFromDB();
       loadGlobalMessagesFromDB(false);
+      fetchRemoteBanStatusFromDB(currentUser.username_lower).then(msg => {
+        if (msg && currentUser) enforceInstantLogoutIfBanned(currentUser.username_lower, msg);
+      });
       startRealtimeSyncLoops();
     }
 
     function logout() {
       clearPersistentSession();
       currentUser = null;
+      if (realtimeSyncTimer) {
+        clearInterval(realtimeSyncTimer);
+        realtimeSyncTimer = null;
+      }
+      isRealtimeSubscribed = false;
+      if (globalRealtimeChannel && supabaseClient) {
+        try { supabaseClient.removeChannel(globalRealtimeChannel); } catch (e) {}
+        globalRealtimeChannel = null;
+      }
       document.getElementById('mainApp')?.classList.add('hidden');
       document.getElementById('authScreen')?.classList.remove('hidden');
       showToast('Logged out of Eclipse.', 'info');
@@ -1978,7 +2286,7 @@
     }
 
     // =========================================================================
-    // SUPABASE HYDRATION & LIVE SYNC
+    // SUPABASE HYDRATION (USERS, PFPs, POSTS, POLLS, DAILY MOD VOTES, MESSAGES)
     // =========================================================================
     async function loadAllUsersDirectory() {
       const merged = new Map();
@@ -2034,7 +2342,13 @@
             const u = normalizeUserHandle(row.username_lower);
             if (!u) return;
             const st = getUserStats(u);
-            st.points = Number(row.points || 0);
+            const dbPts = Number(row.points || 0);
+            const localPts = Number(st.points || 0);
+            if (currentUser && u === currentUser.username_lower && localPts > dbPts && (Date.now() - Number(st._pointsUpdatedAt || 0)) < 30000) {
+              st.points = localPts;
+            } else {
+              st.points = dbPts;
+            }
             st.coins = Number(row.coins || 0);
             st.gems = Number(row.gems || 0);
             if (row.rank && !CREATOR_ACCOUNTS.includes(u)) {
@@ -2139,14 +2453,37 @@
         updated_at: new Date().toISOString()
       };
 
-      for (const payload of [fullPayload, standardPayload, minimalPayload]) {
+      const barePayload = {
+        username_lower: u,
+        points: Number(st.points || 0)
+      };
+
+      let saved = false;
+      for (const payload of [fullPayload, standardPayload, minimalPayload, barePayload]) {
         try {
           const { error } = await supabaseClient
             .from('user_points')
             .upsert([payload], { onConflict: 'username_lower' });
-          if (!error) return;
+          if (!error) {
+            saved = true;
+            break;
+          }
         } catch (e) {}
       }
+
+      if (!saved) {
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/user_points?on_conflict=username_lower`, {
+            method: 'POST',
+            headers: getSupabaseRestHeaders('resolution=merge-duplicates,return=minimal'),
+            body: JSON.stringify([barePayload])
+          });
+        } catch (e) {}
+      }
+
+      try {
+        await supabaseClient.from('users').update({ points: Number(st.points || 0) }).eq('username_lower', u);
+      } catch (e) {}
     }
 
     async function broadcastSocialEvent(type, payload = {}) {
@@ -2165,6 +2502,7 @@
           getUserRankName(currentUser),
           SOCIAL_EVENT_PREFIX + JSON.stringify(evt)
         );
+        notifyOtherOpenTabs();
       }
       return evt;
     }
@@ -2188,8 +2526,8 @@
         case 'RANK_UPDATE':
           if (evt.target && evt.rank) {
             const t = normalizeUserHandle(evt.target);
-            const evtTs = Number(evt.createdAt || Date.now());
             if (!socialState.rankUpdatedAt) socialState.rankUpdatedAt = {};
+            const evtTs = Number(evt.createdAt || Date.now());
             if (evtTs >= Number(socialState.rankUpdatedAt[t] || 0)) {
               socialState.rankUpdatedAt[t] = evtTs;
               const st = getUserStats(t);
@@ -2197,6 +2535,13 @@
               if (evt.rank === 'VIP' || evt.rank === 'Admin') st.is_vip = true;
               if (currentUser && currentUser.username_lower === t) updateStaffComposerVisibility();
             }
+          }
+          break;
+        case 'CUSTOM_RANK_SAVE':
+          if (evt.rankConfig && evt.rankConfig.name) {
+            if (!socialState.customRanks) socialState.customRanks = {};
+            socialState.customRanks[evt.rankConfig.name.toLowerCase()] = evt.rankConfig;
+            lastRenderedGlobalFingerprint = '';
           }
           break;
         case 'CURRENCY_UPDATE':
@@ -2213,37 +2558,71 @@
         case 'BAN_USER':
           if (evt.target) {
             const t = normalizeUserHandle(evt.target);
+            if (CREATOR_ACCOUNTS.includes(t)) break;
+            const banEvtTs = Number(evt.createdAt || Date.now());
+            const prevBanTs = Number((socialState.bans[t] && socialState.bans[t].createdAt) || 0);
+            if (banEvtTs < prevBanTs) break;
             socialState.bans[t] = {
               type: evt.banType || 'permban',
               reason: evt.reason || 'Banned by staff',
               expiresAt: evt.expiresAt || null,
-              by: evt.by || 'Staff'
+              by: evt.by || 'Staff',
+              createdAt: banEvtTs
             };
+            persistSocialStateLocal();
             if (currentUser && currentUser.username_lower === t) {
-              const msg = checkAccountBanStatus(t) || `You were banned: ${evt.reason || ''}`;
-              showToast(msg, 'error');
+              const msg = checkAccountBanStatus(t);
+              if (msg) {
+                enforceInstantLogoutIfBanned(t, msg);
+              }
             }
           }
           break;
         case 'UNBAN_USER':
-          if (evt.target) delete socialState.bans[normalizeUserHandle(evt.target)];
+          if (evt.target) {
+            const t = normalizeUserHandle(evt.target);
+            const unbanTs = Number(evt.createdAt || Date.now());
+            const curBanTs = Number((socialState.bans[t] && socialState.bans[t].createdAt) || 0);
+            if (unbanTs >= curBanTs) {
+              delete socialState.bans[t];
+              persistSocialStateLocal();
+            }
+          }
           break;
         case 'DELETE_ACCOUNT':
           if (evt.target) {
             const t = normalizeUserHandle(evt.target);
+            if (CREATOR_ACCOUNTS.includes(t)) break;
             socialState.deletedAccounts[t] = true;
             allUsersCache = allUsersCache.filter(u => normalizeUserHandle(u.username_lower || u.username) !== t);
-            if (currentUser && currentUser.username_lower === t) logout();
+            persistSocialStateLocal();
+            if (currentUser && currentUser.username_lower === t) {
+              enforceInstantLogoutIfBanned(t, 'This account was deleted by an Administrator.');
+            }
           }
           break;
         case 'TIMEOUT_USER':
-          if (evt.target) socialState.timeouts[normalizeUserHandle(evt.target)] = Date.now() + 60000;
+          if (evt.target) {
+            const t = normalizeUserHandle(evt.target);
+            if (CREATOR_ACCOUNTS.includes(t)) break;
+            const evtId = evt.id || `to_${t}_${evt.createdAt || 0}`;
+            if (processedTrollIds.has(String(evtId))) break;
+            markTrollEventProcessed(evtId);
+            const expiresAt = Number(evt.expiresAt || (Number(evt.createdAt || Date.now()) + 60000));
+            if (expiresAt > Date.now()) {
+              socialState.timeouts[t] = expiresAt;
+            }
+          }
+          break;
+        case 'UNTIMEOUT_USER':
+          if (evt.target) {
+            const t = normalizeUserHandle(evt.target);
+            delete socialState.timeouts[t];
+          }
           break;
         case 'LOCKDOWN':
-          if (isLocalOrigin || (evt.createdAt && (Date.now() - Number(evt.createdAt)) < 120000)) {
-            socialState.lockdown = Boolean(evt.enabled);
-            document.getElementById('globalLockdownPill')?.classList.toggle('hidden', !socialState.lockdown);
-          }
+          socialState.lockdown = Boolean(evt.enabled);
+          document.getElementById('globalLockdownPill')?.classList.toggle('hidden', !socialState.lockdown);
           break;
         case 'TROLL_TRIGGER':
           if (evt.trollId) {
@@ -2334,7 +2713,7 @@
           if (evt.postId && evt.commentId) {
             const p = socialState.posts.find(x => x.id === evt.postId);
             if (p && Array.isArray(p.comments)) {
-              p.comments = p.comments.filter(c => c.id !== evt.commentId);
+              p.comments = p.comments.filter(c => String(c.id) !== String(evt.commentId));
             }
           }
           break;
@@ -2386,151 +2765,119 @@
     }
 
     let lastSeenGlobalMsgId = null;
-    async function fetchGlobalMessageRowsFromSupabase(incrementalOnly = false) {
-      if (incrementalOnly) {
-        if (highestSeenRowId !== null) {
-          if (supabaseClient) {
-            try {
-              const rIncId = await supabaseClient
-                .from('global_messages')
-                .select('*')
-                .gt('id', highestSeenRowId)
-                .order('id', { ascending: true })
-                .limit(100);
-              if (!rIncId.error && Array.isArray(rIncId.data)) return rIncId.data;
-            } catch (e) {}
-          }
-          try {
-            const resp = await fetch(`${SUPABASE_URL}/rest/v1/global_messages?select=*&id=gt.${encodeURIComponent(highestSeenRowId)}&order=id.asc&limit=100`, {
-              method: 'GET',
-              cache: 'no-store',
-              headers: getSupabaseRestHeaders('return=representation')
-            });
-            if (resp.ok) {
-              const rows = await resp.json();
-              if (Array.isArray(rows)) return rows;
-            }
-          } catch (e) {}
-        } else if (latestSeenCreatedAt) {
-          if (supabaseClient) {
-            try {
-              const rIncTs = await supabaseClient
-                .from('global_messages')
-                .select('*')
-                .gt('created_at', latestSeenCreatedAt)
-                .order('created_at', { ascending: true })
-                .limit(100);
-              if (!rIncTs.error && Array.isArray(rIncTs.data)) return rIncTs.data;
-            } catch (e) {}
-          }
-          try {
-            const resp = await fetch(`${SUPABASE_URL}/rest/v1/global_messages?select=*&created_at=gt.${encodeURIComponent(latestSeenCreatedAt)}&order=created_at.asc&limit=100`, {
-              method: 'GET',
-              cache: 'no-store',
-              headers: getSupabaseRestHeaders('return=representation')
-            });
-            if (resp.ok) {
-              const rows = await resp.json();
-              if (Array.isArray(rows)) return rows;
-            }
-          } catch (e) {}
-        }
-      }
-
-      const limitCount = 250;
-      const orderQueries = [
-        `select=*&order=created_at.desc.nullslast&limit=${limitCount}`,
-        `select=*&order=id.desc.nullslast&limit=${limitCount}`
-      ];
-
-      if (supabaseClient) {
+    async function fetchGlobalMessageRowsFromSupabase(incremental = false) {
+      if (incremental && highestSeenRowId !== null && typeof highestSeenRowId === 'number' && !isNaN(highestSeenRowId)) {
         try {
-          const r1 = await supabaseClient
-            .from('global_messages')
-            .select('*')
-            .order('created_at', { ascending: false, nullsFirst: false })
-            .limit(limitCount);
-          if (!r1.error && Array.isArray(r1.data)) return r1.data;
-        } catch (e) {}
-        try {
-          const r2 = await supabaseClient
-            .from('global_messages')
-            .select('*')
-            .order('id', { ascending: false, nullsFirst: false })
-            .limit(limitCount);
-          if (!r2.error && Array.isArray(r2.data)) return r2.data;
+          const resp = await fetch(
+            `${SUPABASE_URL}/rest/v1/global_messages?select=*&id=gt.${highestSeenRowId}&order=id.asc&limit=200`,
+            { method: 'GET', cache: 'no-store', headers: getSupabaseRestHeaders('return=representation') }
+          );
+          if (resp.ok) {
+            const rows = await resp.json();
+            if (Array.isArray(rows)) return { rows, isDelta: true };
+          }
         } catch (e) {}
       }
 
-      for (const qs of orderQueries) {
+      if (incremental && latestSeenCreatedAt) {
         try {
-          const resp = await fetch(`${SUPABASE_URL}/rest/v1/global_messages?${qs}`, {
-            method: 'GET',
-            cache: 'no-store',
-            headers: getSupabaseRestHeaders('return=representation')
-          });
+          const resp = await fetch(
+            `${SUPABASE_URL}/rest/v1/global_messages?select=*&created_at=gt.${encodeURIComponent(latestSeenCreatedAt)}&order=created_at.asc&limit=200`,
+            { method: 'GET', cache: 'no-store', headers: getSupabaseRestHeaders('return=representation') }
+          );
+          if (resp.ok) {
+            const rows = await resp.json();
+            if (Array.isArray(rows)) return { rows, isDelta: true };
+          }
+        } catch (e) {}
+      }
+
+      const fetchPage = async (offset, limit) => {
+        try {
+          const resp = await fetch(
+            `${SUPABASE_URL}/rest/v1/global_messages?select=*&order=id.desc.nullslast&limit=${limit}&offset=${offset}`,
+            { method: 'GET', cache: 'no-store', headers: getSupabaseRestHeaders('return=representation') }
+          );
           if (resp.ok) {
             const rows = await resp.json();
             if (Array.isArray(rows)) return rows;
           }
         } catch (e) {}
-      }
-      return null;
+        try {
+          const resp2 = await fetch(
+            `${SUPABASE_URL}/rest/v1/global_messages?select=*&order=created_at.desc.nullslast&limit=${limit}&offset=${offset}`,
+            { method: 'GET', cache: 'no-store', headers: getSupabaseRestHeaders('return=representation') }
+          );
+          if (resp2.ok) {
+            const rows2 = await resp2.json();
+            if (Array.isArray(rows2)) return rows2;
+          }
+        } catch (e) {}
+        if (supabaseClient) {
+          try {
+            const r1 = await supabaseClient
+              .from('global_messages')
+              .select('*')
+              .order('id', { ascending: false, nullsFirst: false })
+              .range(offset, offset + limit - 1);
+            if (!r1.error && Array.isArray(r1.data)) return r1.data;
+          } catch (e) {}
+          try {
+            const r2 = await supabaseClient
+              .from('global_messages')
+              .select('*')
+              .order('created_at', { ascending: false, nullsFirst: false })
+              .range(offset, offset + limit - 1);
+            if (!r2.error && Array.isArray(r2.data)) return r2.data;
+          } catch (e) {}
+        }
+        return null;
+      };
+
+      // Fetch a compact initial window (220 rows instead of 600–1200) to avoid multi-megabyte base64 re-downloads
+      const firstBatch = await fetchPage(0, 220);
+      if (!Array.isArray(firstBatch)) return null;
+
+      return { rows: firstBatch, isDelta: false };
     }
 
-    async function loadGlobalMessagesFromDB(incrementalOnly = false) {
+    async function loadGlobalMessagesFromDB(incremental = false) {
       if (globalSyncInFlight) return;
       globalSyncInFlight = true;
       const syncStartedAt = Date.now();
-      const canUseIncremental = incrementalOnly && (highestSeenRowId !== null || latestSeenCreatedAt !== null);
       try {
-        const data = await fetchGlobalMessageRowsFromSupabase(canUseIncremental);
-        if (!Array.isArray(data)) {
+        const fetched = await fetchGlobalMessageRowsFromSupabase(incremental);
+        if (!fetched || !Array.isArray(fetched.rows)) {
           renderGlobalMessages();
           return;
         }
-        if (!canUseIncremental) {
-          lastFullReconcileAt = Date.now();
-        }
-        if (canUseIncremental && data.length === 0) {
+        const data = fetched.rows;
+        const isDelta = Boolean(fetched.isDelta);
+        if (data.length === 0 && isDelta) {
           return;
         }
         if (data.length > 0 && typeof data[0] === 'object' && data[0] !== null) {
           detectedGlobalMsgColumns = Object.keys(data[0]);
         }
-        const seenRowIds = new Set();
-        const uniqueRows = [];
-        data.forEach(row => {
-          if (row && row.id !== undefined && row.id !== null) {
-            const k = String(row.id);
-            if (seenRowIds.has(k)) return;
-            seenRowIds.add(k);
-            const numId = Number(row.id);
-            if (!isNaN(numId) && (highestSeenRowId === null || numId > highestSeenRowId)) {
-              highestSeenRowId = numId;
-            }
-          }
-          if (row && row.created_at) {
-            if (!latestSeenCreatedAt || String(row.created_at) > String(latestSeenCreatedAt)) {
-              latestSeenCreatedAt = String(row.created_at);
-            }
-          }
-          uniqueRows.push(row);
-        });
-
-        const chronological = uniqueRows.sort((a, b) => {
+        const chronological = data.slice().sort((a, b) => {
+          const ia = Number(a.id);
+          const ib = Number(b.id);
+          if (!isNaN(ia) && !isNaN(ib) && ia !== ib) return ia - ib;
           const ta = a.created_at ? new Date(a.created_at).getTime() : 0;
           const tb = b.created_at ? new Date(b.created_at).getTime() : 0;
           if (ta && tb && ta !== tb) return ta - tb;
-          const ia = Number(a.id);
-          const ib = Number(b.id);
-          if (!isNaN(ia) && !isNaN(ib)) return ia - ib;
           return 0;
         });
         const visibleChat = [];
 
         chronological.forEach(row => {
-          if (row && row.id !== undefined && deletedGlobalMsgIds.has(String(row.id))) return;
+          const numId = Number(row.id);
+          if (!isNaN(numId) && (highestSeenRowId === null || numId > highestSeenRowId)) {
+            highestSeenRowId = numId;
+          }
+          if (row.created_at && (!latestSeenCreatedAt || String(row.created_at) > String(latestSeenCreatedAt))) {
+            latestSeenCreatedAt = row.created_at;
+          }
           const content = String(row.content ?? row.message ?? row.text ?? '');
           const sender = normalizeUserHandle(row.sender_username || row.username || row.sender || row.author || '');
           if (sender && row.created_at) {
@@ -2562,7 +2909,7 @@
             } catch (e) {}
             return;
           }
-          if (content) {
+          if (content && !deletedGlobalMsgIds.has(String(row.id))) {
             visibleChat.push({
               id: row.id || `row_${visibleChat.length}_${row.created_at || ''}`,
               sender_username: sender || 'member',
@@ -2573,72 +2920,79 @@
           }
         });
 
-        const baseWindow = canUseIncremental
-          ? globalMessagesCache.concat(visibleChat)
-          : visibleChat;
-        const dedupedWindow = [];
-        const seenChatIds = new Set();
-        baseWindow.forEach(m => {
-          const idKey = String(m.id);
-          if (deletedGlobalMsgIds.has(idKey)) return;
-          if (seenChatIds.has(idKey)) return;
-          seenChatIds.add(idKey);
-          dedupedWindow.push(m);
-        });
-        const capped500 = dedupedWindow.slice(-500);
+        let nextChatList = null;
 
-        if (capped500.length > 0 && currentUser) {
-          const me = currentUser.username_lower;
-          if (lastSeenGlobalMsgId !== null) {
-            const lastIdx = capped500.findIndex(m => String(m.id) === String(lastSeenGlobalMsgId));
-            const newMessages = lastIdx >= 0 ? capped500.slice(lastIdx + 1) : [capped500[capped500.length - 1]];
-            for (const msg of newMessages) {
-              const sender = normalizeUserHandle(msg.sender_username);
-              const text = String(msg.content || '');
-              if (sender && sender !== me) {
-                const tagCheck = doesMessageTagCurrentUser(text);
-                if (tagCheck.matched) {
-                  showTopNotification(`@${sender} ${tagCheck.label} in Global Chat!`, text.startsWith('__img:') ? 'Sent an image' : text);
+        if (isDelta) {
+          if (visibleChat.length > 0) {
+            const existingById = new Set(globalMessagesCache.map(m => String(m.id)));
+            const added = [];
+            for (const incoming of visibleChat) {
+              if (existingById.has(String(incoming.id))) continue;
+              const matchLocalIdx = globalMessagesCache.findIndex(m =>
+                String(m.id).startsWith('local_') &&
+                normalizeUserHandle(m.sender_username) === normalizeUserHandle(incoming.sender_username) &&
+                String(m.content || '') === String(incoming.content || '')
+              );
+              if (matchLocalIdx >= 0) {
+                globalMessagesCache[matchLocalIdx] = incoming;
+              } else {
+                added.push(incoming);
+              }
+            }
+            nextChatList = globalMessagesCache.concat(added).slice(-500);
+          }
+        } else {
+          const capped500 = visibleChat.slice(-500);
+          const dbIds = new Set(capped500.map(m => String(m.id)));
+          const recentDbCounts = new Map();
+          capped500.slice(-120).forEach(dbm => {
+            const sig = `${normalizeUserHandle(dbm.sender_username)}|${String(dbm.content || '')}`;
+            recentDbCounts.set(sig, (recentDbCounts.get(sig) || 0) + 1);
+          });
+          const localSeenCounts = new Map();
+          const preservedMsgs = globalMessagesCache.filter(m => {
+            const idStr = String(m.id);
+            if (deletedGlobalMsgIds.has(idStr) || dbIds.has(idStr)) return false;
+            const isLocal = idStr.startsWith('local_');
+            const sentRecently = m._localSentAt && (Date.now() - m._localSentAt) < 120000;
+            if (!isLocal && !sentRecently) return false;
+            if (m._localSentAt && m._localSentAt > syncStartedAt) return true;
+            const sig = `${normalizeUserHandle(m.sender_username)}|${String(m.content || '')}`;
+            const seen = (localSeenCounts.get(sig) || 0) + 1;
+            localSeenCounts.set(sig, seen);
+            const dbCount = recentDbCounts.get(sig) || 0;
+            return seen > dbCount;
+          });
+
+          if (capped500.length > 0 || preservedMsgs.length > 0) {
+            nextChatList = capped500.concat(preservedMsgs).slice(-500);
+          }
+        }
+
+        if (nextChatList && nextChatList.length > 0) {
+          if (currentUser) {
+            const me = currentUser.username_lower;
+            if (lastSeenGlobalMsgId !== null) {
+              const lastIdx = nextChatList.findIndex(m => String(m.id) === String(lastSeenGlobalMsgId));
+              const newMessages = lastIdx >= 0 ? nextChatList.slice(lastIdx + 1) : [];
+              for (const msg of newMessages) {
+                const sender = normalizeUserHandle(msg.sender_username);
+                const text = String(msg.content || '');
+                if (sender && sender !== me) {
+                  const tagCheck = doesMessageTagCurrentUser(text);
+                  if (tagCheck.matched) {
+                    showTopNotification(`@${sender} ${tagCheck.label} in Global Chat!`, text.startsWith('__img:') ? 'Sent an image' : text);
+                  }
                 }
               }
             }
+            lastSeenGlobalMsgId = nextChatList[nextChatList.length - 1].id;
           }
-          lastSeenGlobalMsgId = capped500[capped500.length - 1].id;
-        }
-
-        const dbIds = new Set(capped500.map(m => String(m.id)));
-        const recentDbCounts = new Map();
-        capped500.slice(-120).forEach(dbm => {
-          const sig = `${normalizeUserHandle(dbm.sender_username)}|${String(dbm.content || '')}`;
-          recentDbCounts.set(sig, (recentDbCounts.get(sig) || 0) + 1);
-        });
-        const localSeenCounts = new Map();
-        const preservedMsgs = globalMessagesCache.filter(m => {
-          const idStr = String(m.id);
-          if (deletedGlobalMsgIds.has(idStr) || dbIds.has(idStr)) return false;
-          const msgTs = m._localSentAt || (m.created_at ? new Date(m.created_at).getTime() : 0);
-          const isRecent = idStr.startsWith('local_') || (msgTs && (Date.now() - msgTs) < 600000);
-          if (!isRecent) return false;
-          if (m._localSentAt && m._localSentAt > syncStartedAt) return true;
-          const sig = `${normalizeUserHandle(m.sender_username)}|${String(m.content || '')}`;
-          const seen = (localSeenCounts.get(sig) || 0) + 1;
-          localSeenCounts.set(sig, seen);
-          const dbCount = recentDbCounts.get(sig) || 0;
-          return seen > dbCount;
-        });
-
-        if (capped500.length > 0 || preservedMsgs.length > 0) {
-          const merged = capped500.concat(preservedMsgs).sort((a, b) => {
-            const ta = a._localSentAt || (a.created_at ? new Date(a.created_at).getTime() : 0);
-            const tb = b._localSentAt || (b.created_at ? new Date(b.created_at).getTime() : 0);
-            if (ta && tb && ta !== tb) return ta - tb;
-            return 0;
-          });
-          globalMessagesCache = merged.slice(-500);
+          globalMessagesCache = nextChatList;
           persistGlobalMessagesLocal();
         }
+
         persistSocialStateLocal();
-        updateStaffComposerVisibility();
         if (activeMainTab === 'global') renderGlobalMessages();
         if (activeMainTab === 'feed') renderFeedTab();
         if (activeMainTab === 'polls') renderPollsTab();
@@ -2654,7 +3008,7 @@
 
     let recentSentMessageTimestamps = [];
     function checkMessageRateLimit() {
-      if (isAdminUser(currentUser)) return true;
+      if (isAdminUser(currentUser) || hasRankPermission(currentUser, 'bypass_slowmode', false)) return true;
       const now = Date.now();
       recentSentMessageTimestamps = recentSentMessageTimestamps.filter(ts => (now - ts) < 10000);
       if (recentSentMessageTimestamps.length >= 3) {
@@ -2683,21 +3037,28 @@
     }
 
     async function sendGlobalMessage(e) {
-      e.preventDefault();
-      if (!currentUser) return;
+      if (e && e.preventDefault) e.preventDefault();
+      if (!currentUser) {
+        showToast('Please sign in first.', 'error');
+        return;
+      }
       const input = document.getElementById('globalChatInput');
       let rawText = input ? input.value.trim() : '';
       if (!rawText) return;
 
       const me = currentUser.username_lower;
+      if (!rawText.startsWith('?') && !hasRankPermission(me, 'send_global_chat', true)) {
+        showToast(`Your rank (${getUserRankName(me)}) does not have permission to type in Global Chat.`, 'error');
+        return;
+      }
       const timeoutUntil = socialState.timeouts[me] || 0;
-      if (timeoutUntil > Date.now() && !isAdminUser(currentUser)) {
+      if (timeoutUntil > Date.now() && !isAdminUser(currentUser) && !hasRankPermission(me, 'bypass_timeout', false)) {
         const secs = Math.ceil((timeoutUntil - Date.now()) / 1000);
         showToast(`You are timed out for ${secs}s.`, 'error');
         return;
       }
 
-      if (socialState.lockdown && !isAnyStaffUser(currentUser)) {
+      if (socialState.lockdown && !isAnyStaffUser(currentUser) && !hasRankPermission(me, 'bypass_lockdown', false)) {
         showToast('Global Chat is currently in Admin Lockdown.', 'error');
         return;
       }
@@ -2730,20 +3091,32 @@
         setTimeout(async () => {
           const retryRow = await insertGlobalMessageRow(me, getUserRankName(currentUser), rawText);
           if (retryRow) {
-            if (retryRow.id) newMsg.id = retryRow.id;
+            if (retryRow.id) {
+              newMsg.id = retryRow.id;
+              const numId = Number(retryRow.id);
+              if (!isNaN(numId) && (highestSeenRowId === null || numId > highestSeenRowId)) {
+                highestSeenRowId = numId;
+              }
+            }
             if (retryRow.created_at) newMsg.created_at = retryRow.created_at;
             persistGlobalMessagesLocal();
-            if (liveBroadcastChannel) { try { liveBroadcastChannel.postMessage({ type: 'new_msg' }); } catch (e) {} }
+            notifyOtherOpenTabs();
             loadGlobalMessagesFromDB(true);
           } else {
             showToast('Message saved locally — server sync failed.', 'error');
           }
-        }, 600);
+        }, 500);
       } else {
-        if (savedRow.id) newMsg.id = savedRow.id;
+        if (savedRow.id) {
+          newMsg.id = savedRow.id;
+          const numId = Number(savedRow.id);
+          if (!isNaN(numId) && (highestSeenRowId === null || numId > highestSeenRowId)) {
+            highestSeenRowId = numId;
+          }
+        }
         if (savedRow.created_at) newMsg.created_at = savedRow.created_at;
         persistGlobalMessagesLocal();
-        if (liveBroadcastChannel) { try { liveBroadcastChannel.postMessage({ type: 'new_msg' }); } catch (e) {} }
+        notifyOtherOpenTabs();
         loadGlobalMessagesFromDB(true);
       }
     }
@@ -2751,22 +3124,11 @@
     function formatChatMessageWithMentions(text) {
       const escaped = escapeHTML(text);
       const me = currentUser ? currentUser.username_lower : '';
+      const myRankTags = getRankTagsForCurrentUser();
       return escaped.replace(/(^|\s)(@[a-z0-9_]+)/gi, (full, pre, tag) => {
-        const tagLower = tag.toLowerCase();
-        const isHighlighted = (me && tagLower === `@${me}`)
-          || tagLower === '@everybody'
-          || tagLower === '@everyone'
-          || tagLower === '@mods'
-          || tagLower === '@mod'
-          || tagLower === '@admins'
-          || tagLower === '@admin'
-          || tagLower === '@headmods'
-          || tagLower === '@headmod'
-          || tagLower === '@members'
-          || tagLower === '@member'
-          || tagLower === '@vips'
-          || tagLower === '@vip';
-        const badgeCls = isHighlighted
+        const lowerTag = tag.toLowerCase();
+        const isHighlightedForMe = (me && lowerTag === `@${me}`) || lowerTag === '@everybody' || myRankTags.includes(lowerTag);
+        const badgeCls = isHighlightedForMe
           ? 'px-1.5 py-0.5 rounded bg-amber-400/30 border border-amber-300 text-amber-200 font-extrabold'
           : 'px-1 py-0.2 rounded bg-indigo-400/20 text-indigo-200 font-bold';
         return `${pre}<span class="${badgeCls}">${tag}</span>`;
@@ -2774,12 +3136,11 @@
     }
 
     function renderChatContentHtml(content, chatStyle, isCommandBubble) {
-      if (String(content || '').startsWith('__img:')) {
-        const imgUrl = content.slice(6);
-        return `<img src="${escapeHTML(imgUrl)}" alt="Uploaded image" onclick="openImageLightbox('${escapeHTML(imgUrl)}')" class="max-h-60 max-w-full rounded-xl object-contain cursor-zoom-in" />`;
+      if (content.startsWith('__img:')) {
+        const src = content.slice(6);
+        return `<img src="${escapeHTML(src)}" alt="Shared image" onclick="openImageLightbox('${escapeHTML(src)}')" class="max-h-60 rounded-xl object-contain cursor-zoom-in" />`;
       }
-      const textColor = isCommandBubble ? '#fef3c7' : escapeHTML(chatStyle.color);
-      return `<span class="${chatStyle.animClass}" style="font-family:${chatStyle.fontCss};color:${textColor};">${formatChatMessageWithMentions(content)}</span>`;
+      return `<span class="${chatStyle.animClass}" style="font-family:${chatStyle.fontCss};color:${isCommandBubble ? '#fef3c7' : escapeHTML(chatStyle.color)};">${formatChatMessageWithMentions(content)}</span>`;
     }
 
     async function deleteGlobalMessage(msgId) {
@@ -2787,8 +3148,8 @@
       deletedGlobalMsgIds.add(String(msgId));
       globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== String(msgId));
       persistGlobalMessagesLocal();
-      renderGlobalMessages();
-      if (supabaseClient && !String(msgId).startsWith('local_')) {
+      renderGlobalMessages(false);
+      if (supabaseClient && !String(msgId).startsWith('local_') && !String(msgId).startsWith('row_')) {
         try { await supabaseClient.from('global_messages').delete().eq('id', msgId); } catch (e) {}
       }
     }
@@ -2827,9 +3188,9 @@
 
         const bubbleClass = isCommandBubble
           ? 'cmd-gold-pulse border text-amber-100'
-          : (customBubbleClass
-              ? `${customBubbleClass} text-white ${isMine ? 'rounded-br-sm' : 'rounded-bl-sm'}`
-              : (isMine ? 'bg-eclipse-600 text-white rounded-br-sm' : 'bg-darkCard border border-darkBorder text-slate-100 rounded-bl-sm'));
+          : customBubbleClass
+            ? `${customBubbleClass} text-white ${isMine ? 'rounded-br-sm' : 'rounded-bl-sm'}`
+            : (isMine ? 'bg-eclipse-600 text-white rounded-br-sm' : 'bg-darkCard border border-darkBorder text-slate-100 rounded-bl-sm');
 
         if (isMine) {
           return `
@@ -2881,63 +3242,173 @@
     }
 
     function startRealtimeSyncLoops() {
-      if (realtimeSyncTimer) {
-        clearInterval(realtimeSyncTimer);
-        realtimeSyncTimer = null;
-      }
+      if (realtimeSyncTimer) clearInterval(realtimeSyncTimer);
 
-      if ('BroadcastChannel' in window && !liveBroadcastChannel) {
-        try {
-          liveBroadcastChannel = new BroadcastChannel('eclipse_chat_live_v1');
+      try {
+        if (!liveBroadcastChannel && typeof BroadcastChannel !== 'undefined') {
+          liveBroadcastChannel = new BroadcastChannel('eclipse_chat_live_sync_v1');
           liveBroadcastChannel.onmessage = () => {
             if (currentUser) loadGlobalMessagesFromDB(true);
           };
+        }
+      } catch (e) {}
+
+      const isSandboxedPreview = window.self !== window.top || window.location.protocol === 'about:' || window.location.protocol === 'blob:';
+      if (!isSandboxedPreview && supabaseClient && !globalRealtimeChannel) {
+        try {
+          globalRealtimeChannel = supabaseClient
+            .channel('eclipse-global-live')
+            .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'global_messages' }, (payload) => {
+              if (!currentUser) return;
+              if (payload && payload.new) {
+                ingestRealtimeGlobalRow(payload.new);
+              } else {
+                loadGlobalMessagesFromDB(true);
+              }
+            })
+            .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'global_messages' }, (payload) => {
+              if (payload && payload.old && payload.old.id) {
+                deletedGlobalMsgIds.add(String(payload.old.id));
+                globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== String(payload.old.id));
+                persistGlobalMessagesLocal();
+                if (activeMainTab === 'global') renderGlobalMessages(false);
+              }
+            })
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'user_points' }, () => {
+              if (currentUser && !document.hidden) loadPlayerStatsFromDB();
+            })
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'banned_ips' }, () => {
+              if (currentUser) {
+                fetchRemoteBanStatusFromDB(currentUser.username_lower).then(msg => {
+                  if (msg && currentUser) enforceInstantLogoutIfBanned(currentUser.username_lower, msg);
+                });
+              }
+            })
+            .subscribe((status) => {
+              isRealtimeSubscribed = (status === 'SUBSCRIBED');
+            });
         } catch (e) {}
       }
 
-      if (supabaseClient && !window.__eclipseWsBlocked && !globalRealtimeChannel) {
-        try {
-          globalRealtimeChannel = supabaseClient
-            .channel('eclipse-global-live-v1')
-            .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'global_messages' }, () => {
-              if (currentUser) loadGlobalMessagesFromDB(true);
-            })
-            .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'global_messages' }, (payload) => {
-              if (payload && payload.old && payload.old.id !== undefined) {
-                deletedGlobalMsgIds.add(String(payload.old.id));
-                globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== String(payload.old.id));
-                if (activeMainTab === 'global') renderGlobalMessages();
-              }
-            })
-            .subscribe();
-        } catch (e) {}
-      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && currentUser) {
+          loadGlobalMessagesFromDB(true);
+        }
+      });
 
       let tick = 0;
       realtimeSyncTimer = setInterval(async () => {
         if (!currentUser) return;
+        // Pause network polling when tab is hidden in background (saves >85% idle egress)
+        if (document.hidden) return;
+
         tick += 1;
         const me = currentUser.username_lower;
+        if (enforceInstantLogoutIfBanned(me)) return;
         const st = getUserStats(me);
         st.last_seen = Date.now();
-        updateOnlineCountersUI();
+        persistSocialStateLocal();
 
-        const isFullReconcile = (Date.now() - lastFullReconcileAt) >= 20000;
-        await loadGlobalMessagesFromDB(!isFullReconcile);
+        // Incremental delta fetch (id > highestSeenRowId) returns 0 bytes when no new messages exist
+        // Only do a full reconcile every 120s (or every 300s if Realtime WebSocket is active)
+        const reconcileIntervalMs = isRealtimeSubscribed ? 300000 : 120000;
+        const shouldFullReconcile = (Date.now() - lastFullReconcileAt) >= reconcileIntervalMs;
+        if (shouldFullReconcile) {
+          lastFullReconcileAt = Date.now();
+          await loadGlobalMessagesFromDB(false);
+        } else if (!isRealtimeSubscribed || tick % 3 === 0) {
+          await loadGlobalMessagesFromDB(true);
+        }
 
+        // Refresh user directory & stats every ~45 seconds instead of every 14s
         if (tick % 18 === 0) {
           await loadAllUsersDirectory();
           await loadPlayerStatsFromDB();
+          if (currentUser) {
+            const banMsg = await fetchRemoteBanStatusFromDB(currentUser.username_lower);
+            if (banMsg && currentUser) {
+              enforceInstantLogoutIfBanned(currentUser.username_lower, banMsg);
+              return;
+            }
+          }
         }
-        if (tick % 40 === 0 && supabaseClient) {
+        if (tick % 36 === 0 && supabaseClient) {
           try {
             await supabaseClient.from('users').update({ last_seen: new Date().toISOString() }).eq('username_lower', me);
           } catch (e) {}
         }
-      }, 800);
+      }, 2500);
     }
 
-    function compressImageDataUrl(dataUrl, maxDim = 720, quality = 0.8) {
+    // Zero-egress direct ingestion of Realtime INSERT payloads without re-querying REST
+    function ingestRealtimeGlobalRow(row) {
+      if (!row) return;
+      const numId = Number(row.id);
+      if (!isNaN(numId) && (highestSeenRowId === null || numId > highestSeenRowId)) {
+        highestSeenRowId = numId;
+      }
+      if (row.created_at && (!latestSeenCreatedAt || String(row.created_at) > String(latestSeenCreatedAt))) {
+        latestSeenCreatedAt = row.created_at;
+      }
+      const content = String(row.content ?? row.message ?? row.text ?? '');
+      const sender = normalizeUserHandle(row.sender_username || row.username || row.sender || row.author || '');
+      if (sender && row.created_at) {
+        const st = getUserStats(sender);
+        st.last_seen = Math.max(Number(st.last_seen || 0), new Date(row.created_at).getTime() || 0);
+      }
+      if (content.startsWith(SOCIAL_EVENT_PREFIX)) {
+        try {
+          applySocialEvent(JSON.parse(content.slice(SOCIAL_EVENT_PREFIX.length)), false);
+          persistSocialStateLocal();
+          if (activeMainTab === 'feed') renderFeedTab();
+          if (activeMainTab === 'polls') renderPollsTab();
+          if (activeMainTab === 'online') renderOnlineTab();
+          if (activeMainTab === 'profile') renderProfileTab();
+        } catch (e) {}
+        return;
+      }
+      if (content.startsWith(DM_EVENT_PREFIX)) {
+        try {
+          ingestDirectMessage(JSON.parse(content.slice(DM_EVENT_PREFIX.length)), true);
+        } catch (e) {}
+        return;
+      }
+      if (!content || deletedGlobalMsgIds.has(String(row.id))) return;
+
+      const existingIdx = globalMessagesCache.findIndex(m => String(m.id) === String(row.id));
+      if (existingIdx >= 0) return;
+
+      const msgObj = {
+        id: row.id || `row_${Date.now()}`,
+        sender_username: sender || 'member',
+        sender_role: row.sender_role || row.role || 'Member',
+        content,
+        created_at: row.created_at || new Date().toISOString()
+      };
+
+      const matchLocalIdx = globalMessagesCache.findIndex(m =>
+        String(m.id).startsWith('local_') &&
+        normalizeUserHandle(m.sender_username) === sender &&
+        String(m.content || '') === content
+      );
+      if (matchLocalIdx >= 0) {
+        globalMessagesCache[matchLocalIdx] = msgObj;
+      } else {
+        globalMessagesCache.push(msgObj);
+        if (currentUser && sender && sender !== currentUser.username_lower) {
+          const tagCheck = doesMessageTagCurrentUser(content);
+          if (tagCheck.matched) {
+            showTopNotification(`@${sender} ${tagCheck.label} in Global Chat!`, content.startsWith('__img:') ? 'Sent an image' : content);
+          }
+        }
+      }
+      if (globalMessagesCache.length > 500) globalMessagesCache = globalMessagesCache.slice(-500);
+      lastSeenGlobalMsgId = globalMessagesCache[globalMessagesCache.length - 1].id;
+      persistGlobalMessagesLocal();
+      if (activeMainTab === 'global') renderGlobalMessages();
+    }
+
+    function compressImageDataUrl(dataUrl, maxDim = 540, quality = 0.68) {
       return new Promise(resolve => {
         const img = new Image();
         img.onload = () => {
@@ -2957,38 +3428,6 @@
         img.onerror = () => resolve(dataUrl);
         img.src = dataUrl;
       });
-    }
-
-    function handleGlobalImageUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !currentUser) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const compressed = await compressImageDataUrl(reader.result, 640, 0.78);
-        const me = currentUser.username_lower;
-        const payload = `__img:${compressed}`;
-        const newMsg = {
-          id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
-          _localSentAt: Date.now(),
-          sender_username: me,
-          sender_role: getUserRankName(currentUser),
-          content: payload,
-          created_at: new Date().toISOString()
-        };
-        globalMessagesCache.push(newMsg);
-        if (globalMessagesCache.length > 500) globalMessagesCache = globalMessagesCache.slice(-500);
-        persistGlobalMessagesLocal();
-        renderGlobalMessages(true);
-        e.target.value = '';
-        const savedRow = await insertGlobalMessageRow(me, getUserRankName(currentUser), payload);
-        if (savedRow) {
-          if (savedRow.id) newMsg.id = savedRow.id;
-          persistGlobalMessagesLocal();
-          if (liveBroadcastChannel) { try { liveBroadcastChannel.postMessage({ type: 'new_msg' }); } catch (e) {} }
-          loadGlobalMessagesFromDB(true);
-        }
-      };
-      reader.readAsDataURL(file);
     }
 
     async function recordCommandAuditLog(commandText, targetUser, details) {
@@ -3018,7 +3457,287 @@
     }
 
     // =========================================================================
-    // CLIPS & SHORTS FEED TAB + POST DETAIL & COMMENTS
+    // PROFILE SAVE
+    // =========================================================================
+    async function saveProfileCustomization(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const u = currentUser.username_lower;
+      const isVip = isVipUser(u);
+      const prof = getProfileCustomization(u);
+      const chosenBubble = document.getElementById('editChatBubbleSelect')?.value || 'default';
+
+      if (chosenBubble !== 'default' && !isVip) {
+        showToast('Custom text bubbles require VIP! Unlock VIP in the Shop (500 Pts).', 'error');
+        return;
+      }
+
+      prof.displayName = document.getElementById('editDisplayNameInput')?.value.trim() || u;
+      prof.bio = document.getElementById('editBioInput')?.value.trim() || '';
+      prof.nameFont = document.getElementById('editNameFontSelect')?.value || 'sans';
+      prof.nameColor = document.getElementById('editNameColorInput')?.value || '#ffffff';
+      prof.nameAnim = document.getElementById('editNameAnimSelect')?.value || 'none';
+      prof.chatFont = document.getElementById('editChatFontSelect')?.value || 'sans';
+      prof.chatColor = document.getElementById('editChatColorInput')?.value || '#ffffff';
+      prof.chatAnim = document.getElementById('editChatAnimSelect')?.value || 'none';
+      prof.chatBubble = isVip ? chosenBubble : 'default';
+      prof.pfpRing = document.getElementById('editPfpRingSelect')?.value || 'none';
+      if (pendingAvatarDataUrl) prof.avatarUrl = pendingAvatarDataUrl;
+
+      await broadcastSocialEvent('PROFILE_UPDATE', { username_lower: u, profile: prof });
+      await syncPlayerStatsToDB(u);
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('users').update({
+            display_name: prof.displayName,
+            bio: prof.bio,
+            avatar_url: prof.avatarUrl || null,
+            profile_bg_url: prof.bannerUrl || null
+          }).eq('username_lower', u);
+        } catch (err) {}
+      }
+      closeEditProfileModal();
+      lastRenderedGlobalFingerprint = '';
+      if (activeMainTab === 'global') renderGlobalMessages();
+      if (activeMainTab === 'dms') renderDMsTab();
+      renderProfileTab();
+      showToast('Profile saved!', 'success');
+    }
+
+    // =========================================================================
+    // SINGLE-SCREEN SHOP (VIP AT TOP + TROLLS BELOW)
+    // =========================================================================
+    const TROLL_CATALOG = [
+      { id: 'flip_screen', name: 'Flip Screen 180°', cost: 40, icon: 'fa-rotate', desc: 'Turns target screen upside down for 12s.' },
+      { id: 'mirror_vision', name: 'Mirror Vision', cost: 35, icon: 'fa-arrows-left-right', desc: 'Horizontally mirrors target UI for 12s.' },
+      { id: 'earthquake', name: 'Earthquake Mode', cost: 45, icon: 'fa-house-crack', desc: 'Violently shakes target screen for 10s.' },
+      { id: 'disco_party', name: 'Disco Strobe', cost: 30, icon: 'fa-palette', desc: 'Flashes rainbow disco overlay for 12s.' },
+      { id: 'ant_mode', name: 'Ant Mode (Tiny UI)', cost: 50, icon: 'fa-minimize', desc: 'Shrinks target screen to 52% scale for 12s.' },
+      { id: 'deep_fry', name: 'Deep Fry Screen', cost: 40, icon: 'fa-fire', desc: 'Maxes out contrast & saturation for 12s.' },
+      { id: 'uwu_curse', name: 'UwU Chat Curse', cost: 35, icon: 'fa-cat', desc: 'Turns target chat messages into UwU speak for 30s.' },
+      { id: 'backwards_text', name: 'Backwards Text', cost: 35, icon: 'fa-backward', desc: 'Reverses everything target types in chat for 30s.' },
+      { id: 'fake_admin_ping', name: 'Fake Troll Alert', cost: 45, icon: 'fa-mask', desc: 'Sends a dramatic prank alert banner.' },
+      { id: 'confetti_boom', name: 'Emoji Chaos Storm', cost: 30, icon: 'fa-wand-magic-sparkles', desc: 'Spawns 35 bouncing emojis across the screen.' }
+    ];
+
+    function updatePointsHeaderBadge() {
+      if (!currentUser) return;
+      const st = getUserStats(currentUser.username_lower);
+      const pts = Number(st.points || 0);
+      const coins = Number(st.coins || 0);
+      const gems = Number(st.gems || 0);
+      const sPts = document.getElementById('shopPointsBalance');
+      const sCoins = document.getElementById('shopCoinsBalance');
+      const sGems = document.getElementById('shopGemsBalance');
+      if (sPts) sPts.innerText = isAdminUser(currentUser) ? '∞' : String(pts);
+      if (sCoins) sCoins.innerText = String(coins);
+      if (sGems) sGems.innerText = String(gems);
+    }
+
+    function renderShopTab() {
+      updatePointsHeaderBadge();
+      const isVip = isVipUser(currentUser);
+      document.getElementById('shopVipRateBadge')?.classList.toggle('hidden', !isVip);
+      const vipBtn = document.getElementById('buyVipShopBtn');
+      if (vipBtn) {
+        if (isVip) {
+          vipBtn.innerText = 'VIP Active ✓';
+          vipBtn.disabled = true;
+          vipBtn.className = 'px-5 py-3 rounded-2xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-extrabold text-xs shrink-0 cursor-default';
+        } else {
+          vipBtn.innerText = 'Unlock VIP (500 Pts)';
+          vipBtn.disabled = false;
+          vipBtn.className = 'px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs shrink-0 shadow-lg';
+        }
+      }
+
+      const grid = document.getElementById('trollActionsGrid');
+      if (grid) {
+        grid.innerHTML = TROLL_CATALOG.map(t => `
+          <div class="glass-card rounded-3xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-extrabold text-white flex items-center gap-2"><i class="fa-solid ${t.icon} text-amber-400"></i> ${escapeHTML(t.name)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 font-mono text-[11px] font-extrabold">${t.cost} pts</span>
+              </div>
+              <p class="text-xs text-slate-400">${escapeHTML(t.desc)}</p>
+            </div>
+            <button type="button" onclick="activateShopTroll('${t.id}')" class="w-full py-2.5 rounded-xl bg-eclipse-600 hover:bg-eclipse-500 text-white font-extrabold text-xs shadow-lg shadow-indigo-600/20">
+              Launch Troll (${t.cost} pts)
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function purchaseVipMembership() {
+      if (!currentUser) return;
+      const u = currentUser.username_lower;
+      const st = getUserStats(u);
+      if (isVipUser(u)) return;
+      if ((st.points || 0) < 500) { showToast('You need 500 Points to unlock VIP!', 'error'); return; }
+      st.points -= 500;
+      st.is_vip = true;
+      if (st.rank === 'Member') st.rank = 'VIP';
+      await broadcastSocialEvent('CURRENCY_UPDATE', { target: u, points: st.points, is_vip: true });
+      await broadcastSocialEvent('RANK_UPDATE', { target: u, rank: st.rank });
+      await syncPlayerStatsToDB(u);
+      renderShopTab();
+      showToast('VIP Membership Unlocked!', 'success');
+    }
+
+    async function activateShopTroll(trollId) {
+      if (!currentUser) return;
+      const troll = TROLL_CATALOG.find(t => t.id === trollId);
+      if (!troll) return;
+      const u = currentUser.username_lower;
+      const st = getUserStats(u);
+      if ((st.points || 0) < troll.cost && !isAdminUser(u)) {
+        showToast(`Need ${troll.cost} Points for ${troll.name}!`, 'error');
+        return;
+      }
+      if (!isAdminUser(u)) {
+        st.points -= troll.cost;
+        await broadcastSocialEvent('CURRENCY_UPDATE', { target: u, points: st.points });
+        await syncPlayerStatsToDB(u);
+      }
+      const target = normalizeUserHandle(document.getElementById('trollTargetUserInput')?.value || '');
+      await broadcastSocialEvent('TROLL_TRIGGER', { trollId, from: u, target });
+      renderShopTab();
+      showToast(target ? `Launched ${troll.name} at @${target}!` : `Launched ${troll.name} on Global Chat!`, 'success');
+    }
+
+    function triggerVisualTrollEffect(trollId, fromUser) {
+      const app = document.getElementById('mainApp');
+      if (!app) return;
+      if (trollId === 'flip_screen') {
+        app.classList.add('troll-flip-screen');
+        setTimeout(() => app.classList.remove('troll-flip-screen'), 12000);
+      } else if (trollId === 'mirror_vision') {
+        app.classList.add('troll-mirror-vision');
+        setTimeout(() => app.classList.remove('troll-mirror-vision'), 12000);
+      } else if (trollId === 'earthquake') {
+        app.classList.add('troll-earthquake');
+        setTimeout(() => app.classList.remove('troll-earthquake'), 10000);
+      } else if (trollId === 'disco_party') {
+        app.classList.add('troll-disco-mode');
+        setTimeout(() => app.classList.remove('troll-disco-mode'), 12000);
+      } else if (trollId === 'ant_mode') {
+        app.classList.add('troll-ant-mode');
+        setTimeout(() => app.classList.remove('troll-ant-mode'), 12000);
+      } else if (trollId === 'deep_fry') {
+        app.classList.add('troll-deep-fry');
+        setTimeout(() => app.classList.remove('troll-deep-fry'), 12000);
+      } else if (trollId === 'uwu_curse') {
+        activeChatCurses.uwuUntil = Date.now() + 30000;
+        showToast(`@${fromUser} cursed you with UwU Speak for 30s!`, 'info');
+      } else if (trollId === 'backwards_text') {
+        activeChatCurses.backwardsUntil = Date.now() + 30000;
+        showToast(`@${fromUser} cursed you with Backwards Text for 30s!`, 'info');
+      } else if (trollId === 'fake_admin_ping') {
+        showTopNotification(`Prank Alert from @${fromUser}`, 'A wild troll appeared in Eclipse Chat!', true);
+      } else if (trollId === 'confetti_boom') {
+        const emojis = ['🎉', '😂', '🔥', '💀', '👑', '⚡'];
+        for (let i = 0; i < 35; i++) {
+          const span = document.createElement('span');
+          span.innerText = emojis[i % emojis.length];
+          span.style.position = 'fixed';
+          span.style.left = `${Math.random() * 95}vw`;
+          span.style.top = `${Math.random() * 90}vh`;
+          span.style.fontSize = '24px';
+          span.style.zIndex = '130';
+          span.style.pointerEvents = 'none';
+          document.body.appendChild(span);
+          setTimeout(() => span.remove(), 4500);
+        }
+      }
+    }
+
+    function startLootLabsTask() {
+      if (!currentUser) return;
+      const u = currentUser.username_lower;
+      const sid = `rs_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const returnUrl = window.location.href.split('?')[0];
+      window.location.href = `reward.html?u=${encodeURIComponent(u)}&sid=${encodeURIComponent(sid)}&return_url=${encodeURIComponent(returnUrl)}`;
+    }
+
+    async function handleReturningRewardClaim() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('claim_token') !== '1') return;
+      const u = normalizeUserHandle(params.get('u'));
+      const sid = params.get('sid') || '';
+      window.history.replaceState({}, document.title, window.location.pathname);
+      if (!u || !sid) return;
+
+      const claimedKey = `eclipse_claimed_${sid}`;
+      if (localStorage.getItem(claimedKey)) return;
+      localStorage.setItem(claimedKey, '1');
+
+      const bonus = isVipUser(u) ? 100 : 50;
+      const st = getUserStats(u);
+      st.points = Number(st.points || 0) + bonus;
+      st._pointsUpdatedAt = Date.now();
+      persistSocialStateLocal();
+      updatePointsHeaderBadge();
+      if (activeMainTab === 'shop') renderShopTab();
+      await broadcastSocialEvent('CURRENCY_UPDATE', { target: u, points: st.points });
+      await syncPlayerStatsToDB(u);
+      showToast(`+${bonus} Points credited to @${u}!`, 'success');
+    }
+
+    // =========================================================================
+    // MISC MODALS & GLOBAL IMAGE UPLOAD
+    // =========================================================================
+    function openRulesModal() { document.getElementById('rulesModal')?.classList.remove('hidden'); }
+    function closeRulesModal() { document.getElementById('rulesModal')?.classList.add('hidden'); }
+    function openPatchNotesModal() { document.getElementById('patchNotesModal')?.classList.remove('hidden'); }
+    function closePatchNotesModal() { document.getElementById('patchNotesModal')?.classList.add('hidden'); }
+    function openImageLightbox(url) {
+      const img = document.getElementById('lightboxImageEl');
+      if (img) img.src = url;
+      document.getElementById('imageLightboxModal')?.classList.remove('hidden');
+    }
+    function closeImageLightbox() { document.getElementById('imageLightboxModal')?.classList.add('hidden'); }
+
+    function handleGlobalImageUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !currentUser) return;
+      if (!hasRankPermission(currentUser, 'send_global_images', true)) {
+        showToast(`Your rank (${getUserRankName(currentUser)}) cannot upload images in Global Chat.`, 'error');
+        e.target.value = '';
+        return;
+      }
+      if (!checkMessageRateLimit()) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const compressed = await compressImageDataUrl(reader.result, 640, 0.78);
+        const me = currentUser.username_lower;
+        const payload = `__img:${compressed}`;
+        const newMsg = {
+          id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          _localSentAt: Date.now(),
+          sender_username: me,
+          sender_role: getUserRankName(currentUser),
+          content: payload,
+          created_at: new Date().toISOString()
+        };
+        globalMessagesCache.push(newMsg);
+        if (globalMessagesCache.length > 500) globalMessagesCache = globalMessagesCache.slice(-500);
+        persistGlobalMessagesLocal();
+        renderGlobalMessages(true);
+        e.target.value = '';
+        const savedRow = await insertGlobalMessageRow(me, getUserRankName(currentUser), payload);
+        if (savedRow) {
+          if (savedRow.id) newMsg.id = savedRow.id;
+          persistGlobalMessagesLocal();
+          notifyOtherOpenTabs();
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // CLIPS & SHORTS FEED TAB + SIMULTANEOUS MP3 + POST DETAIL & COMMENTS
     // =========================================================================
     function setFeedFilter(filter) {
       currentFeedFilter = filter === 'following' ? 'following' : 'foryou';
@@ -3055,7 +3774,7 @@
               <i class="fa-solid fa-clapperboard"></i>
             </div>
             <h3 class="text-base font-extrabold text-white">${currentFeedFilter === 'following' ? 'No posts from people you follow yet' : 'No Clips or Shorts yet'}</h3>
-            <p class="text-xs text-slate-400 max-w-xs">Tap <strong>+ Post</strong> in the top right to share an image or video clip with Eclipse!</p>
+            <p class="text-xs text-slate-400 max-w-xs">Tap <strong>+ Post</strong> in the top right to share an image, video clip, and MP3 track with Eclipse!</p>
             <button type="button" onclick="openCreatePostModal()" class="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold">+ Create First Post</button>
           </div>
         `;
@@ -3074,6 +3793,13 @@
         const mediaHtml = post.mediaType === 'video'
           ? `<video src="${escapeHTML(post.mediaUrl)}" controls playsinline loop class="max-h-full max-w-full object-contain"></video>`
           : `<img src="${escapeHTML(post.mediaUrl)}" alt="Post" onclick="openPostDetailModal('${escapeHTML(post.id)}')" class="max-h-full max-w-full object-contain cursor-pointer" />`;
+        const audioHtml = post.audioUrl
+          ? `<div class="mt-1.5 px-2.5 py-1.5 rounded-xl bg-black/75 backdrop-blur border border-white/15 flex items-center gap-2 max-w-xs">
+               <i class="fa-solid fa-music text-rose-400 text-xs shrink-0"></i>
+               <span class="text-[10px] font-bold text-slate-200 truncate max-w-[95px]">${escapeHTML(post.audioName || 'Audio Track')}</span>
+               <audio src="${escapeHTML(post.audioUrl)}" controls preload="metadata" class="h-7 max-w-[165px]"></audio>
+             </div>`
+          : '';
 
         return `
           <article class="relative w-full h-full snap-start flex items-center justify-center bg-black overflow-hidden border-b border-white/10">
@@ -3124,6 +3850,7 @@
                 ` : ''}
               </div>
               <p class="text-xs sm:text-sm text-slate-100 line-clamp-2">${escapeHTML(post.caption || '')}</p>
+              ${audioHtml}
             </div>
           </article>
         `;
@@ -3132,8 +3859,15 @@
 
     function openCreatePostModal() {
       pendingPostMedia = null;
+      pendingPostAudio = null;
       const box = document.getElementById('postMediaPreviewBox');
       if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
+      const audioBox = document.getElementById('postAudioPreviewBox');
+      if (audioBox) { audioBox.innerHTML = ''; audioBox.classList.add('hidden'); }
+      const mediaInp = document.getElementById('postMediaFileInput');
+      if (mediaInp) mediaInp.value = '';
+      const audioInp = document.getElementById('postAudioFileInput');
+      if (audioInp) audioInp.value = '';
       const cap = document.getElementById('postCaptionInput');
       if (cap) cap.value = '';
       document.getElementById('createPostModal')?.classList.remove('hidden');
@@ -3147,15 +3881,15 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const isVideo = file.type.startsWith('video/');
-      if (isVideo && file.size > 4.5 * 1024 * 1024) {
-        showToast('Video must be under 4.5 MB.', 'error');
+      if (isVideo && file.size > 1.8 * 1024 * 1024) {
+        showToast('Video must be under 1.8 MB to keep loading fast.', 'error');
         return;
       }
       const reader = new FileReader();
       reader.onload = async () => {
         let dataUrl = reader.result;
         if (!isVideo) {
-          dataUrl = await compressImageDataUrl(dataUrl, 900, 0.82);
+          dataUrl = await compressImageDataUrl(dataUrl, 640, 0.72);
         }
         pendingPostMedia = { type: isVideo ? 'video' : 'image', url: dataUrl };
         const box = document.getElementById('postMediaPreviewBox');
@@ -3169,11 +3903,68 @@
       reader.readAsDataURL(file);
     }
 
+    function previewNewPostAudio(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const isMp3 = file.type === 'audio/mpeg' || file.type === 'audio/mp3' || file.name.toLowerCase().endsWith('.mp3');
+      if (!isMp3) {
+        showToast('Please choose an .mp3 audio file.', 'error');
+        e.target.value = '';
+        return;
+      }
+      if (file.size > 1.8 * 1024 * 1024) {
+        showToast('MP3 audio must be under 1.8 MB to keep loading fast.', 'error');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingPostAudio = {
+          url: reader.result,
+          name: file.name
+        };
+        const audioBox = document.getElementById('postAudioPreviewBox');
+        if (audioBox) {
+          audioBox.classList.remove('hidden');
+          audioBox.innerHTML = `
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <i class="fa-solid fa-music text-indigo-400 text-xs"></i>
+                <span class="text-xs font-bold text-slate-200 truncate">${escapeHTML(file.name)}</span>
+              </div>
+              <button type="button" onclick="clearPendingPostAudio()" class="text-[11px] text-rose-400 hover:underline shrink-0">Remove</button>
+            </div>
+            <audio src="${reader.result}" controls class="w-full h-8 mt-1.5"></audio>
+          `;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPendingPostAudio() {
+      pendingPostAudio = null;
+      const audioInp = document.getElementById('postAudioFileInput');
+      if (audioInp) audioInp.value = '';
+      const audioBox = document.getElementById('postAudioPreviewBox');
+      if (audioBox) {
+        audioBox.innerHTML = '';
+        audioBox.classList.add('hidden');
+      }
+    }
+
     async function submitNewSocialPost(e) {
       e.preventDefault();
       if (!currentUser) return;
+      if (!hasRankPermission(currentUser, 'create_feed_posts', true)) {
+        showToast(`Your rank (${getUserRankName(currentUser)}) cannot publish Feed posts.`, 'error');
+        return;
+      }
       if (!pendingPostMedia || !pendingPostMedia.url) {
-        showToast('Please select an image or short video first.', 'error');
+        showToast('Please select a photo or video first.', 'error');
+        return;
+      }
+      if (pendingPostAudio && !hasRankPermission(currentUser, 'upload_post_mp3', true)) {
+        showToast(`Your rank (${getUserRankName(currentUser)}) cannot attach MP3 audio.`, 'error');
         return;
       }
       const caption = document.getElementById('postCaptionInput')?.value.trim() || '';
@@ -3182,6 +3973,8 @@
         author: currentUser.username_lower,
         mediaType: pendingPostMedia.type,
         mediaUrl: pendingPostMedia.url,
+        audioUrl: pendingPostAudio ? pendingPostAudio.url : '',
+        audioName: pendingPostAudio ? pendingPostAudio.name : '',
         caption,
         likes: [],
         favorites: [],
@@ -3227,12 +4020,21 @@
       showToast('Post deleted.', 'info');
     }
 
+    async function deletePostComment(postId, commentId) {
+      if (!currentUser || !postId || !commentId) return;
+      await broadcastSocialEvent('POST_COMMENT_DELETE', { postId, commentId });
+      openPostDetailModal(postId);
+      if (activeMainTab === 'feed') renderFeedTab();
+      showToast('Comment deleted.', 'info');
+    }
+
     function openPostDetailModal(postId) {
       const post = socialState.posts.find(p => p.id === postId);
       if (!post) return;
       activeModalPostId = postId;
       const author = normalizeUserHandle(post.author);
       const me = currentUser ? currentUser.username_lower : '';
+      const canModComments = isAnyStaffUser(currentUser);
 
       const authorEl = document.getElementById('postModalAuthorInfo');
       if (authorEl) {
@@ -3244,9 +4046,17 @@
 
       const mediaBox = document.getElementById('postModalMediaContainer');
       if (mediaBox) {
-        mediaBox.innerHTML = post.mediaType === 'video'
+        const visualPart = post.mediaType === 'video'
           ? `<video src="${escapeHTML(post.mediaUrl)}" controls playsinline class="max-h-64 rounded-xl"></video>`
           : `<img src="${escapeHTML(post.mediaUrl)}" alt="Post" class="max-h-64 rounded-xl object-contain" />`;
+        const audioPart = post.audioUrl
+          ? `<div class="w-full px-3 py-2 rounded-xl bg-eclipse-950 border border-darkBorder flex items-center gap-2 mt-2">
+               <i class="fa-solid fa-music text-rose-400 text-xs"></i>
+               <span class="text-[11px] font-bold text-slate-200 truncate">${escapeHTML(post.audioName || 'Audio Track')}</span>
+               <audio src="${escapeHTML(post.audioUrl)}" controls class="h-8 flex-1"></audio>
+             </div>`
+          : '';
+        mediaBox.innerHTML = `<div class="w-full flex flex-col items-center">${visualPart}${audioPart}</div>`;
       }
       const capEl = document.getElementById('postModalCaption');
       if (capEl) capEl.innerText = post.caption || '';
@@ -3261,15 +4071,15 @@
           ? `<div class="text-xs text-slate-400">No comments yet. Be the first to reply!</div>`
           : comments.map(c => {
               const cu = normalizeUserHandle(c.author);
-              const canDeleteComment = (cu && cu === me) || (normalizeUserHandle(post.author) === me) || isAnyStaffUser(currentUser);
+              const canDeleteCmt = canModComments || (me && (cu === me || author === me));
+              const delCmtBtn = canDeleteCmt
+                ? `<button type="button" onclick="deletePostComment('${escapeHTML(post.id)}', '${escapeHTML(String(c.id))}')" class="text-slate-400 hover:text-rose-400 text-[10px] ml-auto px-1" title="Delete comment"><i class="fa-solid fa-trash-can"></i></button>`
+                : '';
               return `
                 <div class="flex items-start gap-2 text-xs">
                   ${getAvatarIconHtml(cu, 'w-6 h-6 text-[10px]')}
                   <div class="flex-1 min-w-0">
-                    <div class="flex items-center justify-between gap-1.5">
-                      <div class="flex items-center gap-1.5 min-w-0">${getStyledNameHtml(cu)} ${getRankBadgeHtml(cu)} <span class="text-[10px] text-slate-500">${formatExactTimestamp(c.createdAt)}</span></div>
-                      ${canDeleteComment ? `<button type="button" onclick="deletePostComment('${escapeHTML(post.id)}', '${escapeHTML(c.id)}')" class="text-slate-400 hover:text-rose-400 text-[11px] px-1 shrink-0" title="Delete comment"><i class="fa-solid fa-trash-can"></i></button>` : ''}
-                    </div>
+                    <div class="flex items-center gap-1.5">${getStyledNameHtml(cu)} ${getRankBadgeHtml(cu)} <span class="text-[10px] text-slate-500">${formatExactTimestamp(c.createdAt)}</span>${delCmtBtn}</div>
                     <p class="text-slate-200 break-words">${escapeHTML(c.text || '')}</p>
                   </div>
                 </div>
@@ -3291,28 +4101,13 @@
       if (activeModalPostId) deletePostById(activeModalPostId);
     }
 
-    async function deletePostComment(postId, commentId) {
-      if (!currentUser || !postId || !commentId) return;
-      const post = socialState.posts.find(p => p.id === postId);
-      if (!post) return;
-      const comment = (post.comments || []).find(c => c.id === commentId);
-      const me = currentUser.username_lower;
-      const isAllowed = isAnyStaffUser(currentUser)
-        || normalizeUserHandle(post.author) === me
-        || (comment && normalizeUserHandle(comment.author) === me);
-      if (!isAllowed) {
-        showToast('You do not have permission to delete this comment.', 'error');
-        return;
-      }
-      await broadcastSocialEvent('POST_COMMENT_DELETE', { postId, commentId });
-      if (activeModalPostId === postId) openPostDetailModal(postId);
-      if (activeMainTab === 'feed') renderFeedTab();
-      showToast('Comment deleted.', 'info');
-    }
-
     async function submitPostComment(e) {
       e.preventDefault();
       if (!currentUser || !activeModalPostId) return;
+      if (!hasRankPermission(currentUser, 'comment_posts', true)) {
+        showToast(`Your rank (${getUserRankName(currentUser)}) cannot post comments.`, 'error');
+        return;
+      }
       const input = document.getElementById('postCommentInput');
       const text = input ? input.value.trim() : '';
       if (!text) return;
@@ -3511,6 +4306,10 @@
     async function sendDirectMessage(e) {
       e.preventDefault();
       if (!currentUser || !activeDmPeer) return;
+      if (!hasRankPermission(currentUser, 'send_dms', true)) {
+        showToast(`Your rank (${getUserRankName(currentUser)}) cannot send DMs.`, 'error');
+        return;
+      }
       const input = document.getElementById('dmMessageInput');
       const text = input ? input.value.trim() : '';
       if (!text) return;
@@ -3539,6 +4338,7 @@
 
       ingestDirectMessage(dmObj, false);
       await insertGlobalMessageRow(me, getUserRankName(currentUser), DM_EVENT_PREFIX + JSON.stringify(dmObj));
+      notifyOtherOpenTabs();
     }
 
     function handleDmImageUpload(e) {
@@ -3557,6 +4357,7 @@
         ingestDirectMessage(dmObj, false);
         e.target.value = '';
         await insertGlobalMessageRow(me, getUserRankName(currentUser), DM_EVENT_PREFIX + JSON.stringify(dmObj));
+        notifyOtherOpenTabs();
       };
       reader.readAsDataURL(file);
     }
@@ -4011,6 +4812,7 @@
           ${p.mediaType === 'video'
             ? `<video src="${escapeHTML(p.mediaUrl)}" class="w-full h-full object-cover"></video>`
             : `<img src="${escapeHTML(p.mediaUrl)}" alt="Post" class="w-full h-full object-cover" />`}
+          ${p.audioUrl ? `<span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/75 text-rose-400 text-[10px] flex items-center justify-center"><i class="fa-solid fa-music"></i></span>` : ''}
           <div class="absolute bottom-1.5 left-2 text-[11px] font-extrabold text-white drop-shadow">
             <i class="fa-solid fa-heart text-rose-400"></i> ${(p.likes || []).length}
           </div>
@@ -4048,7 +4850,7 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = async () => {
-        pendingAvatarDataUrl = await compressImageDataUrl(reader.result, 320, 0.82);
+        pendingAvatarDataUrl = await compressImageDataUrl(reader.result, 180, 0.72);
         updateProfileCustomizerPreviews();
       };
       reader.readAsDataURL(file);
@@ -4140,224 +4942,6 @@
           ? `<img src="${escapeHTML(avatarSrc)}" alt="Ring preview" class="w-16 h-16 rounded-full object-cover ${ringClass}" />`
           : `<div class="w-16 h-16 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white font-extrabold text-xl flex items-center justify-center ${ringClass}">${escapeHTML(letter)}</div>`;
       }
-    }
-
-    async function saveProfileCustomization(e) {
-      e.preventDefault();
-      if (!currentUser) return;
-      const u = currentUser.username_lower;
-      const prof = getProfileCustomization(u);
-      const selectedBubble = document.getElementById('editChatBubbleSelect')?.value || 'default';
-
-      if (selectedBubble !== 'default' && !isVipUser(u)) {
-        showToast('Custom text bubbles require VIP! Unlock VIP in the Shop (500 Pts).', 'error');
-        return;
-      }
-
-      prof.displayName = document.getElementById('editDisplayNameInput')?.value.trim() || u;
-      prof.bio = document.getElementById('editBioInput')?.value.trim() || '';
-      prof.nameFont = document.getElementById('editNameFontSelect')?.value || 'sans';
-      prof.nameColor = document.getElementById('editNameColorInput')?.value || '#ffffff';
-      prof.nameAnim = document.getElementById('editNameAnimSelect')?.value || 'none';
-      prof.chatFont = document.getElementById('editChatFontSelect')?.value || 'sans';
-      prof.chatColor = document.getElementById('editChatColorInput')?.value || '#ffffff';
-      prof.chatAnim = document.getElementById('editChatAnimSelect')?.value || 'none';
-      prof.chatBubble = isVipUser(u) ? selectedBubble : 'default';
-      prof.pfpRing = document.getElementById('editPfpRingSelect')?.value || 'none';
-      if (pendingAvatarDataUrl) prof.avatarUrl = pendingAvatarDataUrl;
-
-      await broadcastSocialEvent('PROFILE_UPDATE', { username_lower: u, profile: prof });
-      await syncPlayerStatsToDB(u);
-      if (supabaseClient) {
-        try {
-          await supabaseClient.from('users').update({
-            display_name: prof.displayName,
-            bio: prof.bio,
-            avatar_url: prof.avatarUrl || null,
-            profile_bg_url: prof.bannerUrl || null
-          }).eq('username_lower', u);
-        } catch (err) {}
-      }
-      closeEditProfileModal();
-      lastRenderedGlobalFingerprint = '';
-      if (activeMainTab === 'global') renderGlobalMessages();
-      renderProfileTab();
-      showToast('Profile saved!', 'success');
-    }
-
-    // =========================================================================
-    // SHOP & TROLLS TAB
-    // =========================================================================
-    const TROLL_CATALOG = [
-      { id: 'flip_screen', name: 'Flip Screen 180°', cost: 40, icon: 'fa-rotate', desc: 'Turns target screen upside down for 12s.' },
-      { id: 'mirror_vision', name: 'Mirror Vision', cost: 35, icon: 'fa-arrows-left-right', desc: 'Horizontally mirrors target UI for 12s.' },
-      { id: 'earthquake', name: 'Earthquake Mode', cost: 45, icon: 'fa-house-crack', desc: 'Violently shakes target screen for 10s.' },
-      { id: 'disco_party', name: 'Disco Strobe', cost: 30, icon: 'fa-palette', desc: 'Flashes rainbow disco overlay for 12s.' },
-      { id: 'ant_mode', name: 'Ant Mode (Tiny UI)', cost: 50, icon: 'fa-minimize', desc: 'Shrinks target screen to 52% scale for 12s.' },
-      { id: 'deep_fry', name: 'Deep Fry Screen', cost: 40, icon: 'fa-fire', desc: 'Maxes out contrast & saturation for 12s.' },
-      { id: 'uwu_curse', name: 'UwU Chat Curse', cost: 35, icon: 'fa-cat', desc: 'Turns target chat messages into UwU speak for 30s.' },
-      { id: 'backwards_text', name: 'Backwards Text', cost: 35, icon: 'fa-backward', desc: 'Reverses everything target types in chat for 30s.' },
-      { id: 'confetti_boom', name: 'Emoji Chaos Storm', cost: 30, icon: 'fa-wand-magic-sparkles', desc: 'Spawns 35 bouncing emojis across the screen.' }
-    ];
-
-    function updatePointsHeaderBadge() {
-      if (!currentUser) return;
-      const st = getUserStats(currentUser.username_lower);
-      const pts = Number(st.points || 0);
-      const coins = Number(st.coins || 0);
-      const gems = Number(st.gems || 0);
-      const sPts = document.getElementById('shopPointsBalance');
-      const sCoins = document.getElementById('shopCoinsBalance');
-      const sGems = document.getElementById('shopGemsBalance');
-      if (sPts) sPts.innerText = isAdminUser(currentUser) ? '∞' : String(pts);
-      if (sCoins) sCoins.innerText = String(coins);
-      if (sGems) sGems.innerText = String(gems);
-    }
-
-    function renderShopTab() {
-      updatePointsHeaderBadge();
-      const isVip = isVipUser(currentUser);
-      document.getElementById('shopVipRateBadge')?.classList.toggle('hidden', !isVip);
-      const vipBtn = document.getElementById('buyVipShopBtn');
-      if (vipBtn) {
-        if (isVip) {
-          vipBtn.innerText = 'VIP Active ✓';
-          vipBtn.disabled = true;
-          vipBtn.className = 'px-5 py-3 rounded-2xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-extrabold text-xs shrink-0 cursor-default';
-        } else {
-          vipBtn.innerText = 'Unlock VIP (500 Pts)';
-          vipBtn.disabled = false;
-          vipBtn.className = 'px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs shrink-0 shadow-lg';
-        }
-      }
-
-      const grid = document.getElementById('trollActionsGrid');
-      if (grid) {
-        grid.innerHTML = TROLL_CATALOG.map(t => `
-          <div class="glass-card rounded-3xl p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-white flex items-center gap-2"><i class="fa-solid ${t.icon} text-amber-400"></i> ${escapeHTML(t.name)}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 font-mono text-[11px] font-extrabold">${t.cost} pts</span>
-              </div>
-              <p class="text-xs text-slate-400">${escapeHTML(t.desc)}</p>
-            </div>
-            <button type="button" onclick="activateShopTroll('${t.id}')" class="w-full py-2.5 rounded-xl bg-eclipse-600 hover:bg-eclipse-500 text-white font-extrabold text-xs shadow-lg shadow-indigo-600/20">
-              Launch Troll (${t.cost} pts)
-            </button>
-          </div>
-        `).join('');
-      }
-    }
-
-    async function purchaseVipMembership() {
-      if (!currentUser) return;
-      const u = currentUser.username_lower;
-      const st = getUserStats(u);
-      if (isVipUser(u)) return;
-      if ((st.points || 0) < 500) { showToast('You need 500 Points to unlock VIP!', 'error'); return; }
-      st.points -= 500;
-      st.is_vip = true;
-      if (st.rank === 'Member') st.rank = 'VIP';
-      await broadcastSocialEvent('CURRENCY_UPDATE', { target: u, points: st.points, is_vip: true });
-      await broadcastSocialEvent('RANK_UPDATE', { target: u, rank: st.rank });
-      await syncPlayerStatsToDB(u);
-      renderShopTab();
-      showToast('VIP Membership Unlocked!', 'success');
-    }
-
-    async function activateShopTroll(trollId) {
-      if (!currentUser) return;
-      const troll = TROLL_CATALOG.find(t => t.id === trollId);
-      if (!troll) return;
-      const u = currentUser.username_lower;
-      const st = getUserStats(u);
-      if ((st.points || 0) < troll.cost && !isAdminUser(u)) {
-        showToast(`Need ${troll.cost} Points for ${troll.name}!`, 'error');
-        return;
-      }
-      if (!isAdminUser(u)) {
-        st.points -= troll.cost;
-        await broadcastSocialEvent('CURRENCY_UPDATE', { target: u, points: st.points });
-        await syncPlayerStatsToDB(u);
-      }
-      const target = normalizeUserHandle(document.getElementById('trollTargetUserInput')?.value || '');
-      await broadcastSocialEvent('TROLL_TRIGGER', { trollId, from: u, target });
-      renderShopTab();
-      showToast(`Launched ${troll.name}!`, 'success');
-    }
-
-    function triggerVisualTrollEffect(trollId, fromUser) {
-      const app = document.getElementById('mainApp');
-      if (!app) return;
-      if (trollId === 'flip_screen') {
-        app.classList.add('troll-flip-screen');
-        setTimeout(() => app.classList.remove('troll-flip-screen'), 12000);
-      } else if (trollId === 'mirror_vision') {
-        app.classList.add('troll-mirror-vision');
-        setTimeout(() => app.classList.remove('troll-mirror-vision'), 12000);
-      } else if (trollId === 'earthquake') {
-        app.classList.add('troll-earthquake');
-        setTimeout(() => app.classList.remove('troll-earthquake'), 10000);
-      } else if (trollId === 'disco_party') {
-        app.classList.add('troll-disco-mode');
-        setTimeout(() => app.classList.remove('troll-disco-mode'), 12000);
-      } else if (trollId === 'ant_mode') {
-        app.classList.add('troll-ant-mode');
-        setTimeout(() => app.classList.remove('troll-ant-mode'), 12000);
-      } else if (trollId === 'deep_fry') {
-        app.classList.add('troll-deep-fry');
-        setTimeout(() => app.classList.remove('troll-deep-fry'), 12000);
-      } else if (trollId === 'uwu_curse') {
-        activeChatCurses.uwuUntil = Date.now() + 30000;
-        showToast(`@${fromUser} cursed you with UwU Speak for 30s!`, 'info');
-      } else if (trollId === 'backwards_text') {
-        activeChatCurses.backwardsUntil = Date.now() + 30000;
-        showToast(`@${fromUser} cursed you with Backwards Text for 30s!`, 'info');
-      } else if (trollId === 'confetti_boom') {
-        const emojis = ['🎉', '😂', '🔥', '💀', '👑', '⚡'];
-        for (let i = 0; i < 35; i++) {
-          const span = document.createElement('span');
-          span.innerText = emojis[i % emojis.length];
-          span.style.position = 'fixed';
-          span.style.left = `${Math.random() * 95}vw`;
-          span.style.top = `${Math.random() * 90}vh`;
-          span.style.fontSize = '24px';
-          span.style.zIndex = '130';
-          span.style.pointerEvents = 'none';
-          document.body.appendChild(span);
-          setTimeout(() => span.remove(), 4500);
-        }
-      }
-    }
-
-    function startLootLabsTask() {
-      if (!currentUser) return;
-      const u = currentUser.username_lower;
-      const sid = `rs_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      const returnUrl = window.location.href.split('?')[0];
-      window.location.href = `reward.html?u=${encodeURIComponent(u)}&sid=${encodeURIComponent(sid)}&return_url=${encodeURIComponent(returnUrl)}`;
-    }
-
-    async function handleReturningRewardClaim() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('claim_token') !== '1') return;
-      const u = normalizeUserHandle(params.get('u'));
-      const sid = params.get('sid') || '';
-      window.history.replaceState({}, document.title, window.location.pathname);
-      if (!u || !sid) return;
-
-      const claimedKey = `eclipse_claimed_${sid}`;
-      if (localStorage.getItem(claimedKey)) return;
-      localStorage.setItem(claimedKey, '1');
-
-      const bonus = isVipUser(u) ? 100 : 50;
-      const st = getUserStats(u);
-      st.points = Number(st.points || 0) + bonus;
-      persistSocialStateLocal();
-      updatePointsHeaderBadge();
-      await syncPlayerStatsToDB(u);
-      showToast(`+${bonus} Points credited to @${u}!`, 'success');
     }
 
     // =========================================================================
@@ -4458,13 +5042,16 @@
 
     function resolveCommandTargets(selectorRaw) {
       const me = currentUser ? currentUser.username_lower : '';
-      const sel = normalizeUserHandle(selectorRaw);
+      const rawClean = String(selectorRaw || '').trim().replace(/^@+/, '').toLowerCase();
+      const sel = rawClean;
       const allHandles = allUsersCache
         .map(u => normalizeUserHandle(u.username_lower || u.username))
         .filter(u => u && !socialState.deletedAccounts[u]);
 
       if (!sel) return [];
-      if (sel.includes('+')) return sel.split('+').map(normalizeUserHandle).filter(Boolean);
+      if (sel.includes('+')) {
+        return sel.split('+').flatMap(part => resolveCommandTargets(part));
+      }
       if (sel === 'me') return me ? [me] : [];
       if (sel === 'all') return allHandles;
       if (sel === 'others') return allHandles.filter(u => u !== me);
@@ -4473,13 +5060,241 @@
       if (sel === 'vip') return allHandles.filter(isVipUser);
       if (sel === 'mods') return allHandles.filter(isAnyStaffUser);
       if (sel === 'members') return allHandles.filter(u => !isAnyStaffUser(u));
-      return [sel];
+
+      // Support underscores representing spaces in usernames (e.g. shadow_knight -> "shadow knight")
+      const spacedCandidate = sel.replace(/_/g, ' ');
+      const matched = new Set();
+      if (allHandles.includes(sel)) matched.add(sel);
+      if (spacedCandidate !== sel && allHandles.includes(spacedCandidate)) matched.add(spacedCandidate);
+      if (matched.size > 0) return Array.from(matched);
+      return spacedCandidate !== sel ? [spacedCandidate, sel] : [sel];
+    }
+
+    let editingMakeRankKey = null;
+
+    const BUILTIN_RANK_DEFAULTS = {
+      'member': {
+        name: 'Member',
+        color: '#94a3b8',
+        isBuiltin: true,
+        overrides: {}
+      },
+      'vip': {
+        name: 'VIP',
+        color: '#fbbf24',
+        isBuiltin: true,
+        overrides: {
+          vip_ad_bonus: true,
+          vip_chat_bubbles: true
+        }
+      },
+      'mod': {
+        name: 'Mod',
+        color: '#34d399',
+        isBuiltin: true,
+        overrides: {
+          vip_ad_bonus: true,
+          vip_chat_bubbles: true,
+          delete_any_comment: true,
+          cmd_timeout: true,
+          cmd_requestban: true,
+          cmd_logs: true
+        }
+      },
+      'head mod': {
+        name: 'Head Mod',
+        color: '#fb923c',
+        isBuiltin: true,
+        overrides: {
+          vip_ad_bonus: true,
+          vip_chat_bubbles: true,
+          delete_any_message: true,
+          delete_any_post: true,
+          delete_any_comment: true,
+          cmd_timeout: true,
+          cmd_untimeout: true,
+          cmd_requestban: true,
+          cmd_tempban: true,
+          cmd_unban: true,
+          cmd_logs: true
+        }
+      },
+      'admin': {
+        name: 'Admin',
+        color: '#fb7185',
+        isBuiltin: true,
+        allTrue: true
+      }
+    };
+
+    function getRankEditorPreset(rankInput) {
+      const raw = String(rankInput || '').trim();
+      const lower = raw.toLowerCase();
+      const aliasMap = {
+        'headmod': 'head mod',
+        'head mod': 'head mod',
+        'mod': 'mod',
+        'moderator': 'mod',
+        'vip': 'vip',
+        'member': 'member',
+        'admin': 'admin'
+      };
+      const canonicalKey = aliasMap[lower] || lower;
+      const savedCustom = socialState.customRanks && socialState.customRanks[canonicalKey];
+      if (savedCustom) return savedCustom;
+
+      const builtin = BUILTIN_RANK_DEFAULTS[canonicalKey];
+      if (builtin) {
+        const permissions = {};
+        CUSTOM_RANK_PERMISSIONS.forEach(p => {
+          if (builtin.allTrue) permissions[p.key] = true;
+          else if (builtin.overrides && typeof builtin.overrides[p.key] === 'boolean') permissions[p.key] = builtin.overrides[p.key];
+          else permissions[p.key] = p.defaultOn;
+        });
+        return {
+          name: builtin.name,
+          color: builtin.color,
+          permissions,
+          isBuiltin: true
+        };
+      }
+      return null;
+    }
+
+    function openMakeRankModal(initialName = '', isEditMode = false) {
+      if (!isAdminUser(currentUser)) {
+        showToast('Only Admin can use ?makerank or ?editrank.', 'error');
+        return;
+      }
+      const cleanName = String(initialName || '').trim();
+      const existing = cleanName ? getRankEditorPreset(cleanName) : null;
+      editingMakeRankKey = existing ? existing.name.toLowerCase() : null;
+
+      const modalTitle = document.querySelector('#makeRankModal h3');
+      if (modalTitle) {
+        modalTitle.innerText = (isEditMode || existing)
+          ? `Edit Rank: ${existing ? existing.name : cleanName} (?editrank)`
+          : 'Custom Rank Creator (?makerank)';
+      }
+
+      const nameInput = document.getElementById('makeRankNameInput');
+      const colorInput = document.getElementById('makeRankColorInput');
+      if (nameInput) nameInput.value = existing ? existing.name : cleanName;
+      if (colorInput) colorInput.value = existing ? existing.color : '#38bdf8';
+
+      const grid = document.getElementById('makeRankPermissionsGrid');
+      if (grid) {
+        grid.innerHTML = CUSTOM_RANK_PERMISSIONS.map(p => {
+          const checked = existing && existing.permissions && typeof existing.permissions[p.key] === 'boolean'
+            ? existing.permissions[p.key]
+            : p.defaultOn;
+          return `
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-eclipse-950 border border-darkBorder hover:border-white/25 cursor-pointer text-xs">
+              <input type="checkbox" data-perm-key="${escapeHTML(p.key)}" ${checked ? 'checked' : ''} class="make-rank-perm-cb w-4 h-4 rounded accent-amber-400" />
+              <span class="text-slate-200 font-semibold">${escapeHTML(p.label)}</span>
+            </label>
+          `;
+        }).join('');
+      }
+
+      renderExistingCustomRanksList();
+      updateMakeRankPreview();
+      document.getElementById('makeRankModal')?.classList.remove('hidden');
+    }
+
+    function closeMakeRankModal() {
+      document.getElementById('makeRankModal')?.classList.add('hidden');
+    }
+
+    function setAllMakeRankPermissions(state) {
+      document.querySelectorAll('.make-rank-perm-cb').forEach(cb => {
+        cb.checked = Boolean(state);
+      });
+    }
+
+    function updateMakeRankPreview() {
+      const name = document.getElementById('makeRankNameInput')?.value.trim() || 'Custom Rank';
+      const color = document.getElementById('makeRankColorInput')?.value || '#38bdf8';
+      const badge = document.getElementById('makeRankBadgePreview');
+      if (badge) {
+        badge.innerText = name;
+        badge.style.backgroundColor = `${color}26`;
+        badge.style.borderColor = `${color}88`;
+        badge.style.color = color;
+      }
+    }
+
+    function renderExistingCustomRanksList() {
+      const wrap = document.getElementById('existingCustomRanksSection');
+      const list = document.getElementById('existingCustomRanksList');
+      const mergedMap = new Map();
+      ['Head Mod', 'Mod', 'VIP', 'Member'].forEach(bName => {
+        const preset = getRankEditorPreset(bName);
+        if (preset) mergedMap.set(preset.name.toLowerCase(), preset);
+      });
+      Object.values(socialState.customRanks || {}).forEach(r => {
+        if (r && r.name) mergedMap.set(r.name.toLowerCase(), r);
+      });
+      const ranks = Array.from(mergedMap.values());
+      if (!wrap || !list) return;
+      wrap.classList.toggle('hidden', ranks.length === 0);
+      list.innerHTML = ranks.map(r => `
+        <button type="button" onclick="openMakeRankModal('${escapeHTML(r.name)}', true)" class="px-2.5 py-1 rounded-lg border text-[11px] font-extrabold" style="background:${escapeHTML(r.color)}26;border-color:${escapeHTML(r.color)}88;color:${escapeHTML(r.color)};">
+          ${escapeHTML(r.name)}
+        </button>
+      `).join('');
+    }
+
+    async function submitMakeRankForm(e) {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return;
+      const rawName = document.getElementById('makeRankNameInput')?.value.trim() || '';
+      const color = document.getElementById('makeRankColorInput')?.value || '#38bdf8';
+      if (!rawName) {
+        showToast('Enter a rank name.', 'error');
+        return;
+      }
+      const permissions = {};
+      document.querySelectorAll('.make-rank-perm-cb').forEach(cb => {
+        const k = cb.getAttribute('data-perm-key');
+        if (k) permissions[k] = cb.checked;
+      });
+      const rankConfig = {
+        name: rawName,
+        color,
+        permissions,
+        updatedAt: Date.now()
+      };
+      await broadcastSocialEvent('CUSTOM_RANK_SAVE', { rankConfig });
+      await recordCommandAuditLog(`?makerank ${rawName}`, '', `Saved custom rank "${rawName}" (${color})`);
+      closeMakeRankModal();
+      showToast(`Rank "${rawName}" saved! Assign it with ?rank (user) ${rawName}`, 'success');
     }
 
     async function tryExecuteChatCommand(rawText) {
       const parts = rawText.trim().split(/\s+/);
       const cmd = (parts[0] || '').toLowerCase();
       const me = currentUser ? currentUser.username_lower : '';
+
+      if (cmd === '?makerank') {
+        if (!isAdminUser(currentUser)) {
+          showToast('Only Admin can use ?makerank.', 'error');
+          return false;
+        }
+        const rankTitle = parts.slice(1).join(' ').trim();
+        openMakeRankModal(rankTitle, false);
+        return true;
+      }
+
+      if (cmd === '?editrank') {
+        if (!isAdminUser(currentUser)) {
+          showToast('Only Admin can use ?editrank.', 'error');
+          return false;
+        }
+        const rankTitle = parts.slice(1).join(' ').trim() || 'Head Mod';
+        openMakeRankModal(rankTitle, true);
+        return true;
+      }
 
       if (cmd === '?logs') {
         if (!isAnyStaffUser(currentUser)) {
@@ -4510,12 +5325,31 @@
         }
         const targets = resolveCommandTargets(parts[1]);
         const reason = parts.slice(2).join(' ') || 'Timed out by staff';
+        const expiresAt = Date.now() + 60000;
         for (const t of targets) {
           if (CREATOR_ACCOUNTS.includes(t)) continue;
-          await broadcastSocialEvent('TIMEOUT_USER', { target: t, reason });
+          await broadcastSocialEvent('TIMEOUT_USER', { target: t, reason, expiresAt });
         }
         await recordCommandAuditLog(rawText, targets.join(','), reason);
         showToast(`Timed out ${targets.join(', ')} for 1 minute.`, 'info');
+        return true;
+      }
+
+      if (cmd === '?untimeout') {
+        if (!isHeadModeratorUser(currentUser)) {
+          showToast('Only Head Mod+ can use ?untimeout.', 'error');
+          return false;
+        }
+        const targets = resolveCommandTargets(parts[1]);
+        if (!targets.length) {
+          showToast('Usage: ?untimeout (user)', 'error');
+          return false;
+        }
+        for (const t of targets) {
+          await broadcastSocialEvent('UNTIMEOUT_USER', { target: t });
+        }
+        await recordCommandAuditLog(rawText, targets.join(','), 'Timeout removed');
+        showToast(`Removed timeout for ${targets.join(', ')}.`, 'success');
         return true;
       }
 
@@ -4563,7 +5397,9 @@
 
         for (const t of targets) {
           if (CREATOR_ACCOUNTS.includes(t)) continue;
+          const banObj = { type: 'tempban', reason, expiresAt, by: me, createdAt: Date.now() };
           await broadcastSocialEvent('BAN_USER', { target: t, banType: 'tempban', reason, expiresAt, by: me });
+          await persistBanRecordToDB(t, banObj);
         }
         await recordCommandAuditLog(rawText, targets.join(','), reason);
         showToast(`Tempbanned ${targets.join(', ')}.`, 'info');
@@ -4579,7 +5415,9 @@
         const reason = parts.slice(2).join(' ') || 'Banned by Admin';
         for (const t of targets) {
           if (CREATOR_ACCOUNTS.includes(t)) continue;
+          const banObj = { type: cmd.slice(1), reason, expiresAt: null, by: me, createdAt: Date.now() };
           await broadcastSocialEvent('BAN_USER', { target: t, banType: cmd.slice(1), reason, expiresAt: null, by: me });
+          await persistBanRecordToDB(t, banObj);
         }
         await recordCommandAuditLog(rawText, targets.join(','), reason);
         showToast(`Applied ${cmd} to ${targets.join(', ')}.`, 'info');
@@ -4594,6 +5432,7 @@
         const targets = resolveCommandTargets(parts[1]);
         for (const t of targets) {
           await broadcastSocialEvent('UNBAN_USER', { target: t });
+          await clearBanRecordInDB(t);
         }
         await recordCommandAuditLog(rawText, targets.join(','), 'Unbanned');
         showToast(`Unbanned ${targets.join(', ')}.`, 'success');
@@ -4610,6 +5449,14 @@
         for (const t of targets) {
           if (CREATOR_ACCOUNTS.includes(t)) continue;
           await broadcastSocialEvent('DELETE_ACCOUNT', { target: t, reason });
+          if (supabaseClient) {
+            try {
+              await supabaseClient.from('users').update({ is_deleted: true }).eq('username_lower', t);
+            } catch (e) {}
+            try {
+              await supabaseClient.from('users').delete().eq('username_lower', t);
+            } catch (e) {}
+          }
         }
         await recordCommandAuditLog(rawText, targets.join(','), reason);
         showToast(`Deleted account(s): ${targets.join(', ')}.`, 'info');
@@ -4633,9 +5480,11 @@
           if (currency === 'coins') st.coins = Math.max(0, Number(st.coins || 0) + amount);
           else if (currency === 'gems') st.gems = Math.max(0, Number(st.gems || 0) + amount);
           else st.points = Math.max(0, Number(st.points || 0) + amount);
+          st._pointsUpdatedAt = Date.now();
           await broadcastSocialEvent('CURRENCY_UPDATE', { target: t, points: st.points, coins: st.coins, gems: st.gems });
           await syncPlayerStatsToDB(t);
         }
+        if (activeMainTab === 'shop') renderShopTab();
         await recordCommandAuditLog(rawText, targets.join(','), `${amount} ${currency}`);
         showToast(`Updated ${currency} for ${targets.join(', ')}.`, 'success');
         return true;
@@ -4647,7 +5496,8 @@
           return false;
         }
         const targets = resolveCommandTargets(parts[1]);
-        const rankRaw = parts.slice(2).join(' ').toLowerCase();
+        const rankInputRaw = parts.slice(2).join(' ').trim();
+        const rankRaw = rankInputRaw.toLowerCase();
         const rankMap = {
           'member': 'Member',
           'vip': 'VIP',
@@ -4656,18 +5506,16 @@
           'headmod': 'Head Mod',
           'admin': 'Admin'
         };
-        const newRank = rankMap[rankRaw];
+        const customMatch = socialState.customRanks && socialState.customRanks[rankRaw];
+        const newRank = rankMap[rankRaw] || (customMatch ? customMatch.name : null);
         if (!targets.length || !newRank) {
-          showToast('Usage: ?rank (user) (member|vip|mod|head mod|admin)', 'error');
+          showToast('Usage: ?rank (user) (member|vip|mod|head mod|admin|custom rank)', 'error');
           return false;
         }
         for (const t of targets) {
-          if (CREATOR_ACCOUNTS.includes(t)) continue;
           const st = getUserStats(t);
           st.rank = newRank;
           if (newRank === 'VIP' || newRank === 'Admin') st.is_vip = true;
-          if (!socialState.rankUpdatedAt) socialState.rankUpdatedAt = {};
-          socialState.rankUpdatedAt[t] = Date.now();
           await broadcastSocialEvent('RANK_UPDATE', { target: t, rank: newRank });
           await syncPlayerStatsToDB(t);
         }
@@ -4679,19 +5527,6 @@
       return true;
     }
 
-    function openPatchNotesModal() { document.getElementById('patchNotesModal')?.classList.remove('hidden'); }
-    function closePatchNotesModal() { document.getElementById('patchNotesModal')?.classList.add('hidden'); }
-
-    function openRulesModal() { document.getElementById('rulesModal')?.classList.remove('hidden'); }
-    function closeRulesModal() { document.getElementById('rulesModal')?.classList.add('hidden'); }
-
-    function openImageLightbox(src) {
-      const img = document.getElementById('lightboxImageEl');
-      if (img) img.src = src;
-      document.getElementById('imageLightboxModal')?.classList.remove('hidden');
-    }
-    function closeImageLightbox() { document.getElementById('imageLightboxModal')?.classList.add('hidden'); }
-
     // =========================================================================
     // BOOTSTRAP AUTO-LOGIN ON PAGE LOAD
     // =========================================================================
@@ -4699,21 +5534,20 @@
       await hydrateFromIndexedDB();
       await handleReturningRewardClaim();
 
-      let savedUser = loadPersistentSession();
-      if (!savedUser || !savedUser.username_lower) {
-        savedUser = await idbGetItem(SESSION_STORAGE_KEY);
+      let saved = loadPersistentSession();
+      if (!saved || !saved.username_lower) {
+        saved = await idbGetItem(SESSION_STORAGE_KEY);
       }
-
-      if (savedUser && savedUser.username_lower) {
-        const banReason = checkAccountBanStatus(normalizeUserHandle(savedUser.username_lower));
+      if (saved && saved.username_lower) {
+        const banReason = checkAccountBanStatus(saved.username_lower);
         if (!banReason) {
-          openApp(savedUser);
+          openApp(saved);
           return;
+        } else {
+          clearPersistentSession();
+          showToast(banReason, 'error');
         }
-        clearPersistentSession();
-        showToast(banReason, 'error');
       }
-      document.getElementById('authScreen')?.classList.remove('hidden');
     });
   </script>
 </body>
