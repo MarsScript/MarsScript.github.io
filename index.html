@@ -38,6 +38,7 @@
   </script>
   <style>
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    input, textarea, select { -webkit-user-select: text !important; user-select: text !important; }
     body {
       background:
         radial-gradient(circle at top right, rgba(99, 102, 241, 0.12), transparent 45%),
@@ -74,7 +75,7 @@
       animation: goldCommandPulse 1.6s infinite ease-in-out;
     }
 
-    /* Name Animations */
+    /* Name & Text Animations */
     @keyframes nameRainbow {
       0% { filter: hue-rotate(0deg); }
       100% { filter: hue-rotate(360deg); }
@@ -137,6 +138,39 @@
     }
     .name-anim-shine { animation: nameShine 1.8s ease-in-out infinite; }
 
+    /* VIP Custom Text Bubbles */
+    .chat-bubble-nebula {
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 52%, #ec4899 100%) !important;
+      border: 1px solid rgba(244, 114, 182, 0.55) !important;
+      box-shadow: 0 6px 20px -6px rgba(168, 85, 247, 0.65);
+    }
+    .chat-bubble-cyber {
+      background: linear-gradient(135deg, #091526 0%, #0e7490 100%) !important;
+      border: 1px solid rgba(34, 211, 238, 0.7) !important;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+    }
+    .chat-bubble-gold {
+      background: linear-gradient(135deg, #451a03 0%, #b45309 55%, #d97706 100%) !important;
+      border: 1px solid rgba(251, 191, 36, 0.8) !important;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.4);
+    }
+    .chat-bubble-crimson {
+      background: linear-gradient(135deg, #4c0519 0%, #be123c 60%, #e11d48 100%) !important;
+      border: 1px solid rgba(251, 113, 133, 0.65) !important;
+      box-shadow: 0 6px 18px -6px rgba(225, 29, 72, 0.55);
+    }
+    .chat-bubble-emerald {
+      background: linear-gradient(135deg, #022c22 0%, #047857 60%, #10b981 100%) !important;
+      border: 1px solid rgba(52, 211, 153, 0.65) !important;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+    }
+    .chat-bubble-aurora {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25) 0%, rgba(168, 85, 247, 0.28) 50%, rgba(244, 63, 94, 0.25) 100%) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.32) !important;
+      box-shadow: 0 8px 24px -8px rgba(99, 102, 241, 0.5);
+    }
+
     /* PFP Rings */
     .pfp-ring-royal { box-shadow: 0 0 0 2.5px #818cf8, 0 0 14px rgba(99, 102, 241, 0.85); }
     .pfp-ring-crimson { box-shadow: 0 0 0 2.5px #f43f5e, 0 0 14px rgba(244, 63, 94, 0.85); }
@@ -150,39 +184,6 @@
     .pfp-ring-rainbow {
       box-shadow: 0 0 0 2.5px #f472b6, 0 0 16px rgba(168, 85, 247, 0.9);
       animation: ringRainbowSpin 3s linear infinite;
-    }
-
-    /* VIP Custom Chat Text Bubbles */
-    .chat-bubble-royal_gradient {
-      background: linear-gradient(135deg, #4338ca 0%, #7e22ce 100%) !important;
-      border: 1px solid rgba(196, 181, 253, 0.55) !important;
-      box-shadow: 0 6px 20px -4px rgba(124, 58, 237, 0.55);
-    }
-    .chat-bubble-cyber_neon {
-      background: linear-gradient(135deg, #071927 0%, #0b293d 100%) !important;
-      border: 1px solid #22d3ee !important;
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35), inset 0 0 10px rgba(34, 211, 238, 0.14);
-    }
-    .chat-bubble-gold_luxe {
-      background: linear-gradient(135deg, #271a04 0%, #4a3006 100%) !important;
-      border: 1px solid #fbbf24 !important;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.38), inset 0 0 10px rgba(251, 191, 36, 0.16);
-    }
-    .chat-bubble-rose_velvet {
-      background: linear-gradient(135deg, #4c0519 0%, #881337 100%) !important;
-      border: 1px solid rgba(251, 113, 133, 0.65) !important;
-      box-shadow: 0 6px 20px -4px rgba(244, 63, 94, 0.48);
-    }
-    .chat-bubble-emerald_aura {
-      background: linear-gradient(135deg, #022c22 0%, #065f46 100%) !important;
-      border: 1px solid rgba(52, 211, 153, 0.65) !important;
-      box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.45);
-    }
-    .chat-bubble-glass_frost {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24) 0%, rgba(168, 85, 247, 0.24) 100%) !important;
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(224, 242, 254, 0.55) !important;
-      box-shadow: 0 8px 24px -6px rgba(56, 189, 248, 0.35);
     }
 
     /* Troll Screen Effects */
@@ -204,11 +205,6 @@
       80% { transform: translate(3px, 2px); }
     }
     .troll-earthquake { animation: trollEarthquake 0.22s infinite; }
-
-    input, textarea, select {
-      -webkit-user-select: text !important;
-      user-select: text !important;
-    }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -284,10 +280,10 @@
     </div>
   </div>
 
-  <!-- MAIN APPLICATION SHELL (EXACT v1.8.1 DARK FRAME & HEADER) -->
+  <!-- MAIN APPLICATION SHELL -->
   <div id="mainApp" class="flex-1 flex flex-col h-full w-full overflow-hidden hidden">
 
-    <!-- TOP HEADER BAR (MATCHING SCREENSHOT) -->
+    <!-- TOP HEADER BAR -->
     <header class="h-16 px-4 sm:px-6 bg-darkCard/95 backdrop-blur-xl border-b border-darkBorder flex items-center justify-between gap-2 shrink-0 z-30">
       <div class="flex items-center gap-3 min-w-0">
         <button type="button" onclick="switchMainTab('global')" class="relative w-10 h-10 rounded-xl bg-white overflow-hidden flex items-center justify-center shadow shrink-0">
@@ -312,17 +308,14 @@
 
       <!-- RIGHT HEADER BUTTONS -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- DEVICE NOTIFICATIONS PERMISSION BUTTON -->
         <button id="deviceNotifBtn" type="button" onclick="requestDeviceNotificationPermission(true)" class="px-3 py-2 rounded-xl bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-all" title="Enable Device Notifications">
           <i class="fa-solid fa-bell text-indigo-400"></i>
           <span class="hidden sm:inline">Alerts</span>
         </button>
-        <!-- RULES BUTTON NEXT TO INBOX -->
         <button type="button" onclick="openRulesModal()" class="px-3 py-2 rounded-xl bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-all" title="Eclipse Rules">
           <i class="fa-solid fa-gavel text-rose-400"></i>
           <span class="hidden sm:inline">Rules</span>
         </button>
-        <!-- PUBLIC INBOX BUTTON (EVERYONE CAN OPEN INBOX) -->
         <button type="button" onclick="openStaffCommandsModal()" class="px-3 py-2 rounded-xl bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-all" title="Community Inbox & Staff Commands">
           <i class="fa-solid fa-inbox text-amber-400"></i>
           <span class="hidden sm:inline">Inbox</span>
@@ -340,11 +333,11 @@
     <!-- MAIN CONTENT WORKSPACE -->
     <main class="flex-1 flex flex-col overflow-hidden relative">
 
-      <!-- TAB 1: GLOBAL CHAT (EXACT v1.8.1 LEFT/RIGHT BUBBLE LAYOUT + GOLDEN COMMAND BUBBLES + TIMESTAMPS) -->
+      <!-- TAB 1: GLOBAL CHAT -->
       <section id="globalTab" class="flex-1 flex flex-col h-full overflow-hidden">
         <div id="globalMessagesList" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 select-text"></div>
 
-        <!-- COMPOSER BAR WITH [IMAGE] [POLL] [GOLDEN CMDS (MOD+ ONLY)] + INPUT + SEND -->
+        <!-- COMPOSER BAR -->
         <form onsubmit="sendGlobalMessage(event)" class="p-3 sm:p-4 bg-darkCard/95 border-t border-darkBorder flex items-center gap-2 shrink-0">
           <label class="w-10 h-10 rounded-full bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-300 flex items-center justify-center cursor-pointer shrink-0 transition-all" title="Upload Image">
             <i class="fa-regular fa-image text-sm"></i>
@@ -353,7 +346,6 @@
           <button type="button" onclick="openCreatePollModal()" class="w-10 h-10 rounded-full bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-300 flex items-center justify-center shrink-0 transition-all" title="Create Poll">
             <i class="fa-solid fa-square-poll-vertical text-sm"></i>
           </button>
-          <!-- GOLDEN CMDS BUTTON NEXT TO POLL BUTTON (ONLY VISIBLE TO MOD, HEAD MOD, ADMIN) -->
           <button id="composerCmdsBtn" type="button" onclick="openStaffCommandsModal()" class="hidden px-3 h-10 rounded-full bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/70 text-amber-200 text-xs font-extrabold items-center gap-1.5 shrink-0 shadow-lg shadow-amber-500/15 transition-all" title="Staff Commands">
             <i class="fa-solid fa-terminal text-amber-300"></i>
             <span>Cmds</span>
@@ -365,7 +357,7 @@
         </form>
       </section>
 
-      <!-- TAB 2: CLIPS & SHORTS FEED (EXACT v1.8.1 TIKTOK-STYLE FEED) -->
+      <!-- TAB 2: CLIPS & SHORTS FEED -->
       <section id="feedTab" class="flex-1 flex flex-col h-full bg-black relative overflow-hidden hidden">
         <div class="absolute top-3 left-0 right-0 z-30 px-4 flex items-center justify-between pointer-events-none">
           <div class="w-16"></div>
@@ -380,7 +372,7 @@
         <div id="socialFeedList" class="flex-1 w-full h-full overflow-y-auto snap-y snap-mandatory"></div>
       </section>
 
-      <!-- TAB 3: DIRECT MESSAGES & GROUPS (EXACT v1.8.1 SPLIT SIDEBAR + ISOLATED FROM GLOBAL CHAT) -->
+      <!-- TAB 3: DIRECT MESSAGES & GROUPS -->
       <section id="dmsTab" class="flex-1 flex h-full overflow-hidden hidden">
         <div id="dmThreadsSidebar" class="w-full sm:w-80 border-r border-darkBorder bg-darkCard/60 flex flex-col shrink-0">
           <div class="p-3.5 border-b border-darkBorder flex items-center justify-between">
@@ -416,7 +408,7 @@
         </div>
       </section>
 
-      <!-- TAB 4: ONLINE DIRECTORY (EXACT v1.8.1 LAYOUT) -->
+      <!-- TAB 4: ONLINE DIRECTORY -->
       <section id="onlineTab" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 animate-fade-in hidden">
         <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -450,7 +442,7 @@
         <div id="onlineUsersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </section>
 
-      <!-- TAB 5: POLLS & DAILY TEMPORARY MODERATOR ELECTION (EXACT v1.8.1 LAYOUT) -->
+      <!-- TAB 5: POLLS & DAILY TEMPORARY MODERATOR ELECTION -->
       <section id="pollsTab" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 animate-fade-in hidden">
         <div class="glass-card rounded-3xl p-5 border border-amber-400/35 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -478,7 +470,7 @@
         </div>
       </section>
 
-      <!-- TAB 6: POINTS & TROLLS SHOP (SINGLE SHOP TAB: VIP AT TOP + TROLLS BELOW, NO MOD PERK) -->
+      <!-- TAB 6: POINTS & TROLLS SHOP -->
       <section id="shopTab" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 animate-fade-in hidden">
         <div class="glass-card rounded-3xl p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -496,31 +488,28 @@
           </div>
         </div>
 
-        <!-- VIP MEMBERSHIP AT TOP OF SHOP (NO MOD IN SHOP) -->
         <div class="glass-card rounded-3xl p-4 sm:p-5 border border-amber-400/40 bg-gradient-to-r from-amber-500/15 via-purple-500/10 to-indigo-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1">
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold uppercase">
               <i class="fa-solid fa-crown"></i> VIP Membership
             </div>
             <h3 class="text-base font-extrabold text-white">Unlock Permanent VIP Rank &amp; 2x Ad Points</h3>
-            <p class="text-xs text-slate-300">Golden VIP badge, +100 Points per 15s Sponsor Ad, and full profile customization.</p>
+            <p class="text-xs text-slate-300">Golden VIP badge, +100 Points per 15s Sponsor Ad, custom VIP chat bubbles, and full profile customization.</p>
           </div>
           <button id="buyVipShopBtn" type="button" onclick="purchaseVipMembership()" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs shrink-0 shadow-lg">
             Unlock VIP (500 Pts)
           </button>
         </div>
 
-        <!-- TARGET USERNAME INPUT -->
         <div class="glass-card rounded-3xl p-4 space-y-2">
           <label class="text-xs font-extrabold text-slate-300">Target Username to Troll</label>
           <input id="trollTargetUserInput" type="text" placeholder="e.g. @username (or leave blank to troll Global Chat)" class="w-full px-4 py-2.5 rounded-xl bg-eclipse-950 border border-darkBorder text-xs text-white focus:outline-none focus:border-eclipse-500" />
         </div>
 
-        <!-- 2-COLUMN TROLLS GRID -->
         <div id="trollActionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </section>
 
-      <!-- TAB 7: CREATOR / USER PROFILE (EXACT v1.8.1 CARD STYLE + PFP RING + VIDEOS/FAVORITES/LIKED) -->
+      <!-- TAB 7: CREATOR / USER PROFILE -->
       <section id="profileTab" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 animate-fade-in hidden">
         <div id="profileHeaderCard" class="glass-card rounded-3xl p-5 sm:p-6 bg-cover bg-center relative overflow-hidden">
           <div id="profileCardOverlay" class="rounded-2xl bg-darkCard/80 backdrop-blur-md p-4 sm:p-5 border border-white/10">
@@ -538,7 +527,6 @@
             </div>
             <p id="profileBioText" class="text-xs sm:text-sm text-slate-200 mt-4"></p>
 
-            <!-- VIDEOS / FAVORITES / LIKED TABS -->
             <div class="flex items-center gap-5 border-b border-darkBorder mt-5 pt-2">
               <button id="profSubTabPosts" type="button" onclick="setProfileSubTab('posts')" class="pb-2.5 text-xs font-extrabold text-white border-b-2 border-white flex items-center gap-1.5">
                 <i class="fa-solid fa-table-cells"></i> Videos
@@ -557,7 +545,7 @@
 
     </main>
 
-    <!-- BOTTOM 7-TAB NAVIGATION BAR (NO SUPPORT OR ADMIN TAB) -->
+    <!-- BOTTOM 7-TAB NAVIGATION BAR -->
     <nav class="h-16 bg-darkCard/95 backdrop-blur-xl border-t border-darkBorder grid grid-cols-7 items-center px-1 shrink-0 z-30">
       <button type="button" data-tab="global" onclick="switchMainTab('global')" class="nav-tab-btn flex flex-col items-center justify-center gap-1 py-1.5 text-eclipse-400 font-extrabold">
         <i class="fa-solid fa-earth-americas text-base"></i>
@@ -596,7 +584,7 @@
   <!-- MODALS                                                                -->
   <!-- ===================================================================== -->
 
-  <!-- COMMAND-ONLY STAFF REFERENCE (MOD-ADMIN ONLY) & PUBLIC INBOX BELOW (EVERYONE) -->
+  <!-- STAFF COMMANDS & COMMUNITY INBOX MODAL -->
   <div id="staffCommandsModal" class="fixed inset-0 bg-black/85 backdrop-blur-lg z-[80] flex items-center justify-center p-4 hidden">
     <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden border border-amber-400/35">
       <div class="p-4 sm:p-5 border-b border-darkBorder flex items-center justify-between">
@@ -615,7 +603,6 @@
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto space-y-5">
-        <!-- COMMANDS SECTION (ONLY VISIBLE TO MOD, HEAD MOD, ADMIN — ZERO BUTTONS OR SLIDERS) -->
         <div id="staffOnlyCommandsSection" class="space-y-3 hidden">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Available Chat Commands (Click to paste into Global Chat)</span>
@@ -627,7 +614,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <button type="button" onclick="prefillChatCommand('?tempban ')" class="p-3 rounded-2xl bg-eclipse-950 border border-amber-400/30 hover:border-amber-400 text-left space-y-1">
               <div class="flex items-center justify-between"><span class="font-mono font-extrabold text-amber-300">?tempban (user) (#) (unit) (reason)</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">Head Mod+</span></div>
-              <p class="text-[11px] text-slate-400">Seconds, minutes, hours, days, weeks, months, years, decades, centuries (Head Mod max 1h).</p>
+              <p class="text-[11px] text-slate-400">Seconds, minutes, hours, days, weeks, months, years (Head Mod max 1h).</p>
             </button>
             <button type="button" onclick="prefillChatCommand('?permban ')" class="p-3 rounded-2xl bg-eclipse-950 border border-amber-400/30 hover:border-amber-400 text-left space-y-1">
               <div class="flex items-center justify-between"><span class="font-mono font-extrabold text-amber-300">?permban (user) (reason)</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">Admin</span></div>
@@ -672,14 +659,13 @@
           </div>
         </div>
 
-        <!-- INBOX DIRECTLY BELOW COMMANDS (EVERYONE CAN SEE & SUBMIT) -->
         <div class="p-4 rounded-2xl bg-eclipse-950 border border-darkBorder space-y-3">
           <div class="flex items-center justify-between">
             <div>
               <h4 class="text-xs sm:text-sm font-extrabold text-amber-300">Community Inbox &amp; Ban Requests</h4>
               <p class="text-[11px] text-slate-400">Visible to everyone — submit reports, feedback, or ban requests here.</p>
             </div>
-            <span id="publicInboxCountBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 font-mono text-[11px]">0 pending</span>
+            <span id="publicInboxCountBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 font-mono text-[11px]">0 items</span>
           </div>
 
           <form onsubmit="submitPublicInboxItem(event)" class="flex flex-col sm:flex-row gap-2">
@@ -704,11 +690,11 @@
     </div>
   </div>
 
-  <!-- EDIT PROFILE & CUSTOMIZATION MODAL (WITH SIDE-BY-SIDE LIVE PANGRAM & PFP RING PREVIEWS) -->
+  <!-- EDIT PROFILE & CUSTOMIZATION MODAL (WITH VIP TEXT BUBBLES + TIKTOK-STYLE LIVE PREVIEW) -->
   <div id="editProfileModal" class="fixed inset-0 bg-black/85 backdrop-blur-lg z-[80] flex items-center justify-center p-4 hidden">
     <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-4 border-b border-darkBorder flex items-center justify-between">
-        <h3 class="text-sm sm:text-base font-extrabold text-white">Edit Profile, Font, Color &amp; PFP Ring</h3>
+        <h3 class="text-sm sm:text-base font-extrabold text-white">Edit Profile, Font, VIP Bubbles &amp; PFP Ring</h3>
         <button type="button" onclick="closeEditProfileModal()" class="w-8 h-8 rounded-xl bg-eclipse-950 text-slate-400 hover:text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
@@ -716,7 +702,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="space-y-1">
             <label class="text-[11px] font-bold uppercase text-slate-400">Display Name</label>
-            <input id="editDisplayNameInput" type="text" maxlength="24" class="w-full px-3.5 py-2 rounded-xl bg-eclipse-950 border border-darkBorder text-xs text-white" />
+            <input id="editDisplayNameInput" type="text" maxlength="24" oninput="updateProfileCustomizerPreviews()" class="w-full px-3.5 py-2 rounded-xl bg-eclipse-950 border border-darkBorder text-xs text-white" />
           </div>
           <div class="space-y-1">
             <label class="text-[11px] font-bold uppercase text-slate-400">Profile Picture</label>
@@ -728,7 +714,7 @@
           <input id="editBioInput" type="text" maxlength="140" placeholder="Write your bio..." class="w-full px-3.5 py-2 rounded-xl bg-eclipse-950 border border-darkBorder text-xs text-white" />
         </div>
 
-        <!-- FONT, TEXT COLOR & ANIMATION WITH SIDE-BY-SIDE PANGRAM PREVIEW -->
+        <!-- NAME FONT, TEXT COLOR & ANIMATION WITH SIDE-BY-SIDE PANGRAM PREVIEW -->
         <div class="p-4 rounded-2xl bg-eclipse-950 border border-darkBorder grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
           <div class="space-y-3">
             <div class="space-y-1">
@@ -765,7 +751,6 @@
             </div>
           </div>
 
-          <!-- PANGRAM PREVIEW ON THE RIGHT -->
           <div class="p-4 rounded-2xl bg-darkCard border border-white/10 space-y-1.5 text-center">
             <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Live Font, Color &amp; Animation Preview</div>
             <p id="pangramLivePreviewText" class="text-sm font-extrabold leading-relaxed break-words">
@@ -811,7 +796,6 @@
             </div>
           </div>
 
-          <!-- PANGRAM PREVIEW ON THE RIGHT -->
           <div class="p-4 rounded-2xl bg-darkCard border border-white/10 space-y-1.5 text-center">
             <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Live Chatting Font, Color &amp; Animation Preview</div>
             <p id="chatPangramLivePreviewText" class="text-sm font-semibold leading-relaxed break-words">
@@ -823,36 +807,38 @@
         <!-- VIP CUSTOM TEXT BUBBLES WITH TIKTOK-STYLE LIVE PREVIEW -->
         <div class="p-4 rounded-2xl bg-eclipse-950 border border-amber-400/35 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
           <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <label class="text-[11px] font-bold uppercase text-slate-300">Custom Text Bubble</label>
-              <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold">👑 VIP ONLY</span>
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-bold uppercase text-amber-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-crown"></i> VIP Custom Text Bubble
+              </label>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[9px] font-extrabold">VIP ONLY</span>
             </div>
             <select id="editChatBubbleSelect" onchange="updateProfileCustomizerPreviews()" class="w-full px-3 py-2.5 rounded-xl bg-darkCard border border-darkBorder text-xs text-white">
-              <option value="default">Classic Eclipse (Default)</option>
-              <option value="royal_gradient">Royal Nebula Gradient</option>
-              <option value="cyber_neon">Cyber Cyan Neon</option>
-              <option value="gold_luxe">VIP Gold Luxe</option>
-              <option value="rose_velvet">Crimson Velvet</option>
-              <option value="emerald_aura">Emerald Matrix Aura</option>
-              <option value="glass_frost">Frosted Aurora Glass</option>
+              <option value="default">Default Eclipse Bubble</option>
+              <option value="nebula">Royal Nebula Gradient (VIP)</option>
+              <option value="cyber">Cyber Cyan Neon (VIP)</option>
+              <option value="gold">VIP Gold Luxe (VIP)</option>
+              <option value="crimson">Crimson Velvet (VIP)</option>
+              <option value="emerald">Emerald Matrix Aura (VIP)</option>
+              <option value="aurora">Frosted Aurora Glass (VIP)</option>
             </select>
-            <p id="vipBubbleLockNote" class="text-[10px] text-amber-300/90 leading-relaxed">
-              VIP members can equip custom chat bubbles in Global Chat &amp; DMs.
+            <p id="vipBubbleLockNote" class="text-[10px] text-slate-400">
+              Preview any bubble on the right! Unlock VIP in the Shop (500 Pts) to equip custom bubbles.
             </p>
           </div>
 
-          <!-- TIKTOK-STYLE LIVE BUBBLE PREVIEW -->
-          <div class="p-3.5 rounded-2xl bg-darkCard border border-white/10 space-y-2">
+          <!-- TIKTOK-STYLE LIVE CHAT BUBBLE PREVIEW -->
+          <div class="p-3.5 rounded-2xl bg-[#070a13] border border-white/10 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Live Text Bubble Preview</span>
-              <span id="bubblePreviewStatusPill" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-extrabold">VIP Unlocked</span>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Live Chat Bubble Preview</span>
+              <span id="bubblePreviewStatusPill" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[9px] font-extrabold">VIP</span>
             </div>
-            <div id="chatBubbleLivePreviewCard" class="flex items-start gap-2 pt-1">
-              <div id="bubblePreviewAvatar"></div>
+            <div class="flex items-start gap-2.5 pt-1">
+              <div id="bubblePreviewAvatar" class="shrink-0"></div>
               <div class="flex flex-col items-start gap-1 min-w-0 flex-1">
-                <div id="bubblePreviewHeader" class="flex items-center gap-1.5 text-[11px]"></div>
-                <div id="bubblePreviewMessageBox" class="px-3.5 py-2 rounded-2xl rounded-bl-sm bg-darkCard border border-darkBorder text-xs break-words max-w-full">
-                  <span id="bubblePreviewMessageText">Hey everyone! Check out my VIP bubble ✨</span>
+                <div id="bubblePreviewHeader" class="flex flex-wrap items-center gap-1 text-[11px]"></div>
+                <div id="bubblePreviewMessageBox" class="px-3.5 py-2 rounded-2xl rounded-bl-sm bg-darkCard border border-darkBorder text-xs text-white break-words max-w-full">
+                  <span id="bubblePreviewMessageText">Yo! Check out my VIP bubble in Eclipse! ✨</span>
                 </div>
               </div>
             </div>
@@ -872,7 +858,7 @@
               <option value="emerald">Emerald Matrix Ring</option>
               <option value="rainbow">Prismatic Rainbow Ring</option>
             </select>
-            <p class="text-[10px] text-slate-400">Replaces profile aura tint with a glowing ring around your PFP.</p>
+            <p class="text-[10px] text-slate-400">Adds a glowing ring around your profile picture.</p>
           </div>
 
           <div class="p-4 rounded-2xl bg-darkCard border border-white/10 flex flex-col items-center justify-center gap-2">
@@ -986,8 +972,8 @@
       <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4">
         <li><strong>Command-Only Staff System &amp; Head Mod Rank:</strong> Type <code>?tempban</code>, <code>?permban</code>, <code>?ipban</code>, <code>?unban</code>, <code>?deleteaccount</code>, <code>?give</code>, <code>?rank</code>, <code>?lockdown</code>, <code>?timeout</code>, <code>?requestban</code>, and <code>?logs</code> directly in chat with golden pulsing bubbles.</li>
         <li><strong>Community Inbox:</strong> Located right below Commands for everyone to view and submit reports.</li>
-        <li><strong>Live Font/Color/Animation &amp; PFP Ring Previews:</strong> Side-by-side pangram and PFP ring previews in Edit Profile.</li>
-        <li><strong>300-Message Global Feed, @Mentions &amp; Auto-Login:</strong> Stay logged in automatically until you click Log Out.</li>
+        <li><strong>VIP Custom Text Bubbles &amp; Live Previews:</strong> Equip custom VIP chat bubbles with a live preview in Edit Profile.</li>
+        <li><strong>Instant Global Chat, @Mentions &amp; Auto-Login:</strong> Stay logged in automatically until you click Log Out.</li>
       </ul>
     </div>
   </div>
@@ -1078,6 +1064,11 @@
     let detectedGlobalMsgColumns = null;
     let globalSyncInFlight = false;
     let lastRenderedGlobalFingerprint = '';
+    let highestSeenRowId = null;
+    let latestSeenCreatedAt = null;
+    let lastFullReconcileAt = 0;
+    let cachedWorkingInsertBuilder = null;
+    let liveBroadcastChannel = null;
     const deletedGlobalMsgIds = new Set();
 
     const processedTrollIds = new Set();
@@ -1097,215 +1088,44 @@
       } catch (e) {}
     }
 
-    // Prevent uncaught SecurityError when WebSockets are blocked in Canvas/sandboxed iframes
-    (function installSafeWebSocketGuard() {
-      const NativeWebSocket = window.WebSocket;
-      const isEmbeddedFrame = (() => {
-        try { return window.self !== window.top; } catch (e) { return true; }
-      })();
-      window.__eclipseWsBlocked = isEmbeddedFrame;
-      if (typeof NativeWebSocket !== 'function') {
-        window.__eclipseWsBlocked = true;
-        return;
-      }
-
-      function createClosedSocketStub(url) {
-        const stub = {
-          url: String(url || ''),
-          readyState: 3,
-          bufferedAmount: 0,
-          extensions: '',
-          protocol: '',
-          binaryType: 'blob',
-          onopen: null,
-          onmessage: null,
-          onerror: null,
-          onclose: null,
-          send() {},
-          close() {},
-          addEventListener() {},
-          removeEventListener() {},
-          dispatchEvent() { return false; }
-        };
-        setTimeout(() => {
-          if (typeof stub.onclose === 'function') {
-            stub.onclose({ code: 1006, reason: 'WebSocket disabled in sandbox', wasClean: false });
-          }
-        }, 0);
-        return stub;
-      }
-
-      function SafeWebSocket(url, protocols) {
-        if (window.__eclipseWsBlocked) {
-          return createClosedSocketStub(url);
-        }
-        try {
-          return protocols !== undefined
-            ? new NativeWebSocket(url, protocols)
-            : new NativeWebSocket(url);
-        } catch (err) {
-          window.__eclipseWsBlocked = true;
+    // Prevent uncaught SecurityError when WebSockets are blocked in sandboxed iframes
+    window.__eclipseWsBlocked = false;
+    try {
+      if (typeof window.WebSocket === 'function') {
+        const NativeWebSocket = window.WebSocket;
+        window.WebSocket = function(url, protocols) {
           try {
-            if (supabaseClient && supabaseClient.realtime) {
-              supabaseClient.realtime.disconnect();
-            }
-          } catch (e) {}
-          return createClosedSocketStub(url);
-        }
-      }
-      SafeWebSocket.prototype = NativeWebSocket.prototype;
-      SafeWebSocket.CONNECTING = NativeWebSocket.CONNECTING;
-      SafeWebSocket.OPEN = NativeWebSocket.OPEN;
-      SafeWebSocket.CLOSING = NativeWebSocket.CLOSING;
-      SafeWebSocket.CLOSED = NativeWebSocket.CLOSED;
-      window.WebSocket = SafeWebSocket;
-    })();
-
-    let supabaseClient = null;
-    try {
-      if (window.supabase && typeof window.supabase.createClient === 'function') {
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            return protocols !== undefined ? new NativeWebSocket(url, protocols) : new NativeWebSocket(url);
+          } catch (err) {
+            window.__eclipseWsBlocked = true;
+            return {
+              readyState: 3,
+              send() {},
+              close() {},
+              addEventListener() {},
+              removeEventListener() {}
+            };
+          }
+        };
+        window.WebSocket.prototype = NativeWebSocket.prototype;
+        window.WebSocket.CONNECTING = NativeWebSocket.CONNECTING;
+        window.WebSocket.OPEN = NativeWebSocket.OPEN;
+        window.WebSocket.CLOSING = NativeWebSocket.CLOSING;
+        window.WebSocket.CLOSED = NativeWebSocket.CLOSED;
       }
     } catch (e) {}
-
-    function createDefaultSocialState() {
-      return {
-        stats: {},
-        profiles: {},
-        bans: {},
-        deletedAccounts: {},
-        timeouts: {},
-        lockdown: false,
-        inbox: [],
-        logs: [],
-        follows: {},
-        posts: [],
-        polls: [],
-        dailyModVotes: {},
-        dms: []
-      };
-    }
-
-    let socialState = createDefaultSocialState();
-    try {
-      const savedSocial = JSON.parse(localStorage.getItem(LOCAL_SOCIAL_KEY) || 'null');
-      if (savedSocial && typeof savedSocial === 'object') {
-        socialState = Object.assign(createDefaultSocialState(), savedSocial);
-      }
-    } catch (e) {}
-
-    try {
-      const savedMsgs = JSON.parse(localStorage.getItem(LOCAL_GLOBAL_MSGS_KEY) || '[]');
-      if (Array.isArray(savedMsgs)) globalMessagesCache = savedMsgs;
-    } catch (e) {}
-
-    function persistSocialStateLocal() {
-      try { localStorage.setItem(LOCAL_SOCIAL_KEY, JSON.stringify(socialState)); } catch (e) {}
-      idbSetItem(LOCAL_SOCIAL_KEY, socialState);
-    }
-
-    function persistGlobalMessagesLocal() {
-      try { localStorage.setItem(LOCAL_GLOBAL_MSGS_KEY, JSON.stringify(globalMessagesCache.slice(-500))); } catch (e) {}
-    }
-
-    function openEclipseIDB() {
-      return new Promise((resolve) => {
-        if (!window.indexedDB) { resolve(null); return; }
-        try {
-          const req = indexedDB.open(ECLIPSE_IDB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => resolve(null);
-        } catch (e) { resolve(null); }
-      });
-    }
-
-    async function idbSetItem(key, value) {
-      const db = await openEclipseIDB();
-      if (!db) return;
-      try {
-        const tx = db.transaction('kv', 'readwrite');
-        tx.objectStore('kv').put(value, key);
-      } catch (e) {}
-    }
-
-    function idbGetItem(key) {
-      return new Promise(async (resolve) => {
-        const db = await openEclipseIDB();
-        if (!db) { resolve(null); return; }
-        try {
-          const tx = db.transaction('kv', 'readonly');
-          const req = tx.objectStore('kv').get(key);
-          req.onsuccess = () => resolve(req.result ?? null);
-          req.onerror = () => resolve(null);
-        } catch (e) { resolve(null); }
-      });
-    }
-
-    async function hydrateFromIndexedDB() {
-      try {
-        const idbSocial = await idbGetItem(LOCAL_SOCIAL_KEY);
-        if (idbSocial && typeof idbSocial === 'object') {
-          socialState = Object.assign(createDefaultSocialState(), idbSocial, socialState);
-        }
-        const idbSession = await idbGetItem(SESSION_STORAGE_KEY);
-        if (idbSession && idbSession.username_lower && !loadPersistentSession()) {
-          savePersistentSession(idbSession);
-        }
-      } catch (e) {}
-    }
-
-    function clearPersistentSession() {
-      try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
-      try { sessionStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
-      try {
-        document.cookie = `${SESSION_STORAGE_KEY}=; path=/; max-age=0; SameSite=Lax`;
-      } catch (e) {}
-      idbSetItem(SESSION_STORAGE_KEY, null);
-    }
-
-    function getSupabaseRestHeaders(preferHeader = 'return=representation') {
-      const headers = {
-        'apikey': SUPABASE_ANON_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': preferHeader
-      };
-      if (!SUPABASE_ANON_KEY.startsWith('sb_publishable_')) {
-        headers['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
-      }
-      return headers;
-    }
-
-    async function lookupUserInSupabase(usernameLower) {
-      if (!usernameLower) return null;
-      if (supabaseClient) {
-        try {
-          const { data, error } = await supabaseClient
-            .from('users')
-            .select('*')
-            .eq('username_lower', usernameLower)
-            .limit(1);
-          if (!error && Array.isArray(data) && data[0]) return data[0];
-        } catch (e) {}
-      }
-      try {
-        const resp = await fetch(`${SUPABASE_URL}/rest/v1/users?username_lower=eq.${encodeURIComponent(usernameLower)}&limit=1`, {
-          method: 'GET',
-          headers: getSupabaseRestHeaders('return=representation')
-        });
-        if (resp.ok) {
-          const rows = await resp.json();
-          if (Array.isArray(rows) && rows[0]) return rows[0];
-        }
-      } catch (e) {}
-      return null;
-    }
 
     function normalizeUserHandle(raw) {
       return String(raw || '').trim().replace(/^@+/, '').toLowerCase();
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function savePersistentSession(userObj) {
@@ -1331,13 +1151,168 @@
       return null;
     }
 
-    function escapeHTML(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    function clearPersistentSession() {
+      try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+      try { sessionStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+      try {
+        document.cookie = `${SESSION_STORAGE_KEY}=; path=/; max-age=0; SameSite=Lax`;
+      } catch (e) {}
+      idbSetItem(SESSION_STORAGE_KEY, null);
+    }
+
+    function createDefaultSocialState() {
+      return {
+        stats: {},
+        rankUpdatedAt: {},
+        profiles: {},
+        bans: {},
+        deletedAccounts: {},
+        timeouts: {},
+        lockdown: false,
+        inbox: [],
+        logs: [],
+        follows: {},
+        posts: [],
+        polls: [],
+        dailyModVotes: {},
+        dms: []
+      };
+    }
+
+    let socialState = (() => {
+      const base = createDefaultSocialState();
+      try {
+        const parsed = JSON.parse(localStorage.getItem(LOCAL_SOCIAL_KEY) || '{}');
+        if (parsed && typeof parsed === 'object') {
+          return Object.assign(base, parsed);
+        }
+      } catch (e) {}
+      return base;
+    })();
+
+    try {
+      const cachedMsgs = JSON.parse(localStorage.getItem(LOCAL_GLOBAL_MSGS_KEY) || '[]');
+      if (Array.isArray(cachedMsgs)) globalMessagesCache = cachedMsgs.slice(-500);
+    } catch (e) {}
+
+    function persistSocialStateLocal() {
+      try { localStorage.setItem(LOCAL_SOCIAL_KEY, JSON.stringify(socialState)); } catch (e) {}
+      idbSetItem(LOCAL_SOCIAL_KEY, socialState);
+    }
+
+    function persistGlobalMessagesLocal() {
+      try { localStorage.setItem(LOCAL_GLOBAL_MSGS_KEY, JSON.stringify(globalMessagesCache.slice(-500))); } catch (e) {}
+      idbSetItem(LOCAL_GLOBAL_MSGS_KEY, globalMessagesCache.slice(-500));
+    }
+
+    async function hydrateFromIndexedDB() {
+      try {
+        const savedSocial = await idbGetItem(LOCAL_SOCIAL_KEY);
+        if (savedSocial && typeof savedSocial === 'object') {
+          socialState = Object.assign(createDefaultSocialState(), savedSocial, socialState);
+        }
+        const savedMsgs = await idbGetItem(LOCAL_GLOBAL_MSGS_KEY);
+        if (Array.isArray(savedMsgs) && savedMsgs.length > globalMessagesCache.length) {
+          globalMessagesCache = savedMsgs.slice(-500);
+        }
+      } catch (e) {}
+    }
+
+    let supabaseClient = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (e) {}
+
+    function getSupabaseRestHeaders(prefer = 'return=representation') {
+      const headers = {
+        'apikey': SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': prefer
+      };
+      if (!SUPABASE_ANON_KEY.startsWith('sb_publishable_')) {
+        headers['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
+      }
+      return headers;
+    }
+
+    function idbSetItem(key, val) {
+      try {
+        if (typeof indexedDB === 'undefined') return;
+        const req = indexedDB.open(ECLIPSE_IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          try {
+            if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv');
+          } catch (e) {}
+        };
+        req.onsuccess = () => {
+          try {
+            const tx = req.result.transaction('kv', 'readwrite');
+            tx.objectStore('kv').put(val, key);
+          } catch (e) {}
+        };
+        req.onerror = () => {};
+      } catch (e) {}
+    }
+
+    function idbGetItem(key) {
+      return new Promise(resolve => {
+        let settled = false;
+        const done = (v) => { if (!settled) { settled = true; resolve(v); } };
+        setTimeout(() => done(null), 600);
+        try {
+          if (typeof indexedDB === 'undefined') return done(null);
+          const req = indexedDB.open(ECLIPSE_IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            try {
+              if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv');
+            } catch (e) {}
+          };
+          req.onsuccess = () => {
+            try {
+              const tx = req.result.transaction('kv', 'readonly');
+              const getReq = tx.objectStore('kv').get(key);
+              getReq.onsuccess = () => done(getReq.result ?? null);
+              getReq.onerror = () => done(null);
+            } catch (e) { done(null); }
+          };
+          req.onerror = () => done(null);
+        } catch (e) { done(null); }
+      });
+    }
+
+    function withTimeout(promise, ms = 5000) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
+      ]);
+    }
+
+    async function lookupUserInSupabase(usernameLower) {
+      if (supabaseClient) {
+        try {
+          const { data, error } = await withTimeout(
+            supabaseClient.from('users').select('*').eq('username_lower', usernameLower).limit(1),
+            4500
+          );
+          if (!error && Array.isArray(data) && data.length > 0) return data[0];
+        } catch (err) {}
+      }
+      try {
+        const resp = await withTimeout(
+          fetch(`${SUPABASE_URL}/rest/v1/users?username_lower=eq.${encodeURIComponent(usernameLower)}&limit=1`, {
+            method: 'GET',
+            headers: getSupabaseRestHeaders('return=representation')
+          }),
+          4500
+        );
+        if (resp.ok) {
+          const rows = await resp.json();
+          if (Array.isArray(rows) && rows.length > 0) return rows[0];
+        }
+      } catch (err) {}
+      return null;
     }
 
     async function handleLogin(e) {
@@ -1436,56 +1411,7 @@
       const cleanRole = senderRole || 'Member';
       const displayName = getUserDisplayName(cleanUser) || cleanUser;
 
-      const dynamicPayloads = [];
-      if (Array.isArray(detectedGlobalMsgColumns) && detectedGlobalMsgColumns.length > 0) {
-        const cols = new Set(detectedGlobalMsgColumns);
-        const obj = {};
-        if (cols.has('sender_username')) obj.sender_username = cleanUser;
-        if (cols.has('username')) obj.username = cleanUser;
-        if (cols.has('username_lower')) obj.username_lower = cleanUser;
-        if (cols.has('sender')) obj.sender = cleanUser;
-        if (cols.has('author')) obj.author = cleanUser;
-        if (cols.has('sender_role')) obj.sender_role = cleanRole;
-        if (cols.has('role')) obj.role = cleanRole;
-        if (cols.has('display_name')) obj.display_name = displayName;
-        if (cols.has('sender_display_name')) obj.sender_display_name = displayName;
-        if (cols.has('content')) obj.content = content;
-        if (cols.has('message')) obj.message = content;
-        if (cols.has('text')) obj.text = content;
-        if (Object.keys(obj).length >= 2) dynamicPayloads.push(obj);
-      }
-
-      const payloads = [
-        ...dynamicPayloads,
-        { sender_username: cleanUser, sender_role: cleanRole, content },
-        { sender_username: cleanUser, content },
-        { username: cleanUser, role: cleanRole, content },
-        { username: cleanUser, content },
-        { sender_username: cleanUser, message: content },
-        { username: cleanUser, message: content },
-        { username: cleanUser, text: content },
-        { sender_username: cleanUser, text: content }
-      ];
-
-      if (supabaseClient) {
-        for (const bodyObj of payloads) {
-          try {
-            const res = await supabaseClient.from('global_messages').insert([bodyObj]).select();
-            if (!res.error && Array.isArray(res.data) && res.data[0]) {
-              return res.data[0];
-            }
-          } catch (e) {}
-          try {
-            const resNoSelect = await supabaseClient.from('global_messages').insert([bodyObj]);
-            if (!resNoSelect.error) {
-              return { _insertedWithoutId: true };
-            }
-          } catch (e) {}
-        }
-      }
-
-      // Direct REST API fallback
-      for (const bodyObj of payloads) {
+      const tryInsertSinglePayload = async (bodyObj) => {
         try {
           const resp = await fetch(`${SUPABASE_URL}/rest/v1/global_messages`, {
             method: 'POST',
@@ -1493,21 +1419,68 @@
             body: JSON.stringify([bodyObj])
           });
           if (resp.ok) {
-            const rows = await resp.json();
-            if (Array.isArray(rows) && rows[0]) return rows[0];
-            return { _insertedWithoutId: true };
+            const rows = await resp.json().catch(() => null);
+            return (Array.isArray(rows) && rows[0]) ? rows[0] : { _insertedWithoutId: true };
           }
         } catch (e) {}
-        try {
-          const respMin = await fetch(`${SUPABASE_URL}/rest/v1/global_messages`, {
-            method: 'POST',
-            headers: getSupabaseRestHeaders('return=minimal'),
-            body: JSON.stringify([bodyObj])
-          });
-          if (respMin.ok) {
-            return { _insertedWithoutId: true };
-          }
-        } catch (e) {}
+        if (supabaseClient) {
+          try {
+            const res = await supabaseClient.from('global_messages').insert([bodyObj]).select();
+            if (!res.error) {
+              return (Array.isArray(res.data) && res.data[0]) ? res.data[0] : { _insertedWithoutId: true };
+            }
+          } catch (e) {}
+        }
+        return null;
+      };
+
+      // Use cached schema builder immediately once discovered (single fast request)
+      if (typeof cachedWorkingInsertBuilder === 'function') {
+        const fastBody = cachedWorkingInsertBuilder(cleanUser, cleanRole, displayName, content);
+        const fastRes = await tryInsertSinglePayload(fastBody);
+        if (fastRes) return fastRes;
+        cachedWorkingInsertBuilder = null;
+      }
+
+      const candidateBuilders = [];
+      if (Array.isArray(detectedGlobalMsgColumns) && detectedGlobalMsgColumns.length > 0) {
+        const cols = new Set(detectedGlobalMsgColumns);
+        candidateBuilders.push((u, r, d, c) => {
+          const obj = {};
+          if (cols.has('sender_username')) obj.sender_username = u;
+          if (cols.has('username')) obj.username = u;
+          if (cols.has('username_lower')) obj.username_lower = u;
+          if (cols.has('sender')) obj.sender = u;
+          if (cols.has('author')) obj.author = u;
+          if (cols.has('sender_role')) obj.sender_role = r;
+          if (cols.has('role')) obj.role = r;
+          if (cols.has('display_name')) obj.display_name = d;
+          if (cols.has('sender_display_name')) obj.sender_display_name = d;
+          if (cols.has('content')) obj.content = c;
+          if (cols.has('message')) obj.message = c;
+          if (cols.has('text')) obj.text = c;
+          return Object.keys(obj).length >= 2 ? obj : { sender_username: u, content: c };
+        });
+      }
+
+      candidateBuilders.push(
+        (u, r, _d, c) => ({ sender_username: u, sender_role: r, content: c }),
+        (u, _r, _d, c) => ({ sender_username: u, content: c }),
+        (u, r, _d, c) => ({ username: u, role: r, content: c }),
+        (u, _r, _d, c) => ({ username: u, content: c }),
+        (u, _r, _d, c) => ({ sender_username: u, message: c }),
+        (u, _r, _d, c) => ({ username: u, message: c }),
+        (u, _r, _d, c) => ({ username: u, text: c }),
+        (u, _r, _d, c) => ({ sender_username: u, text: c })
+      );
+
+      for (const builder of candidateBuilders) {
+        const bodyObj = builder(cleanUser, cleanRole, displayName, content);
+        const inserted = await tryInsertSinglePayload(bodyObj);
+        if (inserted) {
+          cachedWorkingInsertBuilder = builder;
+          return inserted;
+        }
       }
       return null;
     }
@@ -1559,7 +1532,7 @@
         if (perm === 'granted') {
           showToast('Device notifications enabled! You will get alerts when @mentioned.', 'success');
           new Notification('Eclipse Chat', {
-            body: 'Device notifications are now active for @mentions and DMs!',
+            body: 'Device notifications are now active for @mentions, rank pings, and DMs!',
             icon: 'favicon.ico'
           });
         } else if (showFeedback) {
@@ -1685,6 +1658,35 @@
       return !!(st.is_vip || isAnyStaffUser(u));
     }
 
+    function doesMessageTagCurrentUser(text) {
+      if (!currentUser || !text) return { matched: false, label: '' };
+      const me = currentUser.username_lower;
+      const myRank = getUserRankName(me);
+
+      if (new RegExp(`(^|\\s)@${me}\\b`, 'i').test(text)) {
+        return { matched: true, label: 'tagged you' };
+      }
+      if (/(^|\s)@(everybody|everyone)\b/i.test(text)) {
+        return { matched: true, label: 'tagged @everybody' };
+      }
+      if (myRank === 'Mod' && /(^|\s)@mods?\b/i.test(text)) {
+        return { matched: true, label: 'tagged @mods' };
+      }
+      if (myRank === 'Admin' && /(^|\s)@admins?\b/i.test(text)) {
+        return { matched: true, label: 'tagged @admins' };
+      }
+      if (myRank === 'Head Mod' && /(^|\s)@headmods?\b/i.test(text)) {
+        return { matched: true, label: 'tagged @headmods' };
+      }
+      if (myRank === 'Member' && /(^|\s)@members?\b/i.test(text)) {
+        return { matched: true, label: 'tagged @members' };
+      }
+      if (myRank === 'VIP' && /(^|\s)@vips?\b/i.test(text)) {
+        return { matched: true, label: 'tagged @vips' };
+      }
+      return { matched: false, label: '' };
+    }
+
     function getRankBadgeHtml(userOrName) {
       const rank = getUserRankName(userOrName);
       const styles = {
@@ -1729,9 +1731,9 @@
       const u = normalizeUserHandle(username);
       if (!isVipUser(u)) return '';
       const prof = getProfileCustomization(u);
-      const b = prof.chatBubble || 'default';
-      if (!b || b === 'default') return '';
-      return `chat-bubble-${b}`;
+      const allowed = new Set(['nebula', 'cyber', 'gold', 'crimson', 'emerald', 'aurora']);
+      if (!prof.chatBubble || !allowed.has(prof.chatBubble)) return '';
+      return `chat-bubble-${prof.chatBubble}`;
     }
 
     function getChatTextStyleInfo(username) {
@@ -1793,7 +1795,7 @@
     }
 
     // =========================================================================
-    // AUTHENTICATION (LOGIN, SIGNUP, PERMANENT AUTO-LOGIN, LOGOUT)
+    // AUTHENTICATION
     // =========================================================================
     function switchAuthTab(tab) {
       const isLogin = tab === 'login';
@@ -1894,34 +1896,6 @@
       cmdsBtn.classList.toggle('flex', isStaff);
     }
 
-    function startRealtimeSyncLoops() {
-      if (realtimeSyncTimer) {
-        clearInterval(realtimeSyncTimer);
-        realtimeSyncTimer = null;
-      }
-      let tick = 0;
-      realtimeSyncTimer = setInterval(async () => {
-        if (!currentUser) return;
-        tick += 1;
-        const me = currentUser.username_lower;
-        const st = getUserStats(me);
-        st.last_seen = Date.now();
-        updateOnlineCountersUI();
-
-        await loadGlobalMessagesFromDB();
-
-        if (tick % 6 === 0) {
-          await loadAllUsersDirectory();
-          await loadPlayerStatsFromDB();
-        }
-        if (tick % 16 === 0 && supabaseClient) {
-          try {
-            await supabaseClient.from('users').update({ last_seen: new Date().toISOString() }).eq('username_lower', me);
-          } catch (e) {}
-        }
-      }, 2500);
-    }
-
     function openApp(userObj) {
       currentUser = {
         username: userObj.username || userObj.username_lower,
@@ -1930,8 +1904,6 @@
       };
       savePersistentSession(currentUser);
 
-      // Ensure stale local lockdown flags do not block speaking unless active in live stream
-      socialState.lockdown = false;
       const st = getUserStats(currentUser.username_lower);
       st.last_seen = Date.now();
       persistSocialStateLocal();
@@ -1949,7 +1921,7 @@
       loadAllUsersDirectory();
       loadPlayerStatsFromDB();
       loadDailyModVotesFromDB();
-      loadGlobalMessagesFromDB();
+      loadGlobalMessagesFromDB(false);
       startRealtimeSyncLoops();
     }
 
@@ -2006,7 +1978,7 @@
     }
 
     // =========================================================================
-    // SUPABASE HYDRATION (USERS, PFPs, POSTS, POLLS, DAILY MOD VOTES, MESSAGES)
+    // SUPABASE HYDRATION & LIVE SYNC
     // =========================================================================
     async function loadAllUsersDirectory() {
       const merged = new Map();
@@ -2024,7 +1996,6 @@
               const k = normalizeUserHandle(u.username_lower || u.username);
               if (!k || socialState.deletedAccounts[k]) return;
               merged.set(k, u);
-              // Hydrate PFP, banner, bio, display_name from DB if stored on users row
               const prof = getProfileCustomization(k);
               if (u.avatar_url || u.pfp_url) prof.avatarUrl = prof.avatarUrl || u.avatar_url || u.pfp_url;
               if (u.profile_bg_url || u.banner_url) prof.bannerUrl = prof.bannerUrl || u.profile_bg_url || u.banner_url;
@@ -2057,6 +2028,8 @@
       try {
         const { data } = await supabaseClient.from('user_points').select('*').limit(300);
         if (Array.isArray(data)) {
+          if (!socialState.rankUpdatedAt) socialState.rankUpdatedAt = {};
+          const repairQueue = [];
           data.forEach(row => {
             const u = normalizeUserHandle(row.username_lower);
             if (!u) return;
@@ -2064,8 +2037,20 @@
             st.points = Number(row.points || 0);
             st.coins = Number(row.coins || 0);
             st.gems = Number(row.gems || 0);
-            if (row.rank && !CREATOR_ACCOUNTS.includes(u)) st.rank = row.rank;
-            if (typeof row.is_vip === 'boolean') st.is_vip = row.is_vip || CREATOR_ACCOUNTS.includes(u);
+            if (row.rank && !CREATOR_ACCOUNTS.includes(u)) {
+              const dbRank = String(row.rank);
+              const currentRank = String(st.rank || 'Member');
+              const hasNewerRankAssignment = Number(socialState.rankUpdatedAt[u] || 0) > 0;
+              if (dbRank === 'Member' && currentRank !== 'Member' && hasNewerRankAssignment) {
+                repairQueue.push(u);
+              } else {
+                st.rank = dbRank;
+              }
+            }
+            if (typeof row.is_vip === 'boolean') {
+              st.is_vip = row.is_vip || st.is_vip || CREATOR_ACCOUNTS.includes(u);
+            }
+            if (row.temp_mod_until) st.temp_mod_until = row.temp_mod_until;
             if (row.pfp_ring || row.text_color || row.chat_font || row.chat_anim || row.chat_bubble) {
               const prof = getProfileCustomization(u);
               if (row.pfp_ring) prof.pfpRing = row.pfp_ring;
@@ -2081,6 +2066,9 @@
           updatePointsHeaderBadge();
           if (activeMainTab === 'global') renderGlobalMessages();
           if (activeMainTab === 'online') renderOnlineTab();
+          for (const uToRepair of repairQueue) {
+            await syncPlayerStatsToDB(uToRepair);
+          }
         }
       } catch (e) {}
     }
@@ -2107,23 +2095,58 @@
       if (!u || !supabaseClient) return;
       const st = getUserStats(u);
       const prof = getProfileCustomization(u);
-      try {
-        await supabaseClient.from('user_points').upsert([{
-          username_lower: u,
-          points: Number(st.points || 0),
-          coins: Number(st.coins || 0),
-          gems: Number(st.gems || 0),
-          rank: getUserRankName(u),
-          is_vip: isVipUser(u),
-          temp_mod_until: st.temp_mod_until || null,
-          text_color: prof.chatColor || '#ffffff',
-          chat_font: prof.chatFont || 'sans',
-          chat_anim: prof.chatAnim || 'none',
-          chat_bubble: prof.chatBubble || 'default',
-          pfp_ring: prof.pfpRing || 'none',
-          updated_at: new Date().toISOString()
-        }], { onConflict: 'username_lower' });
-      } catch (e) {}
+      const effectiveRank = getUserRankName(u);
+      const effectiveVip = isVipUser(u);
+
+      const fullPayload = {
+        username_lower: u,
+        points: Number(st.points || 0),
+        coins: Number(st.coins || 0),
+        gems: Number(st.gems || 0),
+        rank: effectiveRank,
+        is_vip: effectiveVip,
+        temp_mod_until: st.temp_mod_until || null,
+        text_color: prof.chatColor || '#ffffff',
+        chat_font: prof.chatFont || 'sans',
+        chat_anim: prof.chatAnim || 'none',
+        chat_bubble: prof.chatBubble || 'default',
+        pfp_ring: prof.pfpRing || 'none',
+        updated_at: new Date().toISOString()
+      };
+
+      const standardPayload = {
+        username_lower: u,
+        points: Number(st.points || 0),
+        coins: Number(st.coins || 0),
+        gems: Number(st.gems || 0),
+        rank: effectiveRank,
+        is_vip: effectiveVip,
+        temp_mod_until: st.temp_mod_until || null,
+        text_color: prof.chatColor || '#ffffff',
+        chat_font: prof.chatFont || 'sans',
+        chat_anim: prof.chatAnim || 'none',
+        pfp_ring: prof.pfpRing || 'none',
+        updated_at: new Date().toISOString()
+      };
+
+      const minimalPayload = {
+        username_lower: u,
+        points: Number(st.points || 0),
+        coins: Number(st.coins || 0),
+        gems: Number(st.gems || 0),
+        rank: effectiveRank,
+        is_vip: effectiveVip,
+        updated_at: new Date().toISOString()
+      };
+
+      for (const payload of [fullPayload, standardPayload, minimalPayload]) {
+        try {
+          const { error } = await supabaseClient
+            .from('user_points')
+            .upsert([payload], { onConflict: 'username_lower' });
+          if (!error) return;
+        } catch (e) {}
+      }
     }
 
     async function broadcastSocialEvent(type, payload = {}) {
@@ -2165,10 +2188,15 @@
         case 'RANK_UPDATE':
           if (evt.target && evt.rank) {
             const t = normalizeUserHandle(evt.target);
-            const st = getUserStats(t);
-            st.rank = evt.rank;
-            if (evt.rank === 'VIP' || evt.rank === 'Admin') st.is_vip = true;
-            if (currentUser && currentUser.username_lower === t) updateStaffComposerVisibility();
+            const evtTs = Number(evt.createdAt || Date.now());
+            if (!socialState.rankUpdatedAt) socialState.rankUpdatedAt = {};
+            if (evtTs >= Number(socialState.rankUpdatedAt[t] || 0)) {
+              socialState.rankUpdatedAt[t] = evtTs;
+              const st = getUserStats(t);
+              st.rank = evt.rank;
+              if (evt.rank === 'VIP' || evt.rank === 'Admin') st.is_vip = true;
+              if (currentUser && currentUser.username_lower === t) updateStaffComposerVisibility();
+            }
           }
           break;
         case 'CURRENCY_UPDATE':
@@ -2212,8 +2240,10 @@
           if (evt.target) socialState.timeouts[normalizeUserHandle(evt.target)] = Date.now() + 60000;
           break;
         case 'LOCKDOWN':
-          socialState.lockdown = Boolean(evt.enabled);
-          document.getElementById('globalLockdownPill')?.classList.toggle('hidden', !socialState.lockdown);
+          if (isLocalOrigin || (evt.createdAt && (Date.now() - Number(evt.createdAt)) < 120000)) {
+            socialState.lockdown = Boolean(evt.enabled);
+            document.getElementById('globalLockdownPill')?.classList.toggle('hidden', !socialState.lockdown);
+          }
           break;
         case 'TROLL_TRIGGER':
           if (evt.trollId) {
@@ -2221,7 +2251,6 @@
             if (processedTrollIds.has(String(evtId))) break;
             markTrollEventProcessed(evtId);
 
-            // Never replay historical trolls from database history upon login or sync
             const evtAgeMs = Date.now() - Number(evt.createdAt || 0);
             if (!isLocalOrigin && (!evt.createdAt || evtAgeMs > 20000)) {
               break;
@@ -2235,7 +2264,6 @@
                 triggerVisualTrollEffect(evt.trollId, evt.from || 'someone');
               }
             } else if (me && from !== me) {
-              // Untargeted troll affects Global Chat (other users), never self-trolls sender
               triggerVisualTrollEffect(evt.trollId, evt.from || 'someone');
             }
           }
@@ -2302,6 +2330,14 @@
             }
           }
           break;
+        case 'POST_COMMENT_DELETE':
+          if (evt.postId && evt.commentId) {
+            const p = socialState.posts.find(x => x.id === evt.postId);
+            if (p && Array.isArray(p.comments)) {
+              p.comments = p.comments.filter(c => c.id !== evt.commentId);
+            }
+          }
+          break;
         case 'POLL_CREATE':
           if (evt.poll && !socialState.polls.some(p => p.id === evt.poll.id)) {
             socialState.polls.unshift(evt.poll);
@@ -2350,7 +2386,58 @@
     }
 
     let lastSeenGlobalMsgId = null;
-    async function fetchGlobalMessageRowsFromSupabase(limitCount = 1000) {
+    async function fetchGlobalMessageRowsFromSupabase(incrementalOnly = false) {
+      if (incrementalOnly) {
+        if (highestSeenRowId !== null) {
+          if (supabaseClient) {
+            try {
+              const rIncId = await supabaseClient
+                .from('global_messages')
+                .select('*')
+                .gt('id', highestSeenRowId)
+                .order('id', { ascending: true })
+                .limit(100);
+              if (!rIncId.error && Array.isArray(rIncId.data)) return rIncId.data;
+            } catch (e) {}
+          }
+          try {
+            const resp = await fetch(`${SUPABASE_URL}/rest/v1/global_messages?select=*&id=gt.${encodeURIComponent(highestSeenRowId)}&order=id.asc&limit=100`, {
+              method: 'GET',
+              cache: 'no-store',
+              headers: getSupabaseRestHeaders('return=representation')
+            });
+            if (resp.ok) {
+              const rows = await resp.json();
+              if (Array.isArray(rows)) return rows;
+            }
+          } catch (e) {}
+        } else if (latestSeenCreatedAt) {
+          if (supabaseClient) {
+            try {
+              const rIncTs = await supabaseClient
+                .from('global_messages')
+                .select('*')
+                .gt('created_at', latestSeenCreatedAt)
+                .order('created_at', { ascending: true })
+                .limit(100);
+              if (!rIncTs.error && Array.isArray(rIncTs.data)) return rIncTs.data;
+            } catch (e) {}
+          }
+          try {
+            const resp = await fetch(`${SUPABASE_URL}/rest/v1/global_messages?select=*&created_at=gt.${encodeURIComponent(latestSeenCreatedAt)}&order=created_at.asc&limit=100`, {
+              method: 'GET',
+              cache: 'no-store',
+              headers: getSupabaseRestHeaders('return=representation')
+            });
+            if (resp.ok) {
+              const rows = await resp.json();
+              if (Array.isArray(rows)) return rows;
+            }
+          } catch (e) {}
+        }
+      }
+
+      const limitCount = 250;
       const orderQueries = [
         `select=*&order=created_at.desc.nullslast&limit=${limitCount}`,
         `select=*&order=id.desc.nullslast&limit=${limitCount}`
@@ -2363,25 +2450,7 @@
             .select('*')
             .order('created_at', { ascending: false, nullsFirst: false })
             .limit(limitCount);
-          if (!r1.error && Array.isArray(r1.data)) {
-            if (r1.data.length === limitCount) {
-              const nonChatCount = r1.data.filter(row => {
-                const c = String(row.content ?? row.message ?? row.text ?? '');
-                return c.startsWith(SOCIAL_EVENT_PREFIX) || c.startsWith(DM_EVENT_PREFIX) || c.startsWith('{"__eclipse_poll"');
-              }).length;
-              if (nonChatCount > limitCount - 200) {
-                const r1Page2 = await supabaseClient
-                  .from('global_messages')
-                  .select('*')
-                  .order('created_at', { ascending: false, nullsFirst: false })
-                  .range(limitCount, limitCount * 2 - 1);
-                if (!r1Page2.error && Array.isArray(r1Page2.data)) {
-                  return r1.data.concat(r1Page2.data);
-                }
-              }
-            }
-            return r1.data;
-          }
+          if (!r1.error && Array.isArray(r1.data)) return r1.data;
         } catch (e) {}
         try {
           const r2 = await supabaseClient
@@ -2409,14 +2478,21 @@
       return null;
     }
 
-    async function loadGlobalMessagesFromDB() {
+    async function loadGlobalMessagesFromDB(incrementalOnly = false) {
       if (globalSyncInFlight) return;
       globalSyncInFlight = true;
       const syncStartedAt = Date.now();
+      const canUseIncremental = incrementalOnly && (highestSeenRowId !== null || latestSeenCreatedAt !== null);
       try {
-        const data = await fetchGlobalMessageRowsFromSupabase(1000);
+        const data = await fetchGlobalMessageRowsFromSupabase(canUseIncremental);
         if (!Array.isArray(data)) {
           renderGlobalMessages();
+          return;
+        }
+        if (!canUseIncremental) {
+          lastFullReconcileAt = Date.now();
+        }
+        if (canUseIncremental && data.length === 0) {
           return;
         }
         if (data.length > 0 && typeof data[0] === 'object' && data[0] !== null) {
@@ -2429,6 +2505,15 @@
             const k = String(row.id);
             if (seenRowIds.has(k)) return;
             seenRowIds.add(k);
+            const numId = Number(row.id);
+            if (!isNaN(numId) && (highestSeenRowId === null || numId > highestSeenRowId)) {
+              highestSeenRowId = numId;
+            }
+          }
+          if (row && row.created_at) {
+            if (!latestSeenCreatedAt || String(row.created_at) > String(latestSeenCreatedAt)) {
+              latestSeenCreatedAt = String(row.created_at);
+            }
           }
           uniqueRows.push(row);
         });
@@ -2488,7 +2573,19 @@
           }
         });
 
-        const capped500 = visibleChat.slice(-500);
+        const baseWindow = canUseIncremental
+          ? globalMessagesCache.concat(visibleChat)
+          : visibleChat;
+        const dedupedWindow = [];
+        const seenChatIds = new Set();
+        baseWindow.forEach(m => {
+          const idKey = String(m.id);
+          if (deletedGlobalMsgIds.has(idKey)) return;
+          if (seenChatIds.has(idKey)) return;
+          seenChatIds.add(idKey);
+          dedupedWindow.push(m);
+        });
+        const capped500 = dedupedWindow.slice(-500);
 
         if (capped500.length > 0 && currentUser) {
           const me = currentUser.username_lower;
@@ -2509,7 +2606,6 @@
           lastSeenGlobalMsgId = capped500[capped500.length - 1].id;
         }
 
-        // Preserve any local or recently-seen messages not yet returned by a lagging read so messages never flicker
         const dbIds = new Set(capped500.map(m => String(m.id)));
         const recentDbCounts = new Map();
         capped500.slice(-120).forEach(dbm => {
@@ -2542,6 +2638,7 @@
           persistGlobalMessagesLocal();
         }
         persistSocialStateLocal();
+        updateStaffComposerVisibility();
         if (activeMainTab === 'global') renderGlobalMessages();
         if (activeMainTab === 'feed') renderFeedTab();
         if (activeMainTab === 'polls') renderPollsTab();
@@ -2559,8 +2656,8 @@
     function checkMessageRateLimit() {
       if (isAdminUser(currentUser)) return true;
       const now = Date.now();
-      recentSentMessageTimestamps = recentSentMessageTimestamps.filter(ts => (now - ts) < 8000 && ts <= now);
-      if (recentSentMessageTimestamps.length >= 5) {
+      recentSentMessageTimestamps = recentSentMessageTimestamps.filter(ts => (now - ts) < 10000);
+      if (recentSentMessageTimestamps.length >= 3) {
         document.getElementById('rateLimitPopup').classList.remove('hidden');
         return false;
       }
@@ -2568,36 +2665,6 @@
       return true;
     }
     function closeRateLimitPopup() { document.getElementById('rateLimitPopup').classList.add('hidden'); }
-
-    function getMyRankMentionAliases() {
-      if (!currentUser) return [];
-      const rank = getUserRankName(currentUser);
-      if (rank === 'Admin') return ['admins', 'admin'];
-      if (rank === 'Head Mod') return ['headmods', 'headmod', 'head_mods', 'head_mod'];
-      if (rank === 'Mod') return ['mods', 'mod'];
-      if (rank === 'VIP') return ['vips', 'vip'];
-      return ['members', 'member'];
-    }
-
-    function doesMessageTagCurrentUser(text) {
-      if (!currentUser || !text) return { matched: false, label: '' };
-      const me = currentUser.username_lower;
-      const str = String(text);
-
-      if (new RegExp(`(^|\\s)@${me}\\b`, 'i').test(str)) {
-        return { matched: true, label: 'tagged you' };
-      }
-      if (/(^|\s)@everybody\b/i.test(str)) {
-        return { matched: true, label: 'tagged @everybody' };
-      }
-      const rankAliases = getMyRankMentionAliases();
-      for (const alias of rankAliases) {
-        if (new RegExp(`(^|\\s)@${alias}\\b`, 'i').test(str)) {
-          return { matched: true, label: `tagged @${alias}` };
-        }
-      }
-      return { matched: false, label: '' };
-    }
 
     function applyChatTrollFilters(text) {
       let out = text;
@@ -2616,12 +2683,8 @@
     }
 
     async function sendGlobalMessage(e) {
-      if (e && e.preventDefault) e.preventDefault();
-      if (!currentUser) {
-        const recovered = loadPersistentSession();
-        if (recovered && recovered.username_lower) currentUser = recovered;
-        else return;
-      }
+      e.preventDefault();
+      if (!currentUser) return;
       const input = document.getElementById('globalChatInput');
       let rawText = input ? input.value.trim() : '';
       if (!rawText) return;
@@ -2670,54 +2733,63 @@
             if (retryRow.id) newMsg.id = retryRow.id;
             if (retryRow.created_at) newMsg.created_at = retryRow.created_at;
             persistGlobalMessagesLocal();
-            loadGlobalMessagesFromDB();
+            if (liveBroadcastChannel) { try { liveBroadcastChannel.postMessage({ type: 'new_msg' }); } catch (e) {} }
+            loadGlobalMessagesFromDB(true);
           } else {
             showToast('Message saved locally — server sync failed.', 'error');
           }
-        }, 1200);
+        }, 600);
       } else {
         if (savedRow.id) newMsg.id = savedRow.id;
         if (savedRow.created_at) newMsg.created_at = savedRow.created_at;
         persistGlobalMessagesLocal();
-        setTimeout(() => { loadGlobalMessagesFromDB(); }, 500);
+        if (liveBroadcastChannel) { try { liveBroadcastChannel.postMessage({ type: 'new_msg' }); } catch (e) {} }
+        loadGlobalMessagesFromDB(true);
       }
-    }
-
-    function renderChatContentHtml(content, chatStyle, isCommandBubble) {
-      const str = String(content || '');
-      if (str.startsWith('__img:')) {
-        const imgSrc = str.slice(6);
-        return `<img src="${escapeHTML(imgSrc)}" alt="Shared image" onclick="openImageLightbox('${escapeHTML(imgSrc)}')" class="max-h-60 rounded-xl object-contain cursor-zoom-in" />`;
-      }
-      return `<span class="${chatStyle.animClass}" style="font-family:${chatStyle.fontCss};color:${isCommandBubble ? '#fef3c7' : escapeHTML(chatStyle.color)};">${formatChatMessageWithMentions(str)}</span>`;
     }
 
     function formatChatMessageWithMentions(text) {
       const escaped = escapeHTML(text);
       const me = currentUser ? currentUser.username_lower : '';
-      const rankAliases = getMyRankMentionAliases();
       return escaped.replace(/(^|\s)(@[a-z0-9_]+)/gi, (full, pre, tag) => {
-        const tagName = tag.slice(1).toLowerCase();
-        const isDirectHighlight = (me && tagName === me) || tagName === 'everybody' || rankAliases.includes(tagName);
-        const badgeCls = isDirectHighlight
+        const tagLower = tag.toLowerCase();
+        const isHighlighted = (me && tagLower === `@${me}`)
+          || tagLower === '@everybody'
+          || tagLower === '@everyone'
+          || tagLower === '@mods'
+          || tagLower === '@mod'
+          || tagLower === '@admins'
+          || tagLower === '@admin'
+          || tagLower === '@headmods'
+          || tagLower === '@headmod'
+          || tagLower === '@members'
+          || tagLower === '@member'
+          || tagLower === '@vips'
+          || tagLower === '@vip';
+        const badgeCls = isHighlighted
           ? 'px-1.5 py-0.5 rounded bg-amber-400/30 border border-amber-300 text-amber-200 font-extrabold'
           : 'px-1 py-0.2 rounded bg-indigo-400/20 text-indigo-200 font-bold';
         return `${pre}<span class="${badgeCls}">${tag}</span>`;
       });
     }
 
+    function renderChatContentHtml(content, chatStyle, isCommandBubble) {
+      if (String(content || '').startsWith('__img:')) {
+        const imgUrl = content.slice(6);
+        return `<img src="${escapeHTML(imgUrl)}" alt="Uploaded image" onclick="openImageLightbox('${escapeHTML(imgUrl)}')" class="max-h-60 max-w-full rounded-xl object-contain cursor-zoom-in" />`;
+      }
+      const textColor = isCommandBubble ? '#fef3c7' : escapeHTML(chatStyle.color);
+      return `<span class="${chatStyle.animClass}" style="font-family:${chatStyle.fontCss};color:${textColor};">${formatChatMessageWithMentions(content)}</span>`;
+    }
+
     async function deleteGlobalMessage(msgId) {
       if (!currentUser) return;
-      const targetId = String(msgId);
-      deletedGlobalMsgIds.add(targetId);
-      globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== targetId);
+      deletedGlobalMsgIds.add(String(msgId));
+      globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== String(msgId));
       persistGlobalMessagesLocal();
       renderGlobalMessages();
-
-      if (supabaseClient && !targetId.startsWith('local_') && !targetId.startsWith('row_')) {
-        try {
-          await supabaseClient.from('global_messages').delete().eq('id', msgId);
-        } catch (e) {}
+      if (supabaseClient && !String(msgId).startsWith('local_')) {
+        try { await supabaseClient.from('global_messages').delete().eq('id', msgId); } catch (e) {}
       }
     }
 
@@ -2747,7 +2819,7 @@
         const isCommandBubble = content.startsWith('?');
         const timeStr = formatExactTimestamp(m.created_at);
         const chatStyle = getChatTextStyleInfo(sender);
-        const customBubbleClass = isCommandBubble ? '' : getChatBubbleClass(sender);
+        const customBubbleClass = !isCommandBubble ? getChatBubbleClass(sender) : '';
         const canDelete = isMine || canModerate;
         const deleteBtn = canDelete
           ? `<button type="button" onclick="deleteGlobalMessage('${escapeHTML(String(m.id))}')" class="text-slate-400 hover:text-rose-400 text-[11px] px-1" title="Delete message"><i class="fa-solid fa-trash-can"></i></button>`
@@ -2808,300 +2880,88 @@
       }
     }
 
-    async function saveProfileCustomization(e) {
-      e.preventDefault();
-      if (!currentUser) return;
-      const u = currentUser.username_lower;
-      const prof = getProfileCustomization(u);
-      prof.displayName = document.getElementById('editDisplayNameInput')?.value.trim() || u;
-      prof.bio = document.getElementById('editBioInput')?.value.trim() || '';
-      prof.nameFont = document.getElementById('editNameFontSelect')?.value || 'sans';
-      prof.nameColor = document.getElementById('editNameColorInput')?.value || '#ffffff';
-      prof.nameAnim = document.getElementById('editNameAnimSelect')?.value || 'none';
-      prof.chatFont = document.getElementById('editChatFontSelect')?.value || 'sans';
-      prof.chatColor = document.getElementById('editChatColorInput')?.value || '#ffffff';
-      prof.chatAnim = document.getElementById('editChatAnimSelect')?.value || 'none';
-      const chosenBubble = document.getElementById('editChatBubbleSelect')?.value || 'default';
-      if (chosenBubble !== 'default' && !isVipUser(u)) {
-        prof.chatBubble = 'default';
-        showToast('Custom text bubbles require VIP! Unlock VIP in the Shop.', 'error');
-      } else {
-        prof.chatBubble = chosenBubble;
+    function startRealtimeSyncLoops() {
+      if (realtimeSyncTimer) {
+        clearInterval(realtimeSyncTimer);
+        realtimeSyncTimer = null;
       }
-      prof.pfpRing = document.getElementById('editPfpRingSelect')?.value || 'none';
-      if (pendingAvatarDataUrl) prof.avatarUrl = pendingAvatarDataUrl;
 
-      await broadcastSocialEvent('PROFILE_UPDATE', { username_lower: u, profile: prof });
-      await syncPlayerStatsToDB(u);
-      if (supabaseClient) {
+      if ('BroadcastChannel' in window && !liveBroadcastChannel) {
         try {
-          await supabaseClient.from('users').update({
-            display_name: prof.displayName,
-            bio: prof.bio,
-            avatar_url: prof.avatarUrl || null,
-            profile_bg_url: prof.bannerUrl || null
-          }).eq('username_lower', u);
-        } catch (err) {}
-      }
-      closeEditProfileModal();
-      if (activeMainTab === 'global') renderGlobalMessages();
-      renderProfileTab();
-      showToast('Profile saved!', 'success');
-    }
-
-    // =========================================================================
-    // SINGLE-SCREEN SHOP (VIP AT TOP + EXPANDED CHAT & SCREEN TROLLS BELOW)
-    // =========================================================================
-    const TROLL_CATALOG = [
-      { id: 'flip_screen', name: 'Flip Screen 180°', cost: 40, icon: 'fa-rotate', desc: 'Turns target screen upside down for 12s.' },
-      { id: 'mirror_vision', name: 'Mirror Vision', cost: 35, icon: 'fa-arrows-left-right', desc: 'Horizontally mirrors target UI for 12s.' },
-      { id: 'earthquake', name: 'Earthquake Mode', cost: 45, icon: 'fa-house-crack', desc: 'Violently shakes target screen for 10s.' },
-      { id: 'disco_party', name: 'Disco Strobe', cost: 30, icon: 'fa-palette', desc: 'Flashes rainbow disco overlay for 12s.' },
-      { id: 'ant_mode', name: 'Ant Mode (Tiny UI)', cost: 50, icon: 'fa-minimize', desc: 'Shrinks target screen to 52% scale for 12s.' },
-      { id: 'deep_fry', name: 'Deep Fry Screen', cost: 40, icon: 'fa-fire', desc: 'Maxes out contrast & saturation for 12s.' },
-      { id: 'uwu_curse', name: 'UwU Chat Curse', cost: 35, icon: 'fa-cat', desc: 'Turns target chat messages into UwU speak for 30s.' },
-      { id: 'backwards_text', name: 'Backwards Text', cost: 35, icon: 'fa-backward', desc: 'Reverses everything target types in chat for 30s.' },
-      { id: 'fake_admin_ping', name: 'Fake Mask Alert', cost: 45, icon: 'fa-mask', desc: 'Sends a dramatic prank mask banner.' },
-      { id: 'confetti_boom', name: 'Emoji Chaos Storm', cost: 30, icon: 'fa-wand-magic-sparkles', desc: 'Spawns 35 bouncing emojis across the screen.' }
-    ];
-
-    function updatePointsHeaderBadge() {
-      if (!currentUser) return;
-      const st = getUserStats(currentUser.username_lower);
-      const pts = Number(st.points || 0);
-      const coins = Number(st.coins || 0);
-      const gems = Number(st.gems || 0);
-      const sPts = document.getElementById('shopPointsBalance');
-      const sCoins = document.getElementById('shopCoinsBalance');
-      const sGems = document.getElementById('shopGemsBalance');
-      if (sPts) sPts.innerText = isAdminUser(currentUser) ? '∞' : String(pts);
-      if (sCoins) sCoins.innerText = String(coins);
-      if (sGems) sGems.innerText = String(gems);
-    }
-
-    function renderShopTab() {
-      updatePointsHeaderBadge();
-      const isVip = isVipUser(currentUser);
-      document.getElementById('shopVipRateBadge')?.classList.toggle('hidden', !isVip);
-      const vipBtn = document.getElementById('buyVipShopBtn');
-      if (vipBtn) {
-        if (isVip) {
-          vipBtn.innerText = 'VIP Active ✓';
-          vipBtn.disabled = true;
-          vipBtn.className = 'px-5 py-3 rounded-2xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-extrabold text-xs shrink-0 cursor-default';
-        } else {
-          vipBtn.innerText = 'Unlock VIP (500 Pts)';
-          vipBtn.disabled = false;
-          vipBtn.className = 'px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs shrink-0 shadow-lg';
-        }
-      }
-
-      const grid = document.getElementById('trollActionsGrid');
-      if (grid) {
-        grid.innerHTML = TROLL_CATALOG.map(t => `
-          <div class="glass-card rounded-3xl p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-white flex items-center gap-2"><i class="fa-solid ${t.icon} text-amber-400"></i> ${escapeHTML(t.name)}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 font-mono text-[11px] font-extrabold">${t.cost} pts</span>
-              </div>
-              <p class="text-xs text-slate-400">${escapeHTML(t.desc)}</p>
-            </div>
-            <button type="button" onclick="activateShopTroll('${t.id}')" class="w-full py-2.5 rounded-xl bg-eclipse-600 hover:bg-eclipse-500 text-white font-extrabold text-xs shadow-lg shadow-indigo-600/20">
-              Launch Troll (${t.cost} pts)
-            </button>
-          </div>
-        `).join('');
-      }
-    }
-
-    async function purchaseVipMembership() {
-      if (!currentUser) return;
-      const u = currentUser.username_lower;
-      const st = getUserStats(u);
-      if (isVipUser(u)) return;
-      if ((st.points || 0) < 500) { showToast('You need 500 Points to unlock VIP!', 'error'); return; }
-      st.points -= 500;
-      st.is_vip = true;
-      if (st.rank === 'Member') st.rank = 'VIP';
-      await broadcastSocialEvent('CURRENCY_UPDATE', { target: u, points: st.points, is_vip: true });
-      await broadcastSocialEvent('RANK_UPDATE', { target: u, rank: st.rank });
-      await syncPlayerStatsToDB(u);
-      renderShopTab();
-      showToast('VIP Membership Unlocked!', 'success');
-    }
-
-    async function activateShopTroll(trollId) {
-      if (!currentUser) return;
-      const troll = TROLL_CATALOG.find(t => t.id === trollId);
-      if (!troll) return;
-      const u = currentUser.username_lower;
-      const st = getUserStats(u);
-      if ((st.points || 0) < troll.cost && !isAdminUser(u)) {
-        showToast(`Need ${troll.cost} Points for ${troll.name}!`, 'error');
-        return;
-      }
-      if (!isAdminUser(u)) {
-        st.points -= troll.cost;
-        await broadcastSocialEvent('CURRENCY_UPDATE', { target: u, points: st.points });
-        await syncPlayerStatsToDB(u);
-      }
-      const target = normalizeUserHandle(document.getElementById('trollTargetUserInput')?.value || '');
-      await broadcastSocialEvent('TROLL_TRIGGER', { trollId, from: u, target });
-      renderShopTab();
-      showToast(`Launched ${troll.name}!`, 'success');
-    }
-
-    function triggerVisualTrollEffect(trollId, fromUser) {
-      const app = document.getElementById('mainApp');
-      if (!app) return;
-      if (trollId === 'flip_screen') {
-        app.classList.add('troll-flip-screen');
-        setTimeout(() => app.classList.remove('troll-flip-screen'), 12000);
-      } else if (trollId === 'mirror_vision') {
-        app.classList.add('troll-mirror-vision');
-        setTimeout(() => app.classList.remove('troll-mirror-vision'), 12000);
-      } else if (trollId === 'earthquake') {
-        app.classList.add('troll-earthquake');
-        setTimeout(() => app.classList.remove('troll-earthquake'), 10000);
-      } else if (trollId === 'disco_party') {
-        app.classList.add('troll-disco-mode');
-        setTimeout(() => app.classList.remove('troll-disco-mode'), 12000);
-      } else if (trollId === 'ant_mode') {
-        app.classList.add('troll-ant-mode');
-        setTimeout(() => app.classList.remove('troll-ant-mode'), 12000);
-      } else if (trollId === 'deep_fry') {
-        app.classList.add('troll-deep-fry');
-        setTimeout(() => app.classList.remove('troll-deep-fry'), 12000);
-      } else if (trollId === 'uwu_curse') {
-        activeChatCurses.uwuUntil = Date.now() + 30000;
-        showToast(`@${fromUser} cursed you with UwU Speak for 30s!`, 'info');
-      } else if (trollId === 'backwards_text') {
-        activeChatCurses.backwardsUntil = Date.now() + 30000;
-        showToast(`@${fromUser} cursed you with Backwards Text for 30s!`, 'info');
-      } else if (trollId === 'fake_admin_ping') {
-        showTopNotification(`Prank Alert from @${fromUser}`, 'A wild troll appeared in Eclipse Chat!', true);
-      } else if (trollId === 'confetti_boom') {
-        const emojis = ['🎉', '😂', '🔥', '💀', '👑', '⚡'];
-        for (let i = 0; i < 35; i++) {
-          const span = document.createElement('span');
-          span.innerText = emojis[i % emojis.length];
-          span.style.position = 'fixed';
-          span.style.left = `${Math.random() * 95}vw`;
-          span.style.top = `${Math.random() * 90}vh`;
-          span.style.fontSize = '24px';
-          span.style.zIndex = '130';
-          span.style.pointerEvents = 'none';
-          document.body.appendChild(span);
-          setTimeout(() => span.remove(), 4500);
-        }
-      }
-    }
-
-    function startLootLabsTask() {
-      if (!currentUser) return;
-      const u = currentUser.username_lower;
-      const sid = `rs_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      const returnUrl = window.location.href.split('?')[0];
-      window.location.href = `reward.html?u=${encodeURIComponent(u)}&sid=${encodeURIComponent(sid)}&return_url=${encodeURIComponent(returnUrl)}`;
-    }
-
-    async function handleReturningRewardClaim() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('claim_token') !== '1') return;
-      const u = normalizeUserHandle(params.get('u'));
-      const sid = params.get('sid') || '';
-      window.history.replaceState({}, document.title, window.location.pathname);
-      if (!u || !sid) return;
-
-      const claimedKey = `eclipse_claimed_${sid}`;
-      if (localStorage.getItem(claimedKey)) return;
-      localStorage.setItem(claimedKey, '1');
-
-      const bonus = isVipUser(u) ? 100 : 50;
-      const st = getUserStats(u);
-      st.points = Number(st.points || 0) + bonus;
-      persistSocialStateLocal();
-      updatePointsHeaderBadge();
-      await syncPlayerStatsToDB(u);
-      showToast(`+${bonus} Points credited to @${u}!`, 'success');
-    }
-
-    // =========================================================================
-    // MISC MODALS & IMAGE UPLOAD HELPERS
-    // =========================================================================
-    function openRulesModal() { document.getElementById('rulesModal')?.classList.remove('hidden'); }
-    function closeRulesModal() { document.getElementById('rulesModal')?.classList.add('hidden'); }
-    function openPatchNotesModal() { document.getElementById('patchNotesModal')?.classList.remove('hidden'); }
-    function closePatchNotesModal() { document.getElementById('patchNotesModal')?.classList.add('hidden'); }
-    function openImageLightbox(url) {
-      const img = document.getElementById('lightboxImageEl');
-      if (img) img.src = url;
-      document.getElementById('imageLightboxModal')?.classList.remove('hidden');
-    }
-    function closeImageLightbox() { document.getElementById('imageLightboxModal')?.classList.add('hidden'); }
-
-    function compressImageDataUrl(dataUrl, maxDim = 720, quality = 0.8) {
-      return new Promise((resolve) => {
-        try {
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-              else { w = Math.round((w * maxDim) / h); h = maxDim; }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) { resolve(dataUrl); return; }
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
+          liveBroadcastChannel = new BroadcastChannel('eclipse_chat_live_v1');
+          liveBroadcastChannel.onmessage = () => {
+            if (currentUser) loadGlobalMessagesFromDB(true);
           };
-          img.onerror = () => resolve(dataUrl);
-          img.src = dataUrl;
-        } catch (e) {
-          resolve(dataUrl);
-        }
-      });
-    }
-
-    async function recordCommandAuditLog(commandText, targetUsername = '', details = '') {
-      if (!currentUser) return;
-      const entry = {
-        id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        actor: currentUser.username_lower,
-        rank: getUserRankName(currentUser),
-        commandText,
-        target: targetUsername,
-        details,
-        createdAt: Date.now()
-      };
-      await broadcastSocialEvent('LOG_ADD', { entry });
-      if (supabaseClient) {
-        try {
-          await supabaseClient.from('command_logs').insert([{
-            id: entry.id,
-            actor_username: entry.actor,
-            actor_rank: entry.rank,
-            command_text: entry.commandText,
-            target_username: entry.target || null,
-            details: entry.details || null
-          }]);
         } catch (e) {}
       }
+
+      if (supabaseClient && !window.__eclipseWsBlocked && !globalRealtimeChannel) {
+        try {
+          globalRealtimeChannel = supabaseClient
+            .channel('eclipse-global-live-v1')
+            .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'global_messages' }, () => {
+              if (currentUser) loadGlobalMessagesFromDB(true);
+            })
+            .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'global_messages' }, (payload) => {
+              if (payload && payload.old && payload.old.id !== undefined) {
+                deletedGlobalMsgIds.add(String(payload.old.id));
+                globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== String(payload.old.id));
+                if (activeMainTab === 'global') renderGlobalMessages();
+              }
+            })
+            .subscribe();
+        } catch (e) {}
+      }
+
+      let tick = 0;
+      realtimeSyncTimer = setInterval(async () => {
+        if (!currentUser) return;
+        tick += 1;
+        const me = currentUser.username_lower;
+        const st = getUserStats(me);
+        st.last_seen = Date.now();
+        updateOnlineCountersUI();
+
+        const isFullReconcile = (Date.now() - lastFullReconcileAt) >= 20000;
+        await loadGlobalMessagesFromDB(!isFullReconcile);
+
+        if (tick % 18 === 0) {
+          await loadAllUsersDirectory();
+          await loadPlayerStatsFromDB();
+        }
+        if (tick % 40 === 0 && supabaseClient) {
+          try {
+            await supabaseClient.from('users').update({ last_seen: new Date().toISOString() }).eq('username_lower', me);
+          } catch (e) {}
+        }
+      }, 800);
+    }
+
+    function compressImageDataUrl(dataUrl, maxDim = 720, quality = 0.8) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
     }
 
     function handleGlobalImageUpload(e) {
       const file = e.target.files && e.target.files[0];
       if (!file || !currentUser) return;
-      if (socialState.lockdown && !isAnyStaffUser(currentUser)) {
-        showToast('Global Chat is currently in Admin Lockdown.', 'error');
-        return;
-      }
-      if (!checkMessageRateLimit()) return;
       const reader = new FileReader();
       reader.onload = async () => {
         const compressed = await compressImageDataUrl(reader.result, 640, 0.78);
@@ -3124,9 +2984,37 @@
         if (savedRow) {
           if (savedRow.id) newMsg.id = savedRow.id;
           persistGlobalMessagesLocal();
+          if (liveBroadcastChannel) { try { liveBroadcastChannel.postMessage({ type: 'new_msg' }); } catch (e) {} }
+          loadGlobalMessagesFromDB(true);
         }
       };
       reader.readAsDataURL(file);
+    }
+
+    async function recordCommandAuditLog(commandText, targetUser, details) {
+      if (!currentUser) return;
+      const entry = {
+        id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        actor: currentUser.username_lower,
+        rank: getUserRankName(currentUser),
+        commandText,
+        target: targetUser || '',
+        details: details || '',
+        createdAt: Date.now()
+      };
+      await broadcastSocialEvent('LOG_ADD', { entry });
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('command_logs').insert([{
+            id: entry.id,
+            actor_username: entry.actor,
+            actor_rank: entry.rank,
+            command_text: entry.commandText,
+            target_username: entry.target,
+            details: entry.details
+          }]);
+        } catch (e) {}
+      }
     }
 
     // =========================================================================
@@ -3373,11 +3261,15 @@
           ? `<div class="text-xs text-slate-400">No comments yet. Be the first to reply!</div>`
           : comments.map(c => {
               const cu = normalizeUserHandle(c.author);
+              const canDeleteComment = (cu && cu === me) || (normalizeUserHandle(post.author) === me) || isAnyStaffUser(currentUser);
               return `
                 <div class="flex items-start gap-2 text-xs">
                   ${getAvatarIconHtml(cu, 'w-6 h-6 text-[10px]')}
                   <div class="flex-1 min-w-0">
-                    <div class="flex items-center gap-1.5">${getStyledNameHtml(cu)} ${getRankBadgeHtml(cu)} <span class="text-[10px] text-slate-500">${formatExactTimestamp(c.createdAt)}</span></div>
+                    <div class="flex items-center justify-between gap-1.5">
+                      <div class="flex items-center gap-1.5 min-w-0">${getStyledNameHtml(cu)} ${getRankBadgeHtml(cu)} <span class="text-[10px] text-slate-500">${formatExactTimestamp(c.createdAt)}</span></div>
+                      ${canDeleteComment ? `<button type="button" onclick="deletePostComment('${escapeHTML(post.id)}', '${escapeHTML(c.id)}')" class="text-slate-400 hover:text-rose-400 text-[11px] px-1 shrink-0" title="Delete comment"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                    </div>
                     <p class="text-slate-200 break-words">${escapeHTML(c.text || '')}</p>
                   </div>
                 </div>
@@ -3397,6 +3289,25 @@
 
     function deleteActiveModalPost() {
       if (activeModalPostId) deletePostById(activeModalPostId);
+    }
+
+    async function deletePostComment(postId, commentId) {
+      if (!currentUser || !postId || !commentId) return;
+      const post = socialState.posts.find(p => p.id === postId);
+      if (!post) return;
+      const comment = (post.comments || []).find(c => c.id === commentId);
+      const me = currentUser.username_lower;
+      const isAllowed = isAnyStaffUser(currentUser)
+        || normalizeUserHandle(post.author) === me
+        || (comment && normalizeUserHandle(comment.author) === me);
+      if (!isAllowed) {
+        showToast('You do not have permission to delete this comment.', 'error');
+        return;
+      }
+      await broadcastSocialEvent('POST_COMMENT_DELETE', { postId, commentId });
+      if (activeModalPostId === postId) openPostDetailModal(postId);
+      if (activeMainTab === 'feed') renderFeedTab();
+      showToast('Comment deleted.', 'info');
     }
 
     async function submitPostComment(e) {
@@ -4231,6 +4142,224 @@
       }
     }
 
+    async function saveProfileCustomization(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const u = currentUser.username_lower;
+      const prof = getProfileCustomization(u);
+      const selectedBubble = document.getElementById('editChatBubbleSelect')?.value || 'default';
+
+      if (selectedBubble !== 'default' && !isVipUser(u)) {
+        showToast('Custom text bubbles require VIP! Unlock VIP in the Shop (500 Pts).', 'error');
+        return;
+      }
+
+      prof.displayName = document.getElementById('editDisplayNameInput')?.value.trim() || u;
+      prof.bio = document.getElementById('editBioInput')?.value.trim() || '';
+      prof.nameFont = document.getElementById('editNameFontSelect')?.value || 'sans';
+      prof.nameColor = document.getElementById('editNameColorInput')?.value || '#ffffff';
+      prof.nameAnim = document.getElementById('editNameAnimSelect')?.value || 'none';
+      prof.chatFont = document.getElementById('editChatFontSelect')?.value || 'sans';
+      prof.chatColor = document.getElementById('editChatColorInput')?.value || '#ffffff';
+      prof.chatAnim = document.getElementById('editChatAnimSelect')?.value || 'none';
+      prof.chatBubble = isVipUser(u) ? selectedBubble : 'default';
+      prof.pfpRing = document.getElementById('editPfpRingSelect')?.value || 'none';
+      if (pendingAvatarDataUrl) prof.avatarUrl = pendingAvatarDataUrl;
+
+      await broadcastSocialEvent('PROFILE_UPDATE', { username_lower: u, profile: prof });
+      await syncPlayerStatsToDB(u);
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('users').update({
+            display_name: prof.displayName,
+            bio: prof.bio,
+            avatar_url: prof.avatarUrl || null,
+            profile_bg_url: prof.bannerUrl || null
+          }).eq('username_lower', u);
+        } catch (err) {}
+      }
+      closeEditProfileModal();
+      lastRenderedGlobalFingerprint = '';
+      if (activeMainTab === 'global') renderGlobalMessages();
+      renderProfileTab();
+      showToast('Profile saved!', 'success');
+    }
+
+    // =========================================================================
+    // SHOP & TROLLS TAB
+    // =========================================================================
+    const TROLL_CATALOG = [
+      { id: 'flip_screen', name: 'Flip Screen 180°', cost: 40, icon: 'fa-rotate', desc: 'Turns target screen upside down for 12s.' },
+      { id: 'mirror_vision', name: 'Mirror Vision', cost: 35, icon: 'fa-arrows-left-right', desc: 'Horizontally mirrors target UI for 12s.' },
+      { id: 'earthquake', name: 'Earthquake Mode', cost: 45, icon: 'fa-house-crack', desc: 'Violently shakes target screen for 10s.' },
+      { id: 'disco_party', name: 'Disco Strobe', cost: 30, icon: 'fa-palette', desc: 'Flashes rainbow disco overlay for 12s.' },
+      { id: 'ant_mode', name: 'Ant Mode (Tiny UI)', cost: 50, icon: 'fa-minimize', desc: 'Shrinks target screen to 52% scale for 12s.' },
+      { id: 'deep_fry', name: 'Deep Fry Screen', cost: 40, icon: 'fa-fire', desc: 'Maxes out contrast & saturation for 12s.' },
+      { id: 'uwu_curse', name: 'UwU Chat Curse', cost: 35, icon: 'fa-cat', desc: 'Turns target chat messages into UwU speak for 30s.' },
+      { id: 'backwards_text', name: 'Backwards Text', cost: 35, icon: 'fa-backward', desc: 'Reverses everything target types in chat for 30s.' },
+      { id: 'confetti_boom', name: 'Emoji Chaos Storm', cost: 30, icon: 'fa-wand-magic-sparkles', desc: 'Spawns 35 bouncing emojis across the screen.' }
+    ];
+
+    function updatePointsHeaderBadge() {
+      if (!currentUser) return;
+      const st = getUserStats(currentUser.username_lower);
+      const pts = Number(st.points || 0);
+      const coins = Number(st.coins || 0);
+      const gems = Number(st.gems || 0);
+      const sPts = document.getElementById('shopPointsBalance');
+      const sCoins = document.getElementById('shopCoinsBalance');
+      const sGems = document.getElementById('shopGemsBalance');
+      if (sPts) sPts.innerText = isAdminUser(currentUser) ? '∞' : String(pts);
+      if (sCoins) sCoins.innerText = String(coins);
+      if (sGems) sGems.innerText = String(gems);
+    }
+
+    function renderShopTab() {
+      updatePointsHeaderBadge();
+      const isVip = isVipUser(currentUser);
+      document.getElementById('shopVipRateBadge')?.classList.toggle('hidden', !isVip);
+      const vipBtn = document.getElementById('buyVipShopBtn');
+      if (vipBtn) {
+        if (isVip) {
+          vipBtn.innerText = 'VIP Active ✓';
+          vipBtn.disabled = true;
+          vipBtn.className = 'px-5 py-3 rounded-2xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-extrabold text-xs shrink-0 cursor-default';
+        } else {
+          vipBtn.innerText = 'Unlock VIP (500 Pts)';
+          vipBtn.disabled = false;
+          vipBtn.className = 'px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs shrink-0 shadow-lg';
+        }
+      }
+
+      const grid = document.getElementById('trollActionsGrid');
+      if (grid) {
+        grid.innerHTML = TROLL_CATALOG.map(t => `
+          <div class="glass-card rounded-3xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-extrabold text-white flex items-center gap-2"><i class="fa-solid ${t.icon} text-amber-400"></i> ${escapeHTML(t.name)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 font-mono text-[11px] font-extrabold">${t.cost} pts</span>
+              </div>
+              <p class="text-xs text-slate-400">${escapeHTML(t.desc)}</p>
+            </div>
+            <button type="button" onclick="activateShopTroll('${t.id}')" class="w-full py-2.5 rounded-xl bg-eclipse-600 hover:bg-eclipse-500 text-white font-extrabold text-xs shadow-lg shadow-indigo-600/20">
+              Launch Troll (${t.cost} pts)
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function purchaseVipMembership() {
+      if (!currentUser) return;
+      const u = currentUser.username_lower;
+      const st = getUserStats(u);
+      if (isVipUser(u)) return;
+      if ((st.points || 0) < 500) { showToast('You need 500 Points to unlock VIP!', 'error'); return; }
+      st.points -= 500;
+      st.is_vip = true;
+      if (st.rank === 'Member') st.rank = 'VIP';
+      await broadcastSocialEvent('CURRENCY_UPDATE', { target: u, points: st.points, is_vip: true });
+      await broadcastSocialEvent('RANK_UPDATE', { target: u, rank: st.rank });
+      await syncPlayerStatsToDB(u);
+      renderShopTab();
+      showToast('VIP Membership Unlocked!', 'success');
+    }
+
+    async function activateShopTroll(trollId) {
+      if (!currentUser) return;
+      const troll = TROLL_CATALOG.find(t => t.id === trollId);
+      if (!troll) return;
+      const u = currentUser.username_lower;
+      const st = getUserStats(u);
+      if ((st.points || 0) < troll.cost && !isAdminUser(u)) {
+        showToast(`Need ${troll.cost} Points for ${troll.name}!`, 'error');
+        return;
+      }
+      if (!isAdminUser(u)) {
+        st.points -= troll.cost;
+        await broadcastSocialEvent('CURRENCY_UPDATE', { target: u, points: st.points });
+        await syncPlayerStatsToDB(u);
+      }
+      const target = normalizeUserHandle(document.getElementById('trollTargetUserInput')?.value || '');
+      await broadcastSocialEvent('TROLL_TRIGGER', { trollId, from: u, target });
+      renderShopTab();
+      showToast(`Launched ${troll.name}!`, 'success');
+    }
+
+    function triggerVisualTrollEffect(trollId, fromUser) {
+      const app = document.getElementById('mainApp');
+      if (!app) return;
+      if (trollId === 'flip_screen') {
+        app.classList.add('troll-flip-screen');
+        setTimeout(() => app.classList.remove('troll-flip-screen'), 12000);
+      } else if (trollId === 'mirror_vision') {
+        app.classList.add('troll-mirror-vision');
+        setTimeout(() => app.classList.remove('troll-mirror-vision'), 12000);
+      } else if (trollId === 'earthquake') {
+        app.classList.add('troll-earthquake');
+        setTimeout(() => app.classList.remove('troll-earthquake'), 10000);
+      } else if (trollId === 'disco_party') {
+        app.classList.add('troll-disco-mode');
+        setTimeout(() => app.classList.remove('troll-disco-mode'), 12000);
+      } else if (trollId === 'ant_mode') {
+        app.classList.add('troll-ant-mode');
+        setTimeout(() => app.classList.remove('troll-ant-mode'), 12000);
+      } else if (trollId === 'deep_fry') {
+        app.classList.add('troll-deep-fry');
+        setTimeout(() => app.classList.remove('troll-deep-fry'), 12000);
+      } else if (trollId === 'uwu_curse') {
+        activeChatCurses.uwuUntil = Date.now() + 30000;
+        showToast(`@${fromUser} cursed you with UwU Speak for 30s!`, 'info');
+      } else if (trollId === 'backwards_text') {
+        activeChatCurses.backwardsUntil = Date.now() + 30000;
+        showToast(`@${fromUser} cursed you with Backwards Text for 30s!`, 'info');
+      } else if (trollId === 'confetti_boom') {
+        const emojis = ['🎉', '😂', '🔥', '💀', '👑', '⚡'];
+        for (let i = 0; i < 35; i++) {
+          const span = document.createElement('span');
+          span.innerText = emojis[i % emojis.length];
+          span.style.position = 'fixed';
+          span.style.left = `${Math.random() * 95}vw`;
+          span.style.top = `${Math.random() * 90}vh`;
+          span.style.fontSize = '24px';
+          span.style.zIndex = '130';
+          span.style.pointerEvents = 'none';
+          document.body.appendChild(span);
+          setTimeout(() => span.remove(), 4500);
+        }
+      }
+    }
+
+    function startLootLabsTask() {
+      if (!currentUser) return;
+      const u = currentUser.username_lower;
+      const sid = `rs_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const returnUrl = window.location.href.split('?')[0];
+      window.location.href = `reward.html?u=${encodeURIComponent(u)}&sid=${encodeURIComponent(sid)}&return_url=${encodeURIComponent(returnUrl)}`;
+    }
+
+    async function handleReturningRewardClaim() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('claim_token') !== '1') return;
+      const u = normalizeUserHandle(params.get('u'));
+      const sid = params.get('sid') || '';
+      window.history.replaceState({}, document.title, window.location.pathname);
+      if (!u || !sid) return;
+
+      const claimedKey = `eclipse_claimed_${sid}`;
+      if (localStorage.getItem(claimedKey)) return;
+      localStorage.setItem(claimedKey, '1');
+
+      const bonus = isVipUser(u) ? 100 : 50;
+      const st = getUserStats(u);
+      st.points = Number(st.points || 0) + bonus;
+      persistSocialStateLocal();
+      updatePointsHeaderBadge();
+      await syncPlayerStatsToDB(u);
+      showToast(`+${bonus} Points credited to @${u}!`, 'success');
+    }
+
     // =========================================================================
     // INBOX, STAFF COMMANDS MODAL, AUDIT LOGS & CHAT COMMAND EXECUTION
     // =========================================================================
@@ -4537,6 +4666,8 @@
           const st = getUserStats(t);
           st.rank = newRank;
           if (newRank === 'VIP' || newRank === 'Admin') st.is_vip = true;
+          if (!socialState.rankUpdatedAt) socialState.rankUpdatedAt = {};
+          socialState.rankUpdatedAt[t] = Date.now();
           await broadcastSocialEvent('RANK_UPDATE', { target: t, rank: newRank });
           await syncPlayerStatsToDB(t);
         }
@@ -4548,16 +4679,41 @@
       return true;
     }
 
+    function openPatchNotesModal() { document.getElementById('patchNotesModal')?.classList.remove('hidden'); }
+    function closePatchNotesModal() { document.getElementById('patchNotesModal')?.classList.add('hidden'); }
+
+    function openRulesModal() { document.getElementById('rulesModal')?.classList.remove('hidden'); }
+    function closeRulesModal() { document.getElementById('rulesModal')?.classList.add('hidden'); }
+
+    function openImageLightbox(src) {
+      const img = document.getElementById('lightboxImageEl');
+      if (img) img.src = src;
+      document.getElementById('imageLightboxModal')?.classList.remove('hidden');
+    }
+    function closeImageLightbox() { document.getElementById('imageLightboxModal')?.classList.add('hidden'); }
+
     // =========================================================================
     // BOOTSTRAP AUTO-LOGIN ON PAGE LOAD
     // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
       await hydrateFromIndexedDB();
       await handleReturningRewardClaim();
-      const savedUser = loadPersistentSession();
-      if (savedUser && savedUser.username_lower) {
-        openApp(savedUser);
+
+      let savedUser = loadPersistentSession();
+      if (!savedUser || !savedUser.username_lower) {
+        savedUser = await idbGetItem(SESSION_STORAGE_KEY);
       }
+
+      if (savedUser && savedUser.username_lower) {
+        const banReason = checkAccountBanStatus(normalizeUserHandle(savedUser.username_lower));
+        if (!banReason) {
+          openApp(savedUser);
+          return;
+        }
+        clearPersistentSession();
+        showToast(banReason, 'error');
+      }
+      document.getElementById('authScreen')?.classList.remove('hidden');
     });
   </script>
 </body>
