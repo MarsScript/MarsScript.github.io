@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Eclipse Rewards • 15s Sponsor Checkpoint</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -25,199 +25,194 @@
   </script>
   <style>
     body {
-      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.16), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.10), transparent 45%),
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.16), transparent 45%),
                   #06080f;
       color: #f8fafc;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    .ad-slot-box {
-      background: linear-gradient(180deg, rgba(20, 26, 46, 0.85) 0%, rgba(12, 16, 28, 0.95) 100%);
-      border: 1px dashed rgba(148, 163, 184, 0.28);
+    .glass-card {
+      background: linear-gradient(180deg, rgba(22, 28, 48, 0.9) 0%, rgba(13, 16, 27, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.75);
     }
-    /* Keep Adsterra Native Banner compact and let its built-in grid size images naturally */
-    #container-f25adc16a905bc732704c5cad5b517a0 {
-      width: 100%;
-      max-height: 220px;
-      overflow: hidden;
+    .sponsor-slot-box {
+      background: rgba(11, 14, 25, 0.85);
+      border: 1px dashed rgba(148, 163, 184, 0.22);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pt-14 pb-24">
+<body class="min-h-screen flex flex-col justify-between pb-16">
 
-  <!-- PINNED TOP 15-SECOND PROGRESS BAR & STATUS HEADER -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0b0e19]/95 backdrop-blur-xl border-b border-white/10 shadow-2xl">
-    <!-- Top Animated Progress Bar -->
-    <div class="w-full h-2.5 bg-slate-900 overflow-hidden">
-      <div id="topTimerBarFill" class="h-full w-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-amber-400 transition-all duration-100 ease-linear shadow-[0_0_16px_rgba(99,102,241,0.85)]"></div>
-    </div>
-
-    <!-- Timer Status Strip -->
-    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-extrabold text-xs text-white shrink-0">
-          E
-        </div>
-        <div class="min-w-0">
-          <div id="timerStatusTitle" class="text-xs sm:text-sm font-extrabold text-white truncate">
-            Generating your Troll Token...
-          </div>
-          <div id="timerStatusSub" class="text-[11px] text-slate-400 truncate">
-            Keep this tab open for 15 seconds • Auto-redirecting to Eclipse
-          </div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="timerCountdownBadge" class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono text-xs sm:text-sm font-extrabold">
-          15.0s
-        </span>
-        <a id="manualReturnBtn" href="index.html" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-lg transition-all">
-          Return Now <i class="fa-solid fa-arrow-right ml-1"></i>
-        </a>
-      </div>
-    </div>
+  <!-- TOP LEADERBOARD SLOT (728x90) -->
+  <header class="w-full pt-3 px-3 flex flex-col items-center gap-2">
+    <div class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Sponsored Header</div>
+    <div id="slot-top-leaderboard-1" class="sponsor-slot-box w-full max-w-[736px] min-h-[94px] rounded-2xl flex items-center justify-center overflow-hidden"></div>
+    <div id="slot-top-banner-2" class="sponsor-slot-box w-full max-w-[476px] min-h-[64px] rounded-2xl flex items-center justify-center overflow-hidden"></div>
   </header>
 
-  <!-- MAIN AD-SUPPORTED REWARD CONTAINER -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-6 space-y-6">
+  <!-- MAIN 3-COLUMN LAYOUT (LEFT SKYSCRAPERS + CENTER REWARD & RECTANGLES + RIGHT SKYSCRAPERS) -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-3 py-4 flex items-center justify-center">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
-    <!-- TOP LEADERBOARD AD SLOT (728x90 Desktop / 320x50 Mobile) -->
-    <section aria-label="Advertisement" class="w-full flex flex-col items-center">
-      <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500 mb-1">Advertisement</span>
-      <div id="ad-slot-top-leaderboard" class="ad-slot-box w-full max-w-[728px] min-h-[90px] rounded-2xl flex items-center justify-center p-2 overflow-hidden">
-        <script>
-          atOptions = {
-            'key' : '57ed4848f919cdccb00c15672854df91',
-            'format' : 'iframe',
-            'height' : 90,
-            'width' : 728,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bicea.org/22/57ed4848f919cdccb00c15672854df91"></script>
-      </div>
-    </section>
-
-    <!-- CENTER 3-COLUMN LAYOUT (LEFT SKYSCRAPER + CENTER CARD/AD + RIGHT SKYSCRAPER) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-      <!-- LEFT SKYSCRAPER AD (160x600) -->
-      <aside class="hidden lg:flex lg:col-span-3 flex-col items-center">
-        <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500 mb-1">Sponsor</span>
-        <div id="ad-slot-left-skyscraper" class="ad-slot-box w-[168px] min-h-[608px] rounded-2xl flex items-center justify-center p-1 overflow-hidden">
-          <script>
-            atOptions = {
-              'key' : 'c86dcbd3df637600611cce3f1474374c',
-              'format' : 'iframe',
-              'height' : 600,
-              'width' : 160,
-              'params' : {}
-            };
-          </script>
-          <script data-cfasync="false" src="https://bicea.org/22/c86dcbd3df637600611cce3f1474374c"></script>
-        </div>
+      <!-- LEFT SKYSCRAPER COLUMN (2x 160x600) -->
+      <aside class="hidden lg:flex lg:col-span-3 flex-col items-center gap-3">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Sponsor</span>
+        <div id="slot-left-skyscraper-1" class="sponsor-slot-box w-[168px] min-h-[608px] rounded-2xl flex items-center justify-center p-1 overflow-hidden"></div>
+        <div id="slot-left-skyscraper-2" class="sponsor-slot-box w-[168px] min-h-[608px] rounded-2xl flex items-center justify-center p-1 overflow-hidden"></div>
       </aside>
 
-      <!-- CENTER REWARD CARD & HIGH-CPM RECTANGLE AD -->
-      <div class="lg:col-span-6 space-y-5">
-        <div class="bg-[#111524]/90 border border-white/10 rounded-3xl p-5 sm:p-6 text-center space-y-4 shadow-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-mono text-[11px] font-bold">
-            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
-            <span>ECLIPSE TROLL TOKEN CHECKPOINT</span>
+      <!-- CENTER CHECKPOINT CARD -->
+      <div class="lg:col-span-6 flex flex-col items-center space-y-4">
+        <div class="glass-card rounded-3xl w-full p-6 text-center space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
+            <i class="fa-solid fa-bolt"></i> ECLIPSE POINTS SPONSOR CHECKPOINT
           </div>
 
-          <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-            Unlocking Your Free Troll Token
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Thanks for supporting Eclipse Chat! Once the <strong>15-second bar</strong> at the top finishes, you will be automatically sent back to Eclipse with your reward ready to claim.
-          </p>
+          <div class="space-y-1.5">
+            <h1 class="text-xl sm:text-2xl font-extrabold text-white">Earning Points for <span id="rewardUsernameLabel" class="text-amber-400">@user</span></h1>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Stay on this page for <strong>15 seconds</strong> to unlock <strong>+50 Points</strong> (or <strong>+100 Points</strong> for VIP). Leaving early cancels your reward.
+            </p>
+          </div>
 
-          <!-- PRIMARY CENTER DISPLAY AD SLOT (300x250) -->
-          <div class="pt-1 flex flex-col items-center">
-            <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500 mb-1">Sponsored Content</span>
-            <div id="ad-slot-center-rectangle" class="ad-slot-box w-full max-w-[320px] min-h-[266px] rounded-2xl flex items-center justify-center p-2 overflow-hidden">
-              <script>
-                atOptions = {
-                  'key' : 'ba868e84b522a58fd665a68d0529ecf7',
-                  'format' : 'iframe',
-                  'height' : 250,
-                  'width' : 300,
-                  'params' : {}
-                };
-              </script>
-              <script data-cfasync="false" src="https://bicea.org/22/ba868e84b522a58fd665a68d0529ecf7"></script>
+          <!-- PROGRESS BAR & COUNTDOWN -->
+          <div class="p-4 rounded-2xl bg-[#090c16] border border-white/10 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span id="timerStatusText" class="text-slate-300">Verifying sponsor session...</span>
+              <span id="countdownSecondsText" class="font-mono text-base font-extrabold text-amber-400">15s</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden p-0.5">
+              <div id="rewardProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-orange-400 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
             </div>
           </div>
 
-          <div class="pt-1 flex items-center justify-center gap-2 text-[11px] text-slate-400">
-            <i class="fa-solid fa-shield-check text-emerald-400"></i>
-            <span>Verified Anti-Bypass Timer • VIPs automatically get 2x Tokens</span>
+          <!-- IN-CARD RECTANGLE SLOTS (2x 300x250) -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div id="slot-center-rectangle-1" class="sponsor-slot-box w-[308px] min-h-[258px] rounded-2xl flex items-center justify-center p-1 overflow-hidden"></div>
+            <div id="slot-center-rectangle-2" class="sponsor-slot-box w-[308px] min-h-[258px] rounded-2xl flex items-center justify-center p-1 overflow-hidden"></div>
+          </div>
+
+          <!-- CLAIM & RETURN BUTTON -->
+          <div class="space-y-2 pt-1">
+            <button id="claimReturnBtn" type="button" disabled onclick="claimAndReturnToEclipse()" class="w-full py-3.5 px-5 rounded-2xl bg-slate-800 text-slate-400 font-extrabold text-sm transition-all cursor-not-allowed flex items-center justify-center gap-2">
+              <i class="fa-solid fa-lock"></i>
+              <span id="claimBtnLabel">Please wait 15 seconds...</span>
+            </button>
+            <button type="button" onclick="cancelAndReturnEarly()" class="text-[11px] text-slate-400 hover:text-rose-300 underline">
+              Cancel &amp; return without Points
+            </button>
           </div>
         </div>
 
-        <!-- NATIVE / MULTIPLEX AD GRID -->
-        <div id="ad-slot-native-bottom" class="ad-slot-box w-full rounded-2xl p-3 overflow-hidden">
-          <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/f25adc16a905bc732704c5cad5b517a0"></script>
+        <!-- LOWER RECTANGLE & MOBILE BANNER SLOTS -->
+        <div class="w-full flex flex-wrap items-center justify-center gap-3">
+          <div id="slot-lower-rectangle-3" class="sponsor-slot-box w-[308px] min-h-[258px] rounded-2xl flex items-center justify-center p-1 overflow-hidden"></div>
+          <div id="slot-lower-banner-3" class="sponsor-slot-box w-[328px] min-h-[58px] rounded-2xl flex items-center justify-center p-1 overflow-hidden"></div>
+        </div>
+
+        <!-- NATIVE / MULTIPLEX GRID -->
+        <div id="slot-native-bottom" class="sponsor-slot-box w-full rounded-2xl p-3 overflow-hidden">
           <div id="container-f25adc16a905bc732704c5cad5b517a0"></div>
         </div>
       </div>
 
-      <!-- RIGHT SKYSCRAPER AD (160x600) -->
-      <aside class="hidden lg:flex lg:col-span-3 flex-col items-center">
-        <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500 mb-1">Sponsor</span>
-        <div id="ad-slot-right-skyscraper" class="ad-slot-box w-[168px] min-h-[608px] rounded-2xl flex items-center justify-center p-1 overflow-hidden">
-          <script>
-            atOptions = {
-              'key' : 'c86dcbd3df637600611cce3f1474374c',
-              'format' : 'iframe',
-              'height' : 600,
-              'width' : 160,
-              'params' : {}
-            };
-          </script>
-          <script data-cfasync="false" src="https://bicea.org/22/c86dcbd3df637600611cce3f1474374c"></script>
-        </div>
+      <!-- RIGHT SKYSCRAPER COLUMN (2x 160x600) -->
+      <aside class="hidden lg:flex lg:col-span-3 flex-col items-center gap-3">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Sponsor</span>
+        <div id="slot-right-skyscraper-1" class="sponsor-slot-box w-[168px] min-h-[608px] rounded-2xl flex items-center justify-center p-1 overflow-hidden"></div>
+        <div id="slot-right-skyscraper-2" class="sponsor-slot-box w-[168px] min-h-[608px] rounded-2xl flex items-center justify-center p-1 overflow-hidden"></div>
       </aside>
 
     </div>
   </main>
 
-  <!-- STICKY BOTTOM ANCHOR AD BAR -->
-  <footer class="fixed bottom-0 left-0 right-0 z-40 bg-[#0b0e19]/95 backdrop-blur-lg border-t border-white/10 py-1.5 px-3 flex justify-center">
-    <div id="ad-slot-bottom-anchor" class="ad-slot-box w-full max-w-[340px] min-h-[54px] rounded-xl flex items-center justify-center overflow-hidden">
-      <script>
-        atOptions = {
-          'key' : 'cb48227309f92f58ceede0f6eebee601',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bicea.org/22/cb48227309f92f58ceede0f6eebee601"></script>
-    </div>
+  <!-- STICKY BOTTOM ANCHOR BAR -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 bg-[#0b0e19]/95 backdrop-blur-lg border-t border-white/10 py-1.5 px-3 flex justify-center gap-3">
+    <div id="slot-bottom-anchor-1" class="sponsor-slot-box w-full max-w-[340px] min-h-[54px] rounded-xl flex items-center justify-center overflow-hidden"></div>
+    <div id="slot-bottom-anchor-2" class="hidden md:flex sponsor-slot-box w-full max-w-[340px] min-h-[54px] rounded-xl items-center justify-center overflow-hidden"></div>
   </footer>
 
   <script>
-    // SUPABASE DATABASE CONNECTION (Tracks pending vs. completed 15s reward sessions)
-    const SUPABASE_URL = 'https://jbgjffnvwqxxqlyhntst.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpiZ2pmZm52d3F4eHFseWhudHN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDE5ODg3MTgsImV4cCI6MjA1NzU2NDcxOH0.E1lG5b9J1X8Z-iF-s5L_7-V838k6l8W14r6X9pZ8r7A';
+    function mountIsolatedBannerSlot(containerId, key, width, height) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      try {
+        const frame = document.createElement('iframe');
+        frame.width = String(width);
+        frame.height = String(height);
+        frame.style.border = 'none';
+        frame.style.overflow = 'hidden';
+        frame.style.maxWidth = '100%';
+        frame.scrolling = 'no';
+        frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+        container.appendChild(frame);
+
+        const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+        if (doc) {
+          doc.open();
+          doc.write(`<!DOCTYPE html><html><body style="margin:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <script type="text/javascript">
+              window.atOptions = ${JSON.stringify({ key: key, format: 'iframe', height: height, width: width, params: {} })};
+            <\/script>
+            <script type="text/javascript" data-cfasync="false" src="https://bicea.org/22/${encodeURIComponent(key)}"><\/script>
+          </body></html>`);
+          doc.close();
+        }
+      } catch (e) {}
+    }
+
+    function mountNativeSlot() {
+      const container = document.getElementById('slot-native-bottom');
+      if (!container) return;
+      try {
+        const s = document.createElement('script');
+        s.async = true;
+        s.setAttribute('data-cfasync', 'false');
+        s.src = 'https://bicea.org/21/f25adc16a905bc732704c5cad5b517a0';
+        s.onerror = () => s.remove();
+        container.appendChild(s);
+      } catch (e) {}
+    }
+
+    // Mount all standard Adsterra slots cleanly
+    mountIsolatedBannerSlot('slot-top-leaderboard-1', '57ed4848f919cdccb00c15672854df91', 728, 90);
+    mountIsolatedBannerSlot('slot-top-banner-2', 'cb48227309f92f58ceede0f6eebee601', 320, 50);
+    mountIsolatedBannerSlot('slot-left-skyscraper-1', 'c86dcbd3df637600611cce3f1474374c', 160, 600);
+    mountIsolatedBannerSlot('slot-left-skyscraper-2', 'c86dcbd3df637600611cce3f1474374c', 160, 600);
+    mountIsolatedBannerSlot('slot-center-rectangle-1', 'ba868e84b522a58fd665a68d0529ecf7', 300, 250);
+    mountIsolatedBannerSlot('slot-center-rectangle-2', 'ba868e84b522a58fd665a68d0529ecf7', 300, 250);
+    mountIsolatedBannerSlot('slot-lower-rectangle-3', 'ba868e84b522a58fd665a68d0529ecf7', 300, 250);
+    mountIsolatedBannerSlot('slot-lower-banner-3', 'cb48227309f92f58ceede0f6eebee601', 320, 50);
+    mountIsolatedBannerSlot('slot-right-skyscraper-1', 'c86dcbd3df637600611cce3f1474374c', 160, 600);
+    mountIsolatedBannerSlot('slot-right-skyscraper-2', 'c86dcbd3df637600611cce3f1474374c', 160, 600);
+    mountIsolatedBannerSlot('slot-bottom-anchor-1', 'cb48227309f92f58ceede0f6eebee601', 320, 50);
+    mountIsolatedBannerSlot('slot-bottom-anchor-2', 'cb48227309f92f58ceede0f6eebee601', 320, 50);
+    mountNativeSlot();
+
+    window.addEventListener('error', function (event) {
+      const msg = (event && event.message) ? String(event.message) : '';
+      const errMsg = (event && event.error && event.error.message) ? String(event.error.message) : '';
+      if (msg.includes("Unexpected token '<'") || errMsg.includes("Unexpected token '<'")) {
+        event.preventDefault();
+        return true;
+      }
+    }, true);
+
+    window.addEventListener('unhandledrejection', function (event) {
+      const reason = event && event.reason;
+      const reasonMsg = reason && reason.message ? String(reason.message) : String(reason || '');
+      if (reasonMsg.includes("Unexpected token '<'")) {
+        event.preventDefault();
+      }
+    });
+
+    const SUPABASE_URL = 'https://ktifvnsfbcnccbreleeb.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_DMfLelT7_ChPEfdAXOSAZA_coLoyCj0';
     const SOCIAL_EVENT_PREFIX = '__eclipse_social_event_v1:';
-    let supabaseClient = null;
-    try {
-      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-        realtime: { params: { eventsPerSecond: 0 } }
-      });
-      if (supabaseClient.realtime) supabaseClient.realtime.connect = () => {};
-    } catch (e) {}
-
-    // SHARED VERIFICATION SECRET (Matches index.html so users cannot fake URL claims)
     const ECLIPSE_REWARD_SALT = 'ECLIPSE_V175_REWARD_VERIFY_9941';
-    const REQUIRED_SECONDS = 15.0;
 
-    function computeRewardSignature(usernameLower, timestampSec, sessionId) {
+    function computeRewardSignature(usernameLower, timestampSec, sessionId = '') {
       const raw = `${ECLIPSE_REWARD_SALT}|${usernameLower}|${timestampSec}|${sessionId || ''}`;
       let hash = 2166136261;
       for (let i = 0; i < raw.length; i++) {
@@ -228,134 +223,149 @@
     }
 
     const params = new URLSearchParams(window.location.search);
-    const rawParam = (params.get('return_url') || '').trim();
-    const safeReferrer = (document.referrer && /^https?:\/\//i.test(document.referrer))
-      ? document.referrer.split('?')[0]
-      : '';
-    const returnUrlRaw = (rawParam && !rawParam.startsWith('about:'))
-      ? rawParam
-      : (safeReferrer || 'https://marsscript.github.io/');
     const targetUser = (params.get('u') || 'guest').toLowerCase().trim();
-    const sessionId = (params.get('sid') || `rs_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`).trim();
+    const incomingSid = params.get('sid') || '';
+    const dauthParam = params.get('dauth') || '';
+    const sessionId = incomingSid || `rs_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const returnUrl = params.get('return_url') || 'index.html';
 
-    const barFill = document.getElementById('topTimerBarFill');
-    const badgeEl = document.getElementById('timerCountdownBadge');
-    const titleEl = document.getElementById('timerStatusTitle');
-    const subEl = document.getElementById('timerStatusSub');
-    const returnBtn = document.getElementById('manualReturnBtn');
+    document.getElementById('rewardUsernameLabel').innerText = `@${targetUser}`;
 
-    let elapsedSeconds = 0;
-    let lastTick = performance.now();
+    const TOTAL_SECONDS = 15;
+    let elapsed = 0;
     let completed = false;
-    let dbCompletePromise = null;
+    let dbCompletionSaved = false;
 
-    async function logRewardDbEvent(eventType, extra = {}) {
-      if (!supabaseClient || !targetUser || targetUser === 'guest') return false;
+    function getRestHeaders(preferHeader = 'return=minimal') {
+      const headers = {
+        'apikey': SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': preferHeader
+      };
+      if (!SUPABASE_ANON_KEY.startsWith('sb_publishable_')) {
+        headers['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
+      }
+      return headers;
+    }
+
+    async function upsertRewardSessionSql(status, secondsWatched = 0) {
+      if (!targetUser || targetUser === 'guest') return false;
       try {
-        const payload = Object.assign({
-          type: eventType,
-          id: `evt_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          username_lower: targetUser,
-          sid: sessionId,
-          created_at: new Date().toISOString()
-        }, extra);
-        const { error } = await supabaseClient.from('global_messages').insert([{
-          sender_username: targetUser,
-          sender_role: 'Member',
-          content: SOCIAL_EVENT_PREFIX + JSON.stringify(payload)
-        }]);
-        return !error;
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/reward_sessions?on_conflict=sid`, {
+          method: 'POST',
+          headers: getRestHeaders('resolution=merge-duplicates,return=minimal'),
+          body: JSON.stringify([{
+            sid: sessionId,
+            username_lower: targetUser,
+            status,
+            seconds_watched: secondsWatched,
+            completed_at: status === 'completed' ? new Date().toISOString() : null
+          }])
+        });
+        return res.ok;
       } catch (e) {
         return false;
       }
     }
 
-    // Record session start in Supabase immediately on load
-    if (!params.get('sid')) {
+    async function logRewardDbEvent(eventType, extra = {}) {
+      if (!targetUser || targetUser === 'guest') return false;
+      const payload = Object.assign({
+        type: eventType,
+        id: `evt_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        username_lower: targetUser,
+        sid: sessionId,
+        created_at: new Date().toISOString()
+      }, extra);
+      const row = [{
+        sender_username: targetUser,
+        sender_role: 'Member',
+        content: SOCIAL_EVENT_PREFIX + JSON.stringify(payload)
+      }];
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/global_messages`, {
+          method: 'POST',
+          headers: getRestHeaders('return=minimal'),
+          body: JSON.stringify(row)
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    upsertRewardSessionSql('started', 0);
+    if (!incomingSid) {
       logRewardDbEvent('REWARD_SESSION_START');
     }
 
-    function buildRedirectDestination() {
-      const tsSec = Math.floor(Date.now() / 1000);
-      const sig = computeRewardSignature(targetUser, tsSec, sessionId);
-      let base = returnUrlRaw || 'https://marsscript.github.io/';
-      if (!/^https?:\/\//i.test(base)) {
-        try {
-          if (window.location.origin && window.location.origin !== 'null') {
-            base = new URL(base, window.location.href).href;
-          } else {
-            base = 'https://marsscript.github.io/';
-          }
-        } catch (e) {
-          base = 'https://marsscript.github.io/';
-        }
-      }
-      const sep = base.includes('?') ? '&' : '?';
-      return `${base}${sep}claim_token=1&sid=${encodeURIComponent(sessionId)}&t=${tsSec}&sig=${encodeURIComponent(sig)}`;
-    }
-
-    async function finalizeAndRedirect() {
-      titleEl.innerText = 'Verifying session with database...';
-      subEl.innerText = 'Recording completion in Supabase before returning...';
-
-      if (!dbCompletePromise) {
-        dbCompletePromise = logRewardDbEvent('REWARD_SESSION_DONE', { elapsed: REQUIRED_SECONDS });
-      }
-      await dbCompletePromise;
-
-      titleEl.innerText = 'Troll Token Unlocked! Redirecting...';
-      subEl.innerText = 'Sending you back to Eclipse Chat now...';
-
-      const dest = buildRedirectDestination();
-      returnBtn.href = dest;
-      returnBtn.classList.remove('hidden');
-
-      setTimeout(() => {
-        try {
-          if (dest && /^https?:\/\//i.test(dest)) {
-            window.location.href = dest;
-          }
-        } catch (err) {
-          subEl.innerText = 'Click "Return Now" above to claim your Troll Token.';
-        }
-      }, 500);
-    }
-
-    function updateCountdownLoop(now) {
-      if (completed) return;
-      const dt = Math.min(0.25, Math.max(0, (now - lastTick) / 1000));
-      lastTick = now;
-
-      // Advance timer whenever this tab is active
-      if (!document.hidden) {
-        elapsedSeconds = Math.min(REQUIRED_SECONDS, elapsedSeconds + dt);
-        if (subEl.dataset.paused === '1') {
-          subEl.dataset.paused = '0';
-          subEl.innerText = 'Keep this tab open for 15 seconds • Auto-redirecting to Eclipse';
-        }
-      } else if (subEl.dataset.paused !== '1') {
-        subEl.dataset.paused = '1';
-        subEl.innerText = 'Timer paused — switch back to this tab to continue';
-      }
-
-      const pct = Math.min(100, (elapsedSeconds / REQUIRED_SECONDS) * 100);
-      const remaining = Math.max(0, REQUIRED_SECONDS - elapsedSeconds);
-      barFill.style.width = `${pct.toFixed(2)}%`;
-      badgeEl.innerText = `${remaining.toFixed(1)}s`;
-
-      if (elapsedSeconds >= REQUIRED_SECONDS) {
-        completed = true;
-        barFill.style.width = '100%';
-        badgeEl.innerText = '0.0s';
-        badgeEl.className = 'px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs sm:text-sm font-extrabold';
-        finalizeAndRedirect();
+    const countdownInterval = setInterval(async () => {
+      if (document.hidden) {
+        document.getElementById('timerStatusText').innerText = 'Paused — keep this tab open!';
         return;
       }
 
-      requestAnimationFrame(updateCountdownLoop);
+      elapsed += 1;
+      const remaining = Math.max(0, TOTAL_SECONDS - elapsed);
+      const pct = Math.min(100, Math.round((elapsed / TOTAL_SECONDS) * 100));
+
+      document.getElementById('countdownSecondsText').innerText = `${remaining}s`;
+      document.getElementById('rewardProgressBar').style.width = `${pct}%`;
+      document.getElementById('timerStatusText').innerText = remaining > 0
+        ? 'Watching sponsor checkpoint...'
+        : 'Checkpoint complete! Saving Points...';
+
+      if (elapsed >= TOTAL_SECONDS && !completed) {
+        completed = true;
+        clearInterval(countdownInterval);
+
+        const [sqlOk, evtOk] = await Promise.all([
+          upsertRewardSessionSql('completed', TOTAL_SECONDS),
+          logRewardDbEvent('REWARD_SESSION_DONE', { secondsWatched: TOTAL_SECONDS })
+        ]);
+        dbCompletionSaved = !!(sqlOk || evtOk);
+
+        document.getElementById('timerStatusText').innerText = 'Verified in database! Ready to claim Points.';
+        const btn = document.getElementById('claimReturnBtn');
+        const lbl = document.getElementById('claimBtnLabel');
+        btn.disabled = false;
+        btn.className = 'w-full py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm shadow-xl shadow-emerald-500/25 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-98';
+        btn.querySelector('i').className = 'fa-solid fa-circle-check';
+        lbl.innerText = 'Claim Points & Return to Shop';
+      }
+    }, 1000);
+
+    async function claimAndReturnToEclipse() {
+      if (!completed) return;
+      const btn = document.getElementById('claimReturnBtn');
+      const lbl = document.getElementById('claimBtnLabel');
+      btn.disabled = true;
+      lbl.innerText = 'Confirming Points...';
+
+      if (!dbCompletionSaved) {
+        await Promise.all([
+          upsertRewardSessionSql('completed', TOTAL_SECONDS),
+          logRewardDbEvent('REWARD_SESSION_DONE', { secondsWatched: TOTAL_SECONDS })
+        ]);
+      }
+
+      const ts = Math.floor(Date.now() / 1000);
+      const sig = computeRewardSignature(targetUser, ts, sessionId);
+      const sep = returnUrl.includes('?') ? '&' : '?';
+      window.location.href = `${returnUrl}${sep}claim_token=1&u=${encodeURIComponent(targetUser)}&sid=${encodeURIComponent(sessionId)}&dauth=${encodeURIComponent(dauthParam)}&t=${ts}&sig=${encodeURIComponent(sig)}`;
     }
 
-    requestAnimationFrame(updateCountdownLoop);
+    async function cancelAndReturnEarly() {
+      await Promise.all([
+        upsertRewardSessionSql('cancelled', elapsed),
+        logRewardDbEvent('REWARD_SESSION_CANCELLED', {
+          reason: 'clicked_cancel',
+          secondsWatched: elapsed
+        })
+      ]);
+      window.location.href = returnUrl;
+    }
   </script>
 </body>
 </html>
