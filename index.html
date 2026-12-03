@@ -1078,6 +1078,7 @@
     let detectedGlobalMsgColumns = null;
     let globalSyncInFlight = false;
     let lastRenderedGlobalFingerprint = '';
+    const deletedGlobalMsgIds = new Set();
 
     const processedTrollIds = new Set();
     try {
@@ -1913,8 +1914,10 @@
           await loadAllUsersDirectory();
           await loadPlayerStatsFromDB();
         }
-        if (tick % 12 === 0) {
-          await broadcastSocialEvent('HEARTBEAT', { username_lower: me });
+        if (tick % 16 === 0 && supabaseClient) {
+          try {
+            await supabaseClient.from('users').update({ last_seen: new Date().toISOString() }).eq('username_lower', me);
+          } catch (e) {}
         }
       }, 2500);
     }
@@ -2347,25 +2350,46 @@
     }
 
     let lastSeenGlobalMsgId = null;
-    async function fetchGlobalMessageRowsFromSupabase(limitCount = 600) {
+    async function fetchGlobalMessageRowsFromSupabase(limitCount = 1000) {
       const orderQueries = [
-        `select=*&order=created_at.desc&limit=${limitCount}`,
-        `select=*&order=id.desc&limit=${limitCount}`,
-        `select=*&limit=${limitCount}`
+        `select=*&order=created_at.desc.nullslast&limit=${limitCount}`,
+        `select=*&order=id.desc.nullslast&limit=${limitCount}`
       ];
 
       if (supabaseClient) {
         try {
-          const r1 = await supabaseClient.from('global_messages').select('*').order('created_at', { ascending: false }).limit(limitCount);
-          if (!r1.error && Array.isArray(r1.data)) return r1.data;
+          const r1 = await supabaseClient
+            .from('global_messages')
+            .select('*')
+            .order('created_at', { ascending: false, nullsFirst: false })
+            .limit(limitCount);
+          if (!r1.error && Array.isArray(r1.data)) {
+            if (r1.data.length === limitCount) {
+              const nonChatCount = r1.data.filter(row => {
+                const c = String(row.content ?? row.message ?? row.text ?? '');
+                return c.startsWith(SOCIAL_EVENT_PREFIX) || c.startsWith(DM_EVENT_PREFIX) || c.startsWith('{"__eclipse_poll"');
+              }).length;
+              if (nonChatCount > limitCount - 200) {
+                const r1Page2 = await supabaseClient
+                  .from('global_messages')
+                  .select('*')
+                  .order('created_at', { ascending: false, nullsFirst: false })
+                  .range(limitCount, limitCount * 2 - 1);
+                if (!r1Page2.error && Array.isArray(r1Page2.data)) {
+                  return r1.data.concat(r1Page2.data);
+                }
+              }
+            }
+            return r1.data;
+          }
         } catch (e) {}
         try {
-          const r2 = await supabaseClient.from('global_messages').select('*').order('id', { ascending: false }).limit(limitCount);
+          const r2 = await supabaseClient
+            .from('global_messages')
+            .select('*')
+            .order('id', { ascending: false, nullsFirst: false })
+            .limit(limitCount);
           if (!r2.error && Array.isArray(r2.data)) return r2.data;
-        } catch (e) {}
-        try {
-          const r3 = await supabaseClient.from('global_messages').select('*').limit(limitCount);
-          if (!r3.error && Array.isArray(r3.data)) return r3.data;
         } catch (e) {}
       }
 
@@ -2373,6 +2397,7 @@
         try {
           const resp = await fetch(`${SUPABASE_URL}/rest/v1/global_messages?${qs}`, {
             method: 'GET',
+            cache: 'no-store',
             headers: getSupabaseRestHeaders('return=representation')
           });
           if (resp.ok) {
@@ -2389,7 +2414,7 @@
       globalSyncInFlight = true;
       const syncStartedAt = Date.now();
       try {
-        const data = await fetchGlobalMessageRowsFromSupabase(600);
+        const data = await fetchGlobalMessageRowsFromSupabase(1000);
         if (!Array.isArray(data)) {
           renderGlobalMessages();
           return;
@@ -2397,7 +2422,18 @@
         if (data.length > 0 && typeof data[0] === 'object' && data[0] !== null) {
           detectedGlobalMsgColumns = Object.keys(data[0]);
         }
-        const chronological = data.slice().sort((a, b) => {
+        const seenRowIds = new Set();
+        const uniqueRows = [];
+        data.forEach(row => {
+          if (row && row.id !== undefined && row.id !== null) {
+            const k = String(row.id);
+            if (seenRowIds.has(k)) return;
+            seenRowIds.add(k);
+          }
+          uniqueRows.push(row);
+        });
+
+        const chronological = uniqueRows.sort((a, b) => {
           const ta = a.created_at ? new Date(a.created_at).getTime() : 0;
           const tb = b.created_at ? new Date(b.created_at).getTime() : 0;
           if (ta && tb && ta !== tb) return ta - tb;
@@ -2409,6 +2445,7 @@
         const visibleChat = [];
 
         chronological.forEach(row => {
+          if (row && row.id !== undefined && deletedGlobalMsgIds.has(String(row.id))) return;
           const content = String(row.content ?? row.message ?? row.text ?? '');
           const sender = normalizeUserHandle(row.sender_username || row.username || row.sender || row.author || '');
           if (sender && row.created_at) {
@@ -2472,16 +2509,20 @@
           lastSeenGlobalMsgId = capped500[capped500.length - 1].id;
         }
 
-        // Preserve recently sent local messages until confirmed in capped500 so they never vanish & reappear
+        // Preserve any local or recently-seen messages not yet returned by a lagging read so messages never flicker
+        const dbIds = new Set(capped500.map(m => String(m.id)));
         const recentDbCounts = new Map();
-        capped500.slice(-80).forEach(dbm => {
+        capped500.slice(-120).forEach(dbm => {
           const sig = `${normalizeUserHandle(dbm.sender_username)}|${String(dbm.content || '')}`;
           recentDbCounts.set(sig, (recentDbCounts.get(sig) || 0) + 1);
         });
         const localSeenCounts = new Map();
-        const pendingLocalMsgs = globalMessagesCache.filter(m => {
-          const isRecentLocal = String(m.id).startsWith('local_') || (m._localSentAt && (Date.now() - m._localSentAt) < 45000);
-          if (!isRecentLocal) return false;
+        const preservedMsgs = globalMessagesCache.filter(m => {
+          const idStr = String(m.id);
+          if (deletedGlobalMsgIds.has(idStr) || dbIds.has(idStr)) return false;
+          const msgTs = m._localSentAt || (m.created_at ? new Date(m.created_at).getTime() : 0);
+          const isRecent = idStr.startsWith('local_') || (msgTs && (Date.now() - msgTs) < 600000);
+          if (!isRecent) return false;
           if (m._localSentAt && m._localSentAt > syncStartedAt) return true;
           const sig = `${normalizeUserHandle(m.sender_username)}|${String(m.content || '')}`;
           const seen = (localSeenCounts.get(sig) || 0) + 1;
@@ -2490,8 +2531,14 @@
           return seen > dbCount;
         });
 
-        if (capped500.length > 0 || pendingLocalMsgs.length > 0) {
-          globalMessagesCache = capped500.concat(pendingLocalMsgs).slice(-500);
+        if (capped500.length > 0 || preservedMsgs.length > 0) {
+          const merged = capped500.concat(preservedMsgs).sort((a, b) => {
+            const ta = a._localSentAt || (a.created_at ? new Date(a.created_at).getTime() : 0);
+            const tb = b._localSentAt || (b.created_at ? new Date(b.created_at).getTime() : 0);
+            if (ta && tb && ta !== tb) return ta - tb;
+            return 0;
+          });
+          globalMessagesCache = merged.slice(-500);
           persistGlobalMessagesLocal();
         }
         persistSocialStateLocal();
@@ -2662,6 +2709,7 @@
     async function deleteGlobalMessage(msgId) {
       if (!currentUser) return;
       const targetId = String(msgId);
+      deletedGlobalMsgIds.add(targetId);
       globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== targetId);
       persistGlobalMessagesLocal();
       renderGlobalMessages();
