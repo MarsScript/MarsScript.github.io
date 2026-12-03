@@ -1054,6 +1054,7 @@
     const LOCAL_ACCOUNTS_KEY = 'eclipse_local_accounts_v1';
     const LOCAL_SOCIAL_KEY = 'eclipse_social_state_v1';
     const LOCAL_GLOBAL_MSGS_KEY = 'eclipse_global_messages_v1';
+    const PROCESSED_TROLLS_KEY = 'eclipse_processed_trolls_v1';
     const ECLIPSE_IDB_NAME = 'eclipse_persistent_db_v1';
     const CREATOR_ACCOUNTS = ['fareed'];
 
@@ -1067,6 +1068,7 @@
     let currentProfileSubTab = 'posts';
     let selectedDailyCandidate = null;
     let pendingPostMedia = null;
+    let pendingAvatarDataUrl = null;
     let activeModalPostId = null;
     let allUsersCache = [];
     let globalMessagesCache = [];
@@ -1075,6 +1077,88 @@
     let globalRealtimeChannel = null;
     let detectedGlobalMsgColumns = null;
     let globalSyncInFlight = false;
+    let lastRenderedGlobalFingerprint = '';
+
+    const processedTrollIds = new Set();
+    try {
+      const savedTrolls = JSON.parse(localStorage.getItem(PROCESSED_TROLLS_KEY) || '[]');
+      if (Array.isArray(savedTrolls)) {
+        savedTrolls.slice(-300).forEach(id => processedTrollIds.add(String(id)));
+      }
+    } catch (e) {}
+
+    function markTrollEventProcessed(evtId) {
+      if (!evtId) return;
+      const key = String(evtId);
+      processedTrollIds.add(key);
+      try {
+        localStorage.setItem(PROCESSED_TROLLS_KEY, JSON.stringify(Array.from(processedTrollIds).slice(-300)));
+      } catch (e) {}
+    }
+
+    // Prevent uncaught SecurityError when WebSockets are blocked in Canvas/sandboxed iframes
+    (function installSafeWebSocketGuard() {
+      const NativeWebSocket = window.WebSocket;
+      const isEmbeddedFrame = (() => {
+        try { return window.self !== window.top; } catch (e) { return true; }
+      })();
+      window.__eclipseWsBlocked = isEmbeddedFrame;
+      if (typeof NativeWebSocket !== 'function') {
+        window.__eclipseWsBlocked = true;
+        return;
+      }
+
+      function createClosedSocketStub(url) {
+        const stub = {
+          url: String(url || ''),
+          readyState: 3,
+          bufferedAmount: 0,
+          extensions: '',
+          protocol: '',
+          binaryType: 'blob',
+          onopen: null,
+          onmessage: null,
+          onerror: null,
+          onclose: null,
+          send() {},
+          close() {},
+          addEventListener() {},
+          removeEventListener() {},
+          dispatchEvent() { return false; }
+        };
+        setTimeout(() => {
+          if (typeof stub.onclose === 'function') {
+            stub.onclose({ code: 1006, reason: 'WebSocket disabled in sandbox', wasClean: false });
+          }
+        }, 0);
+        return stub;
+      }
+
+      function SafeWebSocket(url, protocols) {
+        if (window.__eclipseWsBlocked) {
+          return createClosedSocketStub(url);
+        }
+        try {
+          return protocols !== undefined
+            ? new NativeWebSocket(url, protocols)
+            : new NativeWebSocket(url);
+        } catch (err) {
+          window.__eclipseWsBlocked = true;
+          try {
+            if (supabaseClient && supabaseClient.realtime) {
+              supabaseClient.realtime.disconnect();
+            }
+          } catch (e) {}
+          return createClosedSocketStub(url);
+        }
+      }
+      SafeWebSocket.prototype = NativeWebSocket.prototype;
+      SafeWebSocket.CONNECTING = NativeWebSocket.CONNECTING;
+      SafeWebSocket.OPEN = NativeWebSocket.OPEN;
+      SafeWebSocket.CLOSING = NativeWebSocket.CLOSING;
+      SafeWebSocket.CLOSED = NativeWebSocket.CLOSED;
+      window.WebSocket = SafeWebSocket;
+    })();
 
     let supabaseClient = null;
     try {
@@ -1318,6 +1402,33 @@
       }
     }
 
+    function updateOnlineCountersUI() {
+      const total = Math.max(allUsersCache.length, currentUser ? 1 : 0);
+      const onlineCount = Math.max(
+        allUsersCache.filter(u => isUserCurrentlyOnline(u.username_lower || u.username)).length,
+        currentUser ? 1 : 0
+      );
+      const hEl = document.getElementById('headerOnlineCountText');
+      const nEl = document.getElementById('navOnlineBadge');
+      const pEl = document.getElementById('onlinePillCount');
+      const tEl = document.getElementById('totalAccountsPillCount');
+      if (hEl) hEl.innerText = `${onlineCount} online`;
+      if (nEl) nEl.innerText = String(onlineCount);
+      if (pEl) pEl.innerText = `● ${onlineCount} Online`;
+      if (tEl) tEl.innerText = `${total} Total`;
+    }
+
+    function updateDmUnreadBadge() {
+      const badge = document.getElementById('navDmUnreadBadge');
+      if (!badge) return;
+      if (unreadDmCount > 0) {
+        badge.innerText = String(unreadDmCount);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
     async function insertGlobalMessageRow(senderUsername, senderRole, content) {
       if (!senderUsername || !content) return null;
       const cleanUser = normalizeUserHandle(senderUsername) || senderUsername;
@@ -1366,7 +1477,7 @@
           try {
             const resNoSelect = await supabaseClient.from('global_messages').insert([bodyObj]);
             if (!resNoSelect.error) {
-              return Object.assign({ id: `db_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, created_at: new Date().toISOString() }, bodyObj);
+              return { _insertedWithoutId: true };
             }
           } catch (e) {}
         }
@@ -1383,7 +1494,7 @@
           if (resp.ok) {
             const rows = await resp.json();
             if (Array.isArray(rows) && rows[0]) return rows[0];
-            return Object.assign({ id: `rest_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, created_at: new Date().toISOString() }, bodyObj);
+            return { _insertedWithoutId: true };
           }
         } catch (e) {}
         try {
@@ -1393,7 +1504,7 @@
             body: JSON.stringify([bodyObj])
           });
           if (respMin.ok) {
-            return Object.assign({ id: `rest_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, created_at: new Date().toISOString() }, bodyObj);
+            return { _insertedWithoutId: true };
           }
         } catch (e) {}
       }
@@ -1782,6 +1893,32 @@
       cmdsBtn.classList.toggle('flex', isStaff);
     }
 
+    function startRealtimeSyncLoops() {
+      if (realtimeSyncTimer) {
+        clearInterval(realtimeSyncTimer);
+        realtimeSyncTimer = null;
+      }
+      let tick = 0;
+      realtimeSyncTimer = setInterval(async () => {
+        if (!currentUser) return;
+        tick += 1;
+        const me = currentUser.username_lower;
+        const st = getUserStats(me);
+        st.last_seen = Date.now();
+        updateOnlineCountersUI();
+
+        await loadGlobalMessagesFromDB();
+
+        if (tick % 6 === 0) {
+          await loadAllUsersDirectory();
+          await loadPlayerStatsFromDB();
+        }
+        if (tick % 12 === 0) {
+          await broadcastSocialEvent('HEARTBEAT', { username_lower: me });
+        }
+      }, 2500);
+    }
+
     function openApp(userObj) {
       currentUser = {
         username: userObj.username || userObj.username_lower,
@@ -2077,9 +2214,25 @@
           break;
         case 'TROLL_TRIGGER':
           if (evt.trollId) {
+            const evtId = evt.id || `${evt.trollId}_${evt.from || ''}_${evt.createdAt || 0}`;
+            if (processedTrollIds.has(String(evtId))) break;
+            markTrollEventProcessed(evtId);
+
+            // Never replay historical trolls from database history upon login or sync
+            const evtAgeMs = Date.now() - Number(evt.createdAt || 0);
+            if (!isLocalOrigin && (!evt.createdAt || evtAgeMs > 20000)) {
+              break;
+            }
+
             const me = currentUser ? currentUser.username_lower : '';
+            const from = normalizeUserHandle(evt.from || '');
             const target = normalizeUserHandle(evt.target || '');
-            if (!target || target === me) {
+            if (target) {
+              if (me && target === me) {
+                triggerVisualTrollEffect(evt.trollId, evt.from || 'someone');
+              }
+            } else if (me && from !== me) {
+              // Untargeted troll affects Global Chat (other users), never self-trolls sender
               triggerVisualTrollEffect(evt.trollId, evt.from || 'someone');
             }
           }
@@ -2234,6 +2387,7 @@
     async function loadGlobalMessagesFromDB() {
       if (globalSyncInFlight) return;
       globalSyncInFlight = true;
+      const syncStartedAt = Date.now();
       try {
         const data = await fetchGlobalMessageRowsFromSupabase(600);
         if (!Array.isArray(data)) {
@@ -2318,14 +2472,25 @@
           lastSeenGlobalMsgId = capped500[capped500.length - 1].id;
         }
 
-        if (capped500.length > 0) {
-          const pendingLocalMsgs = globalMessagesCache.filter(m => {
-            if (!String(m.id).startsWith('local_')) return false;
-            return !capped500.slice(-40).some(
-              dbm => normalizeUserHandle(dbm.sender_username) === normalizeUserHandle(m.sender_username) &&
-                     String(dbm.content || '') === String(m.content || '')
-            );
-          });
+        // Preserve recently sent local messages until confirmed in capped500 so they never vanish & reappear
+        const recentDbCounts = new Map();
+        capped500.slice(-80).forEach(dbm => {
+          const sig = `${normalizeUserHandle(dbm.sender_username)}|${String(dbm.content || '')}`;
+          recentDbCounts.set(sig, (recentDbCounts.get(sig) || 0) + 1);
+        });
+        const localSeenCounts = new Map();
+        const pendingLocalMsgs = globalMessagesCache.filter(m => {
+          const isRecentLocal = String(m.id).startsWith('local_') || (m._localSentAt && (Date.now() - m._localSentAt) < 45000);
+          if (!isRecentLocal) return false;
+          if (m._localSentAt && m._localSentAt > syncStartedAt) return true;
+          const sig = `${normalizeUserHandle(m.sender_username)}|${String(m.content || '')}`;
+          const seen = (localSeenCounts.get(sig) || 0) + 1;
+          localSeenCounts.set(sig, seen);
+          const dbCount = recentDbCounts.get(sig) || 0;
+          return seen > dbCount;
+        });
+
+        if (capped500.length > 0 || pendingLocalMsgs.length > 0) {
           globalMessagesCache = capped500.concat(pendingLocalMsgs).slice(-500);
           persistGlobalMessagesLocal();
         }
@@ -2439,6 +2604,7 @@
       input.value = '';
       const newMsg = {
         id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+        _localSentAt: Date.now(),
         sender_username: me,
         sender_role: getUserRankName(currentUser),
         content: rawText,
@@ -2447,14 +2613,14 @@
       globalMessagesCache.push(newMsg);
       if (globalMessagesCache.length > 500) globalMessagesCache = globalMessagesCache.slice(-500);
       persistGlobalMessagesLocal();
-      renderGlobalMessages();
+      renderGlobalMessages(true);
 
       let savedRow = await insertGlobalMessageRow(me, getUserRankName(currentUser), rawText);
       if (!savedRow) {
         setTimeout(async () => {
           const retryRow = await insertGlobalMessageRow(me, getUserRankName(currentUser), rawText);
-          if (retryRow && retryRow.id) {
-            newMsg.id = retryRow.id;
+          if (retryRow) {
+            if (retryRow.id) newMsg.id = retryRow.id;
             if (retryRow.created_at) newMsg.created_at = retryRow.created_at;
             persistGlobalMessagesLocal();
             loadGlobalMessagesFromDB();
@@ -2462,11 +2628,11 @@
             showToast('Message saved locally — server sync failed.', 'error');
           }
         }, 1200);
-      } else if (savedRow.id) {
-        newMsg.id = savedRow.id;
+      } else {
+        if (savedRow.id) newMsg.id = savedRow.id;
         if (savedRow.created_at) newMsg.created_at = savedRow.created_at;
         persistGlobalMessagesLocal();
-        setTimeout(() => { loadGlobalMessagesFromDB(); }, 350);
+        setTimeout(() => { loadGlobalMessagesFromDB(); }, 500);
       }
     }
 
@@ -2495,20 +2661,31 @@
 
     async function deleteGlobalMessage(msgId) {
       if (!currentUser) return;
-      globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== String(msgId));
+      const targetId = String(msgId);
+      globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== targetId);
       persistGlobalMessagesLocal();
       renderGlobalMessages();
-      if (supabaseClient && !String(msgId).startsWith('local_')) {
-        try { await supabaseClient.from('global_messages').delete().eq('id', msgId); } catch (e) {}
+
+      if (supabaseClient && !targetId.startsWith('local_') && !targetId.startsWith('row_')) {
+        try {
+          await supabaseClient.from('global_messages').delete().eq('id', msgId);
+        } catch (e) {}
       }
     }
 
-    function renderGlobalMessages() {
+    function renderGlobalMessages(forceScrollBottom = false) {
       const list = document.getElementById('globalMessagesList');
       if (!list) return;
       const me = currentUser ? currentUser.username_lower : '';
       const canModerate = isHeadModeratorUser(currentUser);
       const msgs = globalMessagesCache.slice(-500);
+
+      const fingerprint = `${me}|${canModerate}|${msgs.length}|${msgs.map(m => `${m.id}:${m.sender_username}:${String(m.content || '').slice(0, 24)}`).join(',')}`;
+      if (!forceScrollBottom && fingerprint === lastRenderedGlobalFingerprint) {
+        return;
+      }
+      const wasNearBottom = (list.scrollHeight - list.scrollTop - list.clientHeight) < 120;
+      lastRenderedGlobalFingerprint = fingerprint;
 
       if (msgs.length === 0) {
         list.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-400">No messages in Global Chat yet. Say hello!</div>`;
@@ -2577,1207 +2754,9 @@
         `;
       }).join('');
 
-      list.scrollTop = list.scrollHeight;
-      requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
-    }
-
-    function startRealtimeSyncLoops() {
-      if (realtimeSyncTimer) clearInterval(realtimeSyncTimer);
-      realtimeSyncTimer = setInterval(async () => {
-        if (!currentUser) return;
-        const st = getUserStats(currentUser.username_lower);
-        st.last_seen = Date.now();
-        persistSocialStateLocal();
-        await loadGlobalMessagesFromDB();
-      }, 3500);
-
-      if (supabaseClient && !globalRealtimeChannel) {
-        try {
-          globalRealtimeChannel = supabaseClient
-            .channel('eclipse-global-messages-live')
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'global_messages' }, () => {
-              loadGlobalMessagesFromDB();
-            })
-            .subscribe();
-        } catch (e) {}
-      }
-    }
-
-    function resolveCommandTargets(rawTargetSpec, options = {}) {
-      const { protectAdmins = false, allowSelf = true } = options;
-      const me = currentUser ? currentUser.username_lower : '';
-      const allHandles = Array.from(new Set([
-        ...allUsersCache.map(u => normalizeUserHandle(u.username_lower || u.username)),
-        ...Object.keys(socialState.stats || {}).map(normalizeUserHandle),
-        ...Object.keys(socialState.profiles || {}).map(normalizeUserHandle),
-        ...Object.keys(socialState.bans || {}).map(normalizeUserHandle),
-        me
-      ].filter(h => h && !socialState.deletedAccounts[h])));
-
-      const tokens = String(rawTargetSpec || '')
-        .split('+')
-        .map(t => normalizeUserHandle(t))
-        .filter(Boolean);
-
-      const resolved = new Set();
-      tokens.forEach(tok => {
-        if (tok === 'me' || tok === 'self') {
-          if (me) resolved.add(me);
-        } else if (tok === 'all' || tok === 'everyone') {
-          allHandles.forEach(h => resolved.add(h));
-        } else if (tok === 'others') {
-          allHandles.filter(h => h !== me).forEach(h => resolved.add(h));
-        } else if (tok === 'random') {
-          const pool = allHandles.filter(h => !protectAdmins || !isAdminUser(h));
-          if (pool.length > 0) {
-            resolved.add(pool[Math.floor(Math.random() * pool.length)]);
-          }
-        } else if (tok === 'online') {
-          allHandles.filter(h => isUserCurrentlyOnline(h)).forEach(h => resolved.add(h));
-        } else if (tok === 'vip' || tok === 'vips') {
-          allHandles.filter(h => isVipUser(h)).forEach(h => resolved.add(h));
-        } else if (tok === 'mod' || tok === 'mods' || tok === 'staff') {
-          allHandles.filter(h => isAnyStaffUser(h)).forEach(h => resolved.add(h));
-        } else if (tok === 'member' || tok === 'members') {
-          allHandles.filter(h => getUserRankName(h) === 'Member').forEach(h => resolved.add(h));
-        } else {
-          resolved.add(tok);
-        }
-      });
-
-      return Array.from(resolved).filter(h => {
-        if (!allowSelf && h === me) return false;
-        if (protectAdmins && isAdminUser(h)) return false;
-        return true;
-      });
-    }
-
-    async function tryExecuteChatCommand(rawText) {
-      const parts = rawText.trim().split(/\s+/);
-      const cmd = parts[0].toLowerCase();
-      const isMod = isAnyStaffUser(currentUser);
-      const isHeadMod = isHeadModeratorUser(currentUser);
-      const isAdmin = isAdminUser(currentUser);
-
-      if (cmd === '?logs') {
-        if (!isMod) { showToast('Only Mod+ can view ?logs.', 'error'); return false; }
-        openLogsViewerModal();
-        await recordCommandAuditLog(rawText, '', 'Opened logs viewer');
-        return true;
-      }
-
-      if (cmd === '?timeout') {
-        if (!isMod) { showToast('Only Mod+ can use ?timeout.', 'error'); return false; }
-        const targets = resolveCommandTargets(parts[1], { protectAdmins: true, allowSelf: false });
-        const reason = parts.slice(2).join(' ') || 'Timed out by staff';
-        if (targets.length === 0) { showToast('Invalid target(s) for ?timeout.', 'error'); return false; }
-        for (const target of targets) {
-          await broadcastSocialEvent('TIMEOUT_USER', { target, reason });
-        }
-        await recordCommandAuditLog(rawText, targets.join('+'), `1m timeout: ${reason}`);
-        showToast(`Timed out ${targets.map(t => '@' + t).join(', ')} for 1 minute.`, 'success');
-        return true;
-      }
-
-      if (cmd === '?requestban') {
-        if (!isMod) { showToast('Only Mod / Head Mod can use ?requestban.', 'error'); return false; }
-        const targets = resolveCommandTargets(parts[1], { protectAdmins: true, allowSelf: false });
-        const reason = parts.slice(2).join(' ') || 'Ban requested by staff';
-        if (targets.length === 0) { showToast('Usage: ?requestban (user|user+user|random...) (reason)', 'error'); return false; }
-        for (const target of targets) {
-          const item = {
-            id: `inb_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
-            author: currentUser.username_lower,
-            kind: 'Ban Request',
-            text: `Ban Request on @${target}: ${reason}`,
-            createdAt: Date.now()
-          };
-          await broadcastSocialEvent('INBOX_ADD', { item });
-        }
-        await recordCommandAuditLog(rawText, targets.join('+'), reason);
-        showToast(`Sent ban request for ${targets.map(t => '@' + t).join(', ')} to Inbox.`, 'success');
-        return true;
-      }
-
-      if (cmd === '?tempban') {
-        if (!isHeadMod) { showToast('Only Head Mod or Admin can use ?tempban.', 'error'); return false; }
-        const targets = resolveCommandTargets(parts[1], { protectAdmins: true, allowSelf: false });
-        const amount = Math.max(1, Number(parts[2] || 10));
-        const unit = (parts[3] || 'minutes').toLowerCase();
-        const reason = parts.slice(4).join(' ') || 'Temporarily banned';
-        if (targets.length === 0) { showToast('Invalid target(s) for ?tempban.', 'error'); return false; }
-        const multMap = {
-          s: 1000, sec: 1000, second: 1000, seconds: 1000,
-          m: 60000, min: 60000, minute: 60000, minutes: 60000,
-          h: 3600000, hr: 3600000, hour: 3600000, hours: 3600000,
-          d: 86400000, day: 86400000, days: 86400000,
-          w: 604800000, week: 604800000, weeks: 604800000,
-          month: 2592000000, months: 2592000000,
-          y: 31536000000, year: 31536000000, years: 31536000000,
-          decade: 315360000000, decades: 315360000000,
-          century: 3153600000000, centuries: 3153600000000
-        };
-        let ms = amount * (multMap[unit] || 60000);
-        if (!isAdmin && ms > 3600000) ms = 3600000;
-        const expiresAt = new Date(Date.now() + ms).toISOString();
-        for (const target of targets) {
-          await broadcastSocialEvent('BAN_USER', { target, banType: 'tempban', expiresAt, reason, by: currentUser.username_lower });
-        }
-        await recordCommandAuditLog(rawText, targets.join('+'), `Tempban until ${expiresAt}: ${reason}`);
-        showToast(`Tempbanned ${targets.map(t => '@' + t).join(', ')}.`, 'success');
-        return true;
-      }
-
-      if (cmd === '?permban' || cmd === '?ipban') {
-        if (!isAdmin) { showToast('Only Admin can use this ban command.', 'error'); return false; }
-        const targets = resolveCommandTargets(parts[1], { protectAdmins: true, allowSelf: false });
-        const reason = parts.slice(2).join(' ') || 'Banned by Admin';
-        if (targets.length === 0) { showToast('Invalid target(s).', 'error'); return false; }
-        const banType = cmd === '?ipban' ? 'ipban' : 'permban';
-        for (const target of targets) {
-          await broadcastSocialEvent('BAN_USER', { target, banType, expiresAt: null, reason, by: currentUser.username_lower });
-        }
-        await recordCommandAuditLog(rawText, targets.join('+'), `${banType}: ${reason}`);
-        showToast(`Applied ${banType} to ${targets.map(t => '@' + t).join(', ')}.`, 'success');
-        return true;
-      }
-
-      if (cmd === '?unban') {
-        if (!isHeadMod) { showToast('Only Head Mod or Admin can use ?unban.', 'error'); return false; }
-        const targets = resolveCommandTargets(parts[1], { protectAdmins: false, allowSelf: true });
-        if (targets.length === 0) { showToast('Usage: ?unban (user|user+user|all...)', 'error'); return false; }
-        for (const target of targets) {
-          await broadcastSocialEvent('UNBAN_USER', { target });
-        }
-        await recordCommandAuditLog(rawText, targets.join('+'), 'Unbanned user(s)');
-        showToast(`Unbanned ${targets.map(t => '@' + t).join(', ')}.`, 'success');
-        return true;
-      }
-
-      if (cmd === '?deleteaccount') {
-        if (!isAdmin) { showToast('Only Admin can use ?deleteaccount.', 'error'); return false; }
-        const targets = resolveCommandTargets(parts[1], { protectAdmins: true, allowSelf: false });
-        const reason = parts.slice(2).join(' ') || 'Deleted by Admin';
-        if (targets.length === 0) { showToast('Cannot delete Admin or invalid target.', 'error'); return false; }
-        for (const target of targets) {
-          await broadcastSocialEvent('DELETE_ACCOUNT', { target, reason });
-          if (supabaseClient) {
-            try { await supabaseClient.from('users').delete().eq('username_lower', target); } catch (e) {}
-          }
-        }
-        await recordCommandAuditLog(rawText, targets.join('+'), `Deleted account(s): ${reason}`);
-        showToast(`Deleted account(s): ${targets.map(t => '@' + t).join(', ')}.`, 'success');
-        return true;
-      }
-
-      if (cmd === '?give') {
-        if (!isAdmin) { showToast('Only Admin can use ?give.', 'error'); return false; }
-        const targets = resolveCommandTargets(parts[1], { protectAdmins: false, allowSelf: true });
-        const amount = Number(parts[2] || 0);
-        const currency = (parts[3] || 'points').toLowerCase();
-        if (targets.length === 0 || isNaN(amount)) { showToast('Usage: ?give (user|user+user|me|all|others|random) (#) (points|coins|gems)', 'error'); return false; }
-        for (const target of targets) {
-          const st = getUserStats(target);
-          if (currency.startsWith('coin')) st.coins = Math.max(0, Number(st.coins || 0) + amount);
-          else if (currency.startsWith('gem')) st.gems = Math.max(0, Number(st.gems || 0) + amount);
-          else st.points = Math.max(0, Number(st.points || 0) + amount);
-          await broadcastSocialEvent('CURRENCY_UPDATE', { target, points: st.points, coins: st.coins, gems: st.gems });
-          await syncPlayerStatsToDB(target);
-        }
-        await recordCommandAuditLog(rawText, targets.join('+'), `Gave ${amount} ${currency}`);
-        showToast(`Updated ${targets.map(t => '@' + t).join(', ')}'s ${currency}!`, 'success');
-        return true;
-      }
-
-      if (cmd === '?rank') {
-        if (!isAdmin) { showToast('Only Admin can use ?rank.', 'error'); return false; }
-        const targets = resolveCommandTargets(parts[1], { protectAdmins: true, allowSelf: true });
-        const rawRank = parts.slice(2).join(' ').toLowerCase();
-        const rankMap = { member: 'Member', vip: 'VIP', mod: 'Mod', 'head mod': 'Head Mod', headmod: 'Head Mod', admin: 'Admin' };
-        const newRank = rankMap[rawRank];
-        if (targets.length === 0 || !newRank) { showToast('Usage: ?rank (user|user+user|me|all|others|random) (member|vip|mod|head mod|admin)', 'error'); return false; }
-        for (const target of targets) {
-          await broadcastSocialEvent('RANK_UPDATE', { target, rank: newRank });
-          await syncPlayerStatsToDB(target);
-        }
-        await recordCommandAuditLog(rawText, targets.join('+'), `Set rank to ${newRank}`);
-        showToast(`Set ${targets.map(t => '@' + t).join(', ')}'s rank to ${newRank}.`, 'success');
-        return true;
-      }
-
-      if (cmd === '?lockdown') {
-        if (!isAdmin) { showToast('Only Admin can use ?lockdown.', 'error'); return false; }
-        const mode = (parts[1] || '').toLowerCase();
-        const enabled = mode === 'on' || mode === 'true';
-        await broadcastSocialEvent('LOCKDOWN', { enabled });
-        await recordCommandAuditLog(rawText, '', `Lockdown ${enabled ? 'ON' : 'OFF'}`);
-        showToast(`Global lockdown ${enabled ? 'ENABLED' : 'DISABLED'}.`, 'info');
-        return true;
-      }
-
-      showToast(`Unknown command: ${cmd}.`, 'error');
-      return false;
-    }
-
-    // =========================================================================
-    // COMMANDS & PUBLIC INBOX MODAL + LOGS MODAL
-    // =========================================================================
-    function openStaffCommandsModal() {
-      const staffSec = document.getElementById('staffOnlyCommandsSection');
-      const isStaff = isAnyStaffUser(currentUser);
-      if (staffSec) staffSec.classList.toggle('hidden', !isStaff);
-      renderPublicInboxList();
-      document.getElementById('staffCommandsModal')?.classList.remove('hidden');
-    }
-    function closeStaffCommandsModal() { document.getElementById('staffCommandsModal')?.classList.add('hidden'); }
-    function prefillChatCommand(prefix) {
-      closeStaffCommandsModal();
-      switchMainTab('global');
-      const input = document.getElementById('globalChatInput');
-      if (input) { input.value = prefix; input.focus(); }
-    }
-
-    async function submitPublicInboxItem(e) {
-      e.preventDefault();
-      if (!currentUser) return;
-      const input = document.getElementById('inboxMessageInput');
-      const text = input ? input.value.trim() : '';
-      if (!text) return;
-      input.value = '';
-      const item = {
-        id: `inb_${Date.now()}`,
-        author: currentUser.username_lower,
-        kind: 'Inbox',
-        text,
-        createdAt: Date.now()
-      };
-      await broadcastSocialEvent('INBOX_ADD', { item });
-      renderPublicInboxList();
-      showToast('Sent to Community Inbox!', 'success');
-    }
-
-    function renderPublicInboxList() {
-      const list = document.getElementById('publicInboxList');
-      const badge = document.getElementById('publicInboxCountBadge');
-      const items = socialState.inbox || [];
-      if (badge) badge.innerText = `${items.length} pending`;
-      if (!list) return;
-      list.innerHTML = items.length
-        ? items.map(it => `
-            <div class="p-2.5 rounded-xl bg-darkCard border border-darkBorder text-xs space-y-1">
-              <div class="flex items-center justify-between text-[10px] text-slate-400">
-                <span class="font-extrabold text-amber-300">@${escapeHTML(it.author)} • ${escapeHTML(it.kind || 'Inbox')}</span>
-                <span>${formatExactTimestamp(it.createdAt)}</span>
-              </div>
-              <div class="text-slate-200 break-words">${escapeHTML(it.text)}</div>
-            </div>
-          `).join('')
-        : `<div class="text-xs text-slate-400 py-3 text-center">Inbox is empty.</div>`;
-    }
-
-    function openLogsViewerModal() {
-      const list = document.getElementById('commandLogsList');
-      const logs = socialState.logs || [];
-      if (list) {
-        list.innerHTML = logs.length
-          ? logs.map(l => `
-              <div class="p-2.5 rounded-xl bg-eclipse-950 border border-darkBorder">
-                <div class="text-amber-300 font-bold">[${formatExactTimestamp(l.createdAt)}] @${escapeHTML(l.actor)} (${escapeHTML(l.rank)})</div>
-                <div class="text-white">${escapeHTML(l.commandText)}</div>
-                ${l.details ? `<div class="text-slate-400 text-[11px]">${escapeHTML(l.details)}</div>` : ''}
-              </div>
-            `).join('')
-          : `<div class="text-slate-400 text-center py-6">No command logs recorded yet.</div>`;
-      }
-      document.getElementById('logsViewerModal')?.classList.remove('hidden');
-    }
-    function closeLogsViewerModal() { document.getElementById('logsViewerModal')?.classList.add('hidden'); }
-
-    // =========================================================================
-    // DIRECT MESSAGES & GROUPS (ISOLATED FROM GLOBAL CHAT)
-    // =========================================================================
-    function updateDmUnreadBadge() {
-      const badge = document.getElementById('navDmUnreadBadge');
-      if (!badge) return;
-      if (unreadDmCount > 0) {
-        badge.innerText = String(unreadDmCount);
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    function openDirectMessageWith(username) {
-      const target = normalizeUserHandle(username);
-      if (!target || !currentUser || target === currentUser.username_lower) return;
-      activeDmPeer = target;
-      switchMainTab('dms');
-    }
-
-    function closeMobileDmConversation() {
-      activeDmPeer = null;
-      renderDMsTab();
-    }
-
-    function renderDMsTab() {
-      if (!currentUser) return;
-      const me = currentUser.username_lower;
-      const peersSet = new Set();
-      (socialState.dms || []).forEach(d => {
-        const f = normalizeUserHandle(d.from);
-        const t = normalizeUserHandle(d.to);
-        if (f === me && t) peersSet.add(t);
-        if (t === me && f) peersSet.add(f);
-      });
-      allUsersCache.forEach(u => {
-        const h = normalizeUserHandle(u.username_lower || u.username);
-        if (h && h !== me && !socialState.deletedAccounts[h]) peersSet.add(h);
-      });
-      if (activeDmPeer) peersSet.add(activeDmPeer);
-
-      const sidebar = document.getElementById('dmThreadsSidebar');
-      const pane = document.getElementById('dmConversationPane');
-      if (window.innerWidth < 640) {
-        sidebar?.classList.toggle('hidden', Boolean(activeDmPeer));
-        pane?.classList.toggle('hidden', !activeDmPeer);
-      } else {
-        sidebar?.classList.remove('hidden');
-        pane?.classList.remove('hidden');
-      }
-
-      const convList = document.getElementById('dmConversationsList');
-      const peers = Array.from(peersSet);
-      if (convList) {
-        convList.innerHTML = peers.map(p => {
-          const isSelected = activeDmPeer === p;
-          const online = isUserCurrentlyOnline(p);
-          const thread = (socialState.dms || []).filter(d => {
-            const f = normalizeUserHandle(d.from);
-            const t = normalizeUserHandle(d.to);
-            return (f === me && t === p) || (f === p && t === me);
-          });
-          const lastMsg = thread[thread.length - 1];
-          const st = getUserStats(p);
-          const subLine = lastMsg
-            ? `${escapeHTML(lastMsg.text)} • ${formatExactTimestamp(lastMsg.createdAt)}`
-            : (online ? 'Online now' : formatRelativeLastSeen(st.last_seen));
-
-          return `
-            <button type="button" onclick="openDirectMessageWith('${escapeHTML(p)}')" class="w-full p-3.5 flex items-center gap-3 text-left transition-all ${isSelected ? 'bg-eclipse-600/20' : 'hover:bg-white/5'}">
-              <div class="relative shrink-0">
-                ${getAvatarIconHtml(p, 'w-10 h-10 text-xs')}
-                <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-darkCard ${online ? 'bg-emerald-400' : 'bg-slate-500'}"></span>
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-1">
-                  <div class="truncate flex items-center gap-1 text-xs">
-                    ${getStyledNameHtml(p)}
-                    ${getVerifiedBadgeHtml(p)}
-                  </div>
-                  ${lastMsg ? `<span class="text-[10px] text-slate-400 shrink-0">Recent</span>` : ''}
-                </div>
-                <div class="text-[11px] text-slate-400 truncate mt-0.5">${subLine}</div>
-              </div>
-            </button>
-          `;
-        }).join('');
-      }
-
-      const headerUser = document.getElementById('activeDmHeaderUser');
-      const msgList = document.getElementById('dmMessagesList');
-
-      if (!activeDmPeer) {
-        if (headerUser) headerUser.innerHTML = `<div class="text-sm font-extrabold text-white">Select a chat</div><div class="text-xs text-slate-400">Direct Message</div>`;
-        if (msgList) msgList.innerHTML = '';
-        return;
-      }
-
-      if (headerUser) {
-        headerUser.innerHTML = `
-          <div class="flex items-center gap-2.5">
-            ${getAvatarIconHtml(activeDmPeer, 'w-8 h-8 text-xs')}
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-white flex items-center gap-1.5">${getStyledNameHtml(activeDmPeer)} ${getVerifiedBadgeHtml(activeDmPeer)} ${getRankBadgeHtml(activeDmPeer)}</div>
-              <div class="text-[10px] text-slate-400">@${escapeHTML(activeDmPeer)}</div>
-            </div>
-          </div>
-        `;
-      }
-
-      const thread = (socialState.dms || []).filter(d => {
-        const f = normalizeUserHandle(d.from);
-        const t = normalizeUserHandle(d.to);
-        return (f === me && t === activeDmPeer) || (f === activeDmPeer && t === me);
-      });
-
-      if (msgList) {
-        msgList.innerHTML = thread.length
-          ? thread.map(d => {
-              const senderHandle = normalizeUserHandle(d.from);
-              const isMine = senderHandle === me;
-              const chatStyle = getChatTextStyleInfo(senderHandle);
-              return `
-                <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'}">
-                  <div class="text-[10px] font-mono text-slate-400 mb-0.5">${formatExactTimestamp(d.createdAt)}</div>
-                  <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm break-words ${getChatBubbleClass(senderHandle) ? `${getChatBubbleClass(senderHandle)} text-white ${isMine ? 'rounded-br-sm' : 'rounded-bl-sm'}` : (isMine ? 'bg-eclipse-600 text-white rounded-br-sm' : 'bg-darkCard border border-darkBorder text-slate-100 rounded-bl-sm')}">
-                    <span class="${chatStyle.animClass}" style="font-family:${chatStyle.fontCss};color:${escapeHTML(chatStyle.color)};">${escapeHTML(d.text)}</span>
-                  </div>
-                </div>
-              `;
-            }).join('')
-          : `<div class="text-center text-xs text-slate-400 py-8">Start your private conversation with @${escapeHTML(activeDmPeer)}!</div>`;
-        msgList.scrollTop = msgList.scrollHeight;
-      }
-    }
-
-    async function sendDirectMessage(e) {
-      e.preventDefault();
-      if (!currentUser || !activeDmPeer) return;
-      const input = document.getElementById('dmMessageInput');
-      const text = input ? input.value.trim() : '';
-      if (!text) return;
-      input.value = '';
-
-      const dmObj = {
-        id: `dm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        from: currentUser.username_lower,
-        to: activeDmPeer,
-        text,
-        createdAt: Date.now()
-      };
-      ingestDirectMessage(dmObj, false);
-
-      await insertGlobalMessageRow(
-        currentUser.username_lower,
-        getUserRankName(currentUser),
-        DM_EVENT_PREFIX + JSON.stringify(dmObj)
-      );
-    }
-
-    function openCreateGroupModal() { document.getElementById('createGroupModal')?.classList.remove('hidden'); }
-    function closeCreateGroupModal() { document.getElementById('createGroupModal')?.classList.add('hidden'); }
-    function submitNewGroupChat(e) {
-      e.preventDefault();
-      closeCreateGroupModal();
-      showToast('Group created!', 'success');
-    }
-    function handleDmImageUpload() { showToast('Image attached!', 'info'); }
-
-    // =========================================================================
-    // ONLINE DIRECTORY (EXACT v1.8.1 LAYOUT & LIVE STATUS)
-    // =========================================================================
-    function updateOnlineCountersUI() {
-      const validUsers = allUsersCache.filter(u => !socialState.deletedAccounts[normalizeUserHandle(u.username_lower || u.username)]);
-      const total = Math.max(1, validUsers.length);
-      const onlineCount = Math.max(1, validUsers.filter(u => isUserCurrentlyOnline(u.username_lower || u.username)).length);
-      const headerEl = document.getElementById('headerOnlineCountText');
-      const badgeEl = document.getElementById('navOnlineBadge');
-      const pillOnline = document.getElementById('onlinePillCount');
-      const pillTotal = document.getElementById('totalAccountsPillCount');
-      if (headerEl) headerEl.innerText = `${onlineCount} online`;
-      if (badgeEl) badgeEl.innerText = String(onlineCount);
-      if (pillOnline) pillOnline.innerText = `● ${onlineCount} Online`;
-      if (pillTotal) pillTotal.innerText = `${total} Total`;
-    }
-
-    function setOnlineDirectoryFilter(mode) {
-      onlineDirectoryFilter = mode === 'online' ? 'online' : 'all';
-      document.getElementById('onlineFilterAllBtn').className = onlineDirectoryFilter === 'all'
-        ? 'px-3.5 py-1.5 rounded-xl bg-eclipse-600 text-white text-xs font-extrabold transition-all'
-        : 'px-3.5 py-1.5 rounded-xl text-slate-400 hover:text-white text-xs font-bold transition-all';
-      document.getElementById('onlineFilterOnlineBtn').className = onlineDirectoryFilter === 'online'
-        ? 'px-3.5 py-1.5 rounded-xl bg-eclipse-600 text-white text-xs font-extrabold transition-all'
-        : 'px-3.5 py-1.5 rounded-xl text-slate-400 hover:text-white text-xs font-bold transition-all';
-      renderOnlineTab();
-    }
-
-    function renderOnlineTab() {
-      updateOnlineCountersUI();
-      const grid = document.getElementById('onlineUsersGrid');
-      if (!grid) return;
-      const query = (document.getElementById('onlineSearchInput')?.value || '').trim().toLowerCase();
-      const me = currentUser ? currentUser.username_lower : '';
-
-      let users = allUsersCache.filter(u => {
-        const handle = normalizeUserHandle(u.username_lower || u.username);
-        if (!handle || socialState.deletedAccounts[handle]) return false;
-        if (onlineDirectoryFilter === 'online' && !isUserCurrentlyOnline(handle)) return false;
-        if (query) {
-          const rank = getUserRankName(handle).toLowerCase();
-          const disp = getUserDisplayName(handle).toLowerCase();
-          return handle.includes(query) || disp.includes(query) || rank.includes(query);
-        }
-        return true;
-      });
-
-      users.sort((a, b) => {
-        const ha = normalizeUserHandle(a.username_lower || a.username);
-        const hb = normalizeUserHandle(b.username_lower || b.username);
-        if (ha === me) return -1;
-        if (hb === me) return 1;
-        return (isUserCurrentlyOnline(hb) ? 1 : 0) - (isUserCurrentlyOnline(ha) ? 1 : 0);
-      });
-
-      grid.innerHTML = users.map(u => {
-        const handle = normalizeUserHandle(u.username_lower || u.username);
-        const online = isUserCurrentlyOnline(handle);
-        const isMe = handle === me;
-        const st = getUserStats(handle);
-        const statusSubtitle = online
-          ? `<span class="text-emerald-400 font-semibold">Online now</span>`
-          : `<span class="text-slate-400">${escapeHTML(formatRelativeLastSeen(st.last_seen))}</span>`;
-
-        return `
-          <div class="p-3.5 rounded-2xl bg-darkCard border border-darkBorder flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="relative shrink-0">
-                ${getAvatarIconHtml(handle, 'w-11 h-11 text-sm')}
-                <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-darkCard ${online ? 'bg-emerald-400' : 'bg-slate-500'}"></span>
-              </div>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" onclick="openUserProfile('${escapeHTML(handle)}')" class="hover:underline flex items-center gap-1 truncate text-sm">
-                    ${getStyledNameHtml(handle)}
-                    ${getVerifiedBadgeHtml(handle)}
-                  </button>
-                  ${getRankBadgeHtml(handle)}
-                  ${isMe ? `<span class="px-2 py-0.5 rounded-full border border-white/20 text-[10px] font-bold text-slate-300">You</span>` : ''}
-                </div>
-                <div class="text-[11px] truncate mt-0.5">${statusSubtitle}</div>
-              </div>
-            </div>
-
-            <div class="shrink-0">
-              ${isMe
-                ? `<button type="button" onclick="openUserProfile('${escapeHTML(handle)}')" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-extrabold">Profile</button>`
-                : `<button type="button" onclick="openDirectMessageWith('${escapeHTML(handle)}')" class="px-3.5 py-1.5 rounded-xl bg-eclipse-950 hover:bg-eclipse-600 border border-darkBorder text-white text-xs font-extrabold transition-all">DM</button>`}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // POLLS & DAILY TEMPORARY MODERATOR ELECTION
-    // =========================================================================
-    function openCreatePollModal() {
-      const container = document.getElementById('pollOptionsInputsContainer');
-      if (container) {
-        container.innerHTML = `
-          <input type="text" class="poll-opt-input w-full px-3 py-2 bg-eclipse-950 border border-darkBorder rounded-xl text-xs text-white" placeholder="Option 1" required>
-          <input type="text" class="poll-opt-input w-full px-3 py-2 bg-eclipse-950 border border-darkBorder rounded-xl text-xs text-white" placeholder="Option 2" required>
-        `;
-      }
-      document.getElementById('createPollModal')?.classList.remove('hidden');
-    }
-    function closeCreatePollModal() { document.getElementById('createPollModal')?.classList.add('hidden'); }
-    function addPollOptionInput() {
-      const container = document.getElementById('pollOptionsInputsContainer');
-      if (!container) return;
-      const idx = container.querySelectorAll('.poll-opt-input').length + 1;
-      container.insertAdjacentHTML('beforeend', `<input type="text" class="poll-opt-input w-full px-3 py-2 bg-eclipse-950 border border-darkBorder rounded-xl text-xs text-white" placeholder="Option ${idx}">`);
-    }
-    async function submitNewGlobalPoll(e) {
-      e.preventDefault();
-      if (!currentUser) return;
-      const question = document.getElementById('pollQuestionInput')?.value.trim();
-      const opts = Array.from(document.querySelectorAll('.poll-opt-input')).map(i => i.value.trim()).filter(Boolean);
-      const amt = Math.max(1, Number(document.getElementById('pollDurationAmountInput')?.value || 60));
-      const unit = document.getElementById('pollDurationUnitInput')?.value || 'minutes';
-      const durationMs = Math.min(24 * 3600 * 1000, unit === 'hours' ? amt * 3600 * 1000 : amt * 60 * 1000);
-      if (!question || opts.length < 2) { showToast('Enter a question and at least 2 options.', 'error'); return; }
-      const poll = {
-        id: `poll_${Date.now()}`,
-        author: currentUser.username_lower,
-        question,
-        options: opts,
-        votes: {},
-        createdAt: Date.now(),
-        expiresAt: Date.now() + durationMs
-      };
-      document.getElementById('pollQuestionInput').value = '';
-      closeCreatePollModal();
-      await broadcastSocialEvent('POLL_CREATE', { poll });
-      renderPollsTab();
-      showToast('Poll launched!', 'success');
-    }
-    async function voteOnCommunityPoll(pollId, optIndex) {
-      if (!currentUser) return;
-      await broadcastSocialEvent('POLL_VOTE', { pollId, voter: currentUser.username_lower, optionIndex: optIndex });
-      renderPollsTab();
-    }
-    function getTodayElectionDateStr() { return new Date().toISOString().slice(0, 10); }
-
-    function renderPollsTab() {
-      const dateHeading = document.getElementById('dailyElectionDateHeading');
-      const todayKey = getTodayElectionDateStr();
-      if (dateHeading) dateHeading.innerText = todayKey;
-
-      const standingsGrid = document.getElementById('dailyModStandingsGrid');
-      if (standingsGrid) {
-        const votesToday = (socialState.dailyModVotes || {})[todayKey] || {};
-        const tally = {};
-        Object.values(votesToday).forEach(cand => {
-          const c = normalizeUserHandle(cand);
-          if (c) tally[c] = (tally[c] || 0) + 1;
-        });
-        const sorted = Object.entries(tally).sort((a, b) => b[1] - a[1]);
-        standingsGrid.innerHTML = sorted.length
-          ? sorted.map(([cand, count], i) => `
-              <div class="p-3 rounded-2xl bg-eclipse-950 border border-darkBorder flex items-center justify-between">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="font-mono text-xs font-extrabold text-amber-400">#${i + 1}</span>
-                  ${getAvatarIconHtml(cand, 'w-8 h-8 text-xs')}
-                  <span class="text-xs font-extrabold text-white truncate">${escapeHTML(getUserDisplayName(cand))}</span>
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 font-mono text-xs font-extrabold">${count} vote${count === 1 ? '' : 's'}</span>
-              </div>
-            `).join('')
-          : `<div class="col-span-full text-xs text-slate-400">No Daily Mod votes cast yet today. Click "View My Ballot" to vote!</div>`;
-      }
-
-      const list = document.getElementById('pollsTabActiveList');
-      if (!list) return;
-      const now = Date.now();
-      const polls = socialState.polls || [];
-      list.innerHTML = polls.length
-        ? polls.map(p => {
-            const totalVotes = Object.keys(p.votes || {}).length;
-            const myVote = currentUser ? (p.votes || {})[currentUser.username_lower] : undefined;
-            const isClosed = p.expiresAt && Number(p.expiresAt) <= now;
-            return `
-              <div class="p-4 rounded-2xl bg-eclipse-950 border border-darkBorder space-y-2.5">
-                <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-amber-300">
-                  <i class="fa-solid fa-square-poll-vertical"></i>
-                  <span>${escapeHTML(p.question)}</span>
-                </div>
-                <div class="space-y-2">
-                  ${(p.options || []).map((opt, idx) => {
-                    const count = Object.values(p.votes || {}).filter(v => v === idx).length;
-                    const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
-                    const picked = myVote === idx;
-                    return `
-                      <button type="button" ${isClosed ? 'disabled' : ''} onclick="voteOnCommunityPoll('${escapeHTML(p.id)}', ${idx})" class="w-full p-2.5 rounded-xl bg-darkCard border ${picked ? 'border-amber-400' : 'border-darkBorder'} text-left space-y-1.5 transition-all">
-                        <div class="flex items-center justify-between text-xs font-bold text-white">
-                          <span>${escapeHTML(opt)} ${picked ? '✓' : ''}</span>
-                          <span class="font-mono text-amber-300">${pct}% (${count})</span>
-                        </div>
-                        <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                          <div class="h-full bg-amber-400 rounded-full" style="width:${pct}%"></div>
-                        </div>
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-                <div class="text-[11px] text-slate-400">${totalVotes} votes • ${isClosed ? 'Closed' : 'Open'}</div>
-              </div>
-            `;
-          }).join('')
-        : `<div class="text-xs text-slate-400">No active community polls yet. Click "+ New Poll" to start one!</div>`;
-    }
-
-    function openDailyModElectionModal() {
-      if (!currentUser) return;
-      const list = document.getElementById('dailyModCandidatesList');
-      const me = currentUser.username_lower;
-      const todayKey = getTodayElectionDateStr();
-      const existingVote = ((socialState.dailyModVotes || {})[todayKey] || {})[me] || '';
-      selectedDailyCandidate = existingVote || null;
-
-      const candidates = allUsersCache
-        .map(u => normalizeUserHandle(u.username_lower || u.username))
-        .filter(u => u && u !== me && !isAdminUser(u));
-
-      if (list) {
-        list.innerHTML = candidates.length
-          ? candidates.map(c => {
-              const isSelected = selectedDailyCandidate === c;
-              return `
-                <button type="button" onclick="selectDailyModCandidate('${escapeHTML(c)}')" class="w-full p-3 rounded-2xl border ${isSelected ? 'bg-amber-500/25 border-amber-400' : 'bg-eclipse-950 border-darkBorder hover:border-amber-400/50'} flex items-center justify-between text-left transition-all">
-                  <div class="flex items-center gap-2.5">
-                    ${getAvatarIconHtml(c, 'w-8 h-8 text-xs')}
-                    <div>
-                      <div class="text-xs font-extrabold text-white">${escapeHTML(getUserDisplayName(c))}</div>
-                      <div class="text-[10px] text-slate-400">@${escapeHTML(c)}</div>
-                    </div>
-                  </div>
-                  <span class="text-xs font-extrabold ${isSelected ? 'text-amber-300' : 'text-slate-500'}">${isSelected ? 'Selected ✓' : 'Select'}</span>
-                </button>
-              `;
-            }).join('')
-          : `<div class="text-xs text-slate-400 p-3 text-center">No eligible candidates available yet.</div>`;
-      }
-      document.getElementById('dailyModElectionModal')?.classList.remove('hidden');
-    }
-    function selectDailyModCandidate(cand) { selectedDailyCandidate = normalizeUserHandle(cand); openDailyModElectionModal(); }
-    function closeDailyModElectionModal() { document.getElementById('dailyModElectionModal')?.classList.add('hidden'); }
-    async function submitDailyModVote() {
-      if (!currentUser) return;
-      const me = currentUser.username_lower;
-      const todayKey = getTodayElectionDateStr();
-      if (((socialState.dailyModVotes || {})[todayKey] || {})[me]) {
-        showToast('Your vote is already locked in for today!', 'info');
-        closeDailyModElectionModal();
-        return;
-      }
-      if (!selectedDailyCandidate || selectedDailyCandidate === me) {
-        showToast('Select another member to vote for first.', 'error');
-        return;
-      }
-      await broadcastSocialEvent('DAILY_MOD_VOTE', { voteDate: todayKey, voter: me, candidate: selectedDailyCandidate });
-      if (supabaseClient) {
-        try {
-          await supabaseClient.from('daily_mod_votes').upsert([{
-            vote_date: todayKey,
-            voter_username: me,
-            candidate_username: selectedDailyCandidate
-          }], { onConflict: 'vote_date,voter_username' });
-        } catch (e) {}
-      }
-      closeDailyModElectionModal();
-      renderPollsTab();
-      showToast(`Locked in your Daily Mod vote for @${selectedDailyCandidate}!`, 'success');
-    }
-
-    // =========================================================================
-    // SOCIAL FEED (CLIPS & SHORTS)
-    // =========================================================================
-    function setFeedFilter(mode) {
-      currentFeedFilter = mode === 'following' ? 'following' : 'foryou';
-      document.getElementById('feedFilterFollowing').className = currentFeedFilter === 'following'
-        ? 'text-sm font-extrabold text-white border-b-2 border-white pb-1 transition-all'
-        : 'text-sm font-bold text-white/65 hover:text-white pb-1 transition-all';
-      document.getElementById('feedFilterForYou').className = currentFeedFilter === 'foryou'
-        ? 'text-sm font-extrabold text-white border-b-2 border-white pb-1 transition-all'
-        : 'text-sm font-bold text-white/65 hover:text-white pb-1 transition-all';
-      renderFeedTab();
-    }
-
-    function openCreatePostModal() {
-      pendingPostMedia = null;
-      const prev = document.getElementById('postMediaPreviewBox');
-      if (prev) { prev.innerHTML = ''; prev.classList.add('hidden'); }
-      document.getElementById('postCaptionInput').value = '';
-      document.getElementById('createPostModal')?.classList.remove('hidden');
-    }
-    function closeCreatePostModal() { document.getElementById('createPostModal')?.classList.add('hidden'); }
-
-    function previewNewPostMedia(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const isVideo = String(file.type || '').startsWith('video/');
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const dataUrl = isVideo ? reader.result : await compressImageDataUrl(reader.result, 960, 0.8);
-        pendingPostMedia = { dataUrl, isVideo };
-        const prev = document.getElementById('postMediaPreviewBox');
-        if (prev) {
-          prev.innerHTML = isVideo
-            ? `<video src="${dataUrl}" controls muted class="max-h-48 rounded-xl"></video>`
-            : `<img src="${dataUrl}" class="max-h-48 rounded-xl object-contain" />`;
-          prev.classList.remove('hidden');
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function submitNewSocialPost(e) {
-      e.preventDefault();
-      if (!currentUser || !pendingPostMedia) { showToast('Choose a photo or video first!', 'error'); return; }
-      const caption = document.getElementById('postCaptionInput')?.value.trim() || '';
-      const post = {
-        id: `post_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        author: currentUser.username_lower,
-        mediaUrl: pendingPostMedia.dataUrl,
-        isVideo: !!pendingPostMedia.isVideo,
-        caption,
-        likes: [],
-        favorites: [],
-        comments: [],
-        createdAt: Date.now()
-      };
-      await broadcastSocialEvent('POST_CREATE', { post });
-      closeCreatePostModal();
-      renderFeedTab();
-      showToast('Published to Feed!', 'success');
-    }
-
-    async function togglePostLike(postId) {
-      if (!currentUser) return;
-      const post = socialState.posts.find(p => p.id === postId);
-      if (!post) return;
-      if (!Array.isArray(post.likes)) post.likes = [];
-      const me = currentUser.username_lower;
-      const liked = post.likes.includes(me);
-      await broadcastSocialEvent('POST_LIKE', { postId, username_lower: me, liked: !liked });
-      renderFeedTab();
-    }
-
-    async function togglePostFavorite(postId) {
-      if (!currentUser) return;
-      const post = socialState.posts.find(p => p.id === postId);
-      if (!post) return;
-      if (!Array.isArray(post.favorites)) post.favorites = [];
-      const me = currentUser.username_lower;
-      const fav = post.favorites.includes(me);
-      await broadcastSocialEvent('POST_FAVORITE', { postId, username_lower: me, favorited: !fav });
-      renderFeedTab();
-    }
-
-    function openPostDetailModal(postId) {
-      const post = socialState.posts.find(p => p.id === postId);
-      if (!post) return;
-      activeModalPostId = postId;
-      const author = normalizeUserHandle(post.author);
-      const isMeOrStaff = currentUser && (author === currentUser.username_lower || isAnyStaffUser(currentUser));
-      document.getElementById('postModalAuthorInfo').innerHTML = `${getAvatarIconHtml(author, 'w-8 h-8 text-xs')}<div><div class="text-xs font-extrabold text-white">${escapeHTML(getUserDisplayName(author))}</div><div class="text-[10px] text-slate-400">@${escapeHTML(author)}</div></div>`;
-      document.getElementById('postModalAuthorInfo').onclick = () => { closePostDetailModal(); openUserProfile(author); };
-      document.getElementById('postModalAdminDeleteBtn')?.classList.toggle('hidden', !isMeOrStaff);
-      document.getElementById('postModalMediaContainer').innerHTML = post.isVideo
-        ? `<video src="${escapeHTML(post.mediaUrl)}" controls autoplay loop class="max-h-56 w-auto"></video>`
-        : `<img src="${escapeHTML(post.mediaUrl)}" class="max-h-56 w-auto object-contain" />`;
-      document.getElementById('postModalCaption').innerText = post.caption || '';
-      const comments = Array.isArray(post.comments) ? post.comments : [];
-      document.getElementById('postModalCommentCountHeader').innerText = `${comments.length} comment${comments.length === 1 ? '' : 's'}`;
-      document.getElementById('postModalCommentsList').innerHTML = comments.length
-        ? comments.map(c => `
-            <div class="flex items-start gap-2 text-xs">
-              ${getAvatarIconHtml(c.author, 'w-7 h-7 text-[10px]')}
-              <div class="flex-1 min-w-0">
-                <span class="font-extrabold text-white">@${escapeHTML(c.author)}</span>
-                <p class="text-slate-200 break-words">${escapeHTML(c.text)}</p>
-              </div>
-            </div>
-          `).join('')
-        : `<div class="text-center text-xs text-slate-500 py-4">No comments yet. Be the first!</div>`;
-      if (currentUser) {
-        document.getElementById('commentComposerAvatar').innerHTML = getAvatarIconHtml(currentUser.username_lower, 'w-8 h-8 text-xs');
-      }
-      document.getElementById('postDetailModal')?.classList.remove('hidden');
-    }
-    function closePostDetailModal() { document.getElementById('postDetailModal')?.classList.add('hidden'); }
-
-    async function submitPostComment(e) {
-      e.preventDefault();
-      if (!currentUser || !activeModalPostId) return;
-      const input = document.getElementById('postCommentInput');
-      const text = input ? input.value.trim() : '';
-      if (!text) return;
-      input.value = '';
-      const comment = { id: `cmt_${Date.now()}`, author: currentUser.username_lower, text, createdAt: Date.now() };
-      await broadcastSocialEvent('POST_COMMENT', { postId: activeModalPostId, comment });
-      openPostDetailModal(activeModalPostId);
-      renderFeedTab();
-    }
-
-    async function deleteActiveModalPost() {
-      if (!activeModalPostId) return;
-      await broadcastSocialEvent('POST_DELETE', { postId: activeModalPostId });
-      closePostDetailModal();
-      renderFeedTab();
-      showToast('Post deleted.', 'info');
-    }
-
-    function renderFeedTab() {
-      const list = document.getElementById('socialFeedList');
-      if (!list) return;
-      const me = currentUser ? currentUser.username_lower : '';
-      const followingList = Array.isArray(socialState.follows[me]) ? socialState.follows[me] : [];
-      let posts = socialState.posts || [];
-      if (currentFeedFilter === 'following') {
-        posts = posts.filter(p => followingList.includes(normalizeUserHandle(p.author)) || normalizeUserHandle(p.author) === me);
-      }
-
-      if (posts.length === 0) {
-        list.innerHTML = `
-          <div class="h-full w-full flex flex-col items-center justify-center p-6 text-center space-y-3">
-            <div class="w-16 h-16 rounded-3xl bg-white/10 text-rose-400 flex items-center justify-center text-2xl">
-              <i class="fa-solid fa-clapperboard"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-white">${currentFeedFilter === 'following' ? 'No posts from people you follow' : 'No clips or photos yet'}</h3>
-            <p class="text-xs text-slate-400 max-w-xs">Tap the pink <strong>+ Post</strong> button in the top right to share a clip or photo!</p>
-            <button type="button" onclick="openCreatePostModal()" class="px-5 py-2.5 rounded-full bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs shadow-lg">+ Create First Post</button>
-          </div>
-        `;
-        return;
-      }
-
-      list.innerHTML = posts.map(p => {
-        const author = normalizeUserHandle(p.author);
-        const likes = Array.isArray(p.likes) ? p.likes : [];
-        const favs = Array.isArray(p.favorites) ? p.favorites : [];
-        const comments = Array.isArray(p.comments) ? p.comments : [];
-        const isLiked = me && likes.includes(me);
-        const isFav = me && favs.includes(me);
-
-        return `
-          <div class="snap-start relative w-full h-full flex items-center justify-center bg-black overflow-hidden">
-            ${p.isVideo
-              ? `<video src="${escapeHTML(p.mediaUrl)}" loop muted playsinline autoplay onclick="this.muted=!this.muted" class="w-full h-full object-contain"></video>`
-              : `<img src="${escapeHTML(p.mediaUrl)}" alt="Post" onclick="openImageLightbox('${escapeHTML(p.mediaUrl)}')" class="w-full h-full object-contain cursor-zoom-in" />`}
-
-            <div class="absolute right-3 bottom-20 z-20 flex flex-col items-center gap-4">
-              <button type="button" onclick="openUserProfile('${escapeHTML(author)}')">
-                ${getAvatarIconHtml(author, 'w-11 h-11 text-sm')}
-              </button>
-              <button type="button" onclick="togglePostLike('${escapeHTML(p.id)}')" class="flex flex-col items-center gap-1 text-white">
-                <div class="w-11 h-11 rounded-full bg-black/55 backdrop-blur-md flex items-center justify-center text-lg ${isLiked ? 'text-rose-500' : 'text-white'}">
-                  <i class="fa-solid fa-heart"></i>
-                </div>
-                <span class="text-[11px] font-extrabold">${likes.length}</span>
-              </button>
-              <button type="button" onclick="openPostDetailModal('${escapeHTML(p.id)}')" class="flex flex-col items-center gap-1 text-white">
-                <div class="w-11 h-11 rounded-full bg-black/55 backdrop-blur-md flex items-center justify-center text-lg">
-                  <i class="fa-solid fa-comment-dots"></i>
-                </div>
-                <span class="text-[11px] font-extrabold">${comments.length}</span>
-              </button>
-              <button type="button" onclick="togglePostFavorite('${escapeHTML(p.id)}')" class="flex flex-col items-center gap-1 text-white">
-                <div class="w-11 h-11 rounded-full bg-black/55 backdrop-blur-md flex items-center justify-center text-lg ${isFav ? 'text-amber-400' : 'text-white'}">
-                  <i class="fa-solid fa-bookmark"></i>
-                </div>
-                <span class="text-[11px] font-extrabold">${favs.length}</span>
-              </button>
-            </div>
-
-            <div class="absolute left-4 right-20 bottom-6 z-20 space-y-1.5 text-left">
-              <button type="button" onclick="openUserProfile('${escapeHTML(author)}')" class="flex items-center gap-1.5 text-sm font-extrabold text-white hover:underline">
-                <span>@${escapeHTML(author)}</span>
-                ${getVerifiedBadgeHtml(author)}
-              </button>
-              ${p.caption ? `<p class="text-xs sm:text-sm text-white/95 line-clamp-2">${escapeHTML(p.caption)}</p>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // PROFILE & SIDE-BY-SIDE PANGRAM / PFP RING PREVIEWS
-    // =========================================================================
-    function openUserProfile(username) {
-      currentProfileUsername = normalizeUserHandle(username) || (currentUser ? currentUser.username_lower : '');
-      currentProfileSubTab = 'posts';
-      switchMainTab('profile');
-    }
-
-    function setProfileSubTab(sub) {
-      currentProfileSubTab = sub;
-      ['posts', 'favorites', 'liked'].forEach(k => {
-        const btn = document.getElementById(`profSubTab${k[0].toUpperCase() + k.slice(1)}`);
-        if (btn) {
-          btn.className = k === sub
-            ? 'pb-2.5 text-xs font-extrabold text-white border-b-2 border-white flex items-center gap-1.5'
-            : 'pb-2.5 text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1.5';
-        }
-      });
-      renderProfileTab();
-    }
-
-    async function toggleFollowUser(targetUser) {
-      if (!currentUser) return;
-      const me = currentUser.username_lower;
-      const target = normalizeUserHandle(targetUser);
-      if (!target || target === me) return;
-      const list = Array.isArray(socialState.follows[me]) ? socialState.follows[me] : [];
-      const isFollowing = list.includes(target);
-      await broadcastSocialEvent('FOLLOW_TOGGLE', { follower: me, target, following: !isFollowing });
-      renderProfileTab();
-    }
-
-    function renderProfileTab() {
-      const target = currentProfileUsername || (currentUser ? currentUser.username_lower : '');
-      if (!target) return;
-      const me = currentUser ? currentUser.username_lower : '';
-      const isMe = target === me;
-      const prof = getProfileCustomization(target);
-
-      const card = document.getElementById('profileHeaderCard');
-      if (card) {
-        card.style.backgroundImage = prof.bannerUrl ? `url('${prof.bannerUrl}')` : '';
-      }
-      document.getElementById('profileAvatarContainer').innerHTML = `
-        <div class="relative">
-          ${getAvatarIconHtml(target, 'w-20 h-20 text-2xl')}
-          ${isMe ? `<button type="button" onclick="openEditProfileModal()" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-rose-500 text-white text-xs flex items-center justify-center shadow"><i class="fa-solid fa-camera"></i></button>` : ''}
-        </div>
-      `;
-      document.getElementById('profileDisplayNameRow').innerHTML = `
-        ${getStyledNameHtml(target)}
-        ${getVerifiedBadgeHtml(target)}
-        <span class="text-xs font-mono text-slate-400">@${escapeHTML(target)}</span>
-        ${getRankBadgeHtml(target)}
-        ${isVipUser(target) ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold">👑 VIP</span>` : ''}
-      `;
-      document.getElementById('profileBioText').innerText = prof.bio || 'Hey there! I am using Eclipse.';
-
-      const actionsEl = document.getElementById('profileActionButtons');
-      if (actionsEl) {
-        if (isMe) {
-          actionsEl.innerHTML = `
-            <button type="button" onclick="openEditProfileModal()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold">Edit profile</button>
-            <label class="px-3.5 py-2 rounded-xl bg-darkCard hover:bg-white/10 border border-darkBorder text-slate-200 text-xs font-bold cursor-pointer flex items-center gap-1.5">
-              <i class="fa-regular fa-image"></i> Change Background
-              <input type="file" accept="image/*" onchange="handleProfileBannerUpload(event)" class="hidden" />
-            </label>
-          `;
-        } else {
-          const followingList = Array.isArray(socialState.follows[me]) ? socialState.follows[me] : [];
-          const isFollowing = followingList.includes(target);
-          actionsEl.innerHTML = `
-            <button type="button" onclick="toggleFollowUser('${escapeHTML(target)}')" class="px-4 py-2 rounded-xl ${isFollowing ? 'bg-white/15 text-white' : 'bg-rose-500 text-white'} text-xs font-extrabold">${isFollowing ? 'Following ✓' : 'Follow'}</button>
-            <button type="button" onclick="openDirectMessageWith('${escapeHTML(target)}')" class="px-4 py-2 rounded-xl bg-darkCard border border-darkBorder text-white text-xs font-extrabold">DM</button>
-          `;
-        }
-      }
-
-      const followersCount = Object.values(socialState.follows || {}).filter(arr => Array.isArray(arr) && arr.includes(target)).length;
-      const followingCount = Array.isArray(socialState.follows[target]) ? socialState.follows[target].length : 0;
-      const userPosts = (socialState.posts || []).filter(p => normalizeUserHandle(p.author) === target);
-      const totalLikes = userPosts.reduce((sum, p) => sum + (Array.isArray(p.likes) ? p.likes.length : 0), 0);
-
-      document.getElementById('profileStatFollowers').innerText = String(followersCount);
-      document.getElementById('profileStatFollowing').innerText = String(followingCount);
-      document.getElementById('profileStatLikes').innerText = String(totalLikes);
-
-      const postsGrid = document.getElementById('profilePostsGrid');
-      if (postsGrid) {
-        let filteredPosts = userPosts;
-        if (currentProfileSubTab === 'favorites') {
-          filteredPosts = (socialState.posts || []).filter(p => Array.isArray(p.favorites) && p.favorites.includes(target));
-        } else if (currentProfileSubTab === 'liked') {
-          filteredPosts = (socialState.posts || []).filter(p => Array.isArray(p.likes) && p.likes.includes(target));
-        }
-        postsGrid.innerHTML = filteredPosts.length
-          ? filteredPosts.map(p => `<div onclick="openPostDetailModal('${escapeHTML(p.id)}')" class="aspect-[9/16] rounded-xl overflow-hidden bg-black border border-white/10 cursor-pointer">${p.isVideo ? `<video src="${escapeHTML(p.mediaUrl)}" muted class="w-full h-full object-cover"></video>` : `<img src="${escapeHTML(p.mediaUrl)}" class="w-full h-full object-cover" />`}</div>`).join('')
-          : `<div class="col-span-full py-12 text-center text-xs text-slate-400">No posts yet.</div>`;
-      }
-    }
-
-    function handleProfileBannerUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !currentUser) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const u = currentUser.username_lower;
-        const prof = getProfileCustomization(u);
-        prof.bannerUrl = await compressImageDataUrl(reader.result, 1080, 0.78);
-        await broadcastSocialEvent('PROFILE_UPDATE', { username_lower: u, profile: prof });
-        if (supabaseClient) {
-          try { await supabaseClient.from('users').update({ profile_bg_url: prof.bannerUrl }).eq('username_lower', u); } catch (err) {}
-        }
-        renderProfileTab();
-        showToast('Background updated!', 'success');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    let pendingAvatarDataUrl = null;
-    function openEditProfileModal() {
-      if (!currentUser) return;
-      const prof = getProfileCustomization(currentUser.username_lower);
-      pendingAvatarDataUrl = null;
-      document.getElementById('editDisplayNameInput').value = prof.displayName || currentUser.display_name || currentUser.username_lower;
-      document.getElementById('editBioInput').value = prof.bio || '';
-      document.getElementById('editNameFontSelect').value = prof.nameFont || 'sans';
-      document.getElementById('editNameColorInput').value = prof.nameColor || '#ffffff';
-      document.getElementById('editNameAnimSelect').value = prof.nameAnim || 'none';
-      document.getElementById('editChatFontSelect').value = prof.chatFont || 'sans';
-      document.getElementById('editChatColorInput').value = prof.chatColor || '#ffffff';
-      document.getElementById('editChatAnimSelect').value = prof.chatAnim || 'none';
-      const bubbleSelect = document.getElementById('editChatBubbleSelect');
-      if (bubbleSelect) bubbleSelect.value = prof.chatBubble || 'default';
-      document.getElementById('editPfpRingSelect').value = prof.pfpRing || 'none';
-      updateProfileCustomizerPreviews();
-      document.getElementById('editProfileModal')?.classList.remove('hidden');
-    }
-    function closeEditProfileModal() { document.getElementById('editProfileModal')?.classList.add('hidden'); }
-
-    function handleAvatarFileUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        pendingAvatarDataUrl = await compressImageDataUrl(reader.result, 360, 0.82);
-        updateProfileCustomizerPreviews();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function updateProfileCustomizerPreviews() {
-      const fontKey = document.getElementById('editNameFontSelect')?.value || 'sans';
-      const color = document.getElementById('editNameColorInput')?.value || '#ffffff';
-      const anim = document.getElementById('editNameAnimSelect')?.value || 'none';
-      const ring = document.getElementById('editPfpRingSelect')?.value || 'none';
-
-      const pangramEl = document.getElementById('pangramLivePreviewText');
-      if (pangramEl) {
-        pangramEl.style.fontFamily = getFontFamilyCss(fontKey);
-        pangramEl.style.color = color;
-        pangramEl.className = `text-sm font-extrabold leading-relaxed break-words ${anim !== 'none' ? `name-anim-${anim}` : ''}`;
-      }
-
-      const chatFontKey = document.getElementById('editChatFontSelect')?.value || 'sans';
-      const chatColor = document.getElementById('editChatColorInput')?.value || '#ffffff';
-      const chatAnim = document.getElementById('editChatAnimSelect')?.value || 'none';
-      const chatPangramEl = document.getElementById('chatPangramLivePreviewText');
-      if (chatPangramEl) {
-        chatPangramEl.style.fontFamily = getFontFamilyCss(chatFontKey);
-        chatPangramEl.style.color = chatColor;
-        chatPangramEl.className = `text-sm font-semibold leading-relaxed break-words ${chatAnim !== 'none' ? `name-anim-${chatAnim}` : ''}`;
-      }
-
-      const selectedBubble = document.getElementById('editChatBubbleSelect')?.value || 'default';
-      const hasVip = currentUser ? isVipUser(currentUser.username_lower) : false;
-      const statusPill = document.getElementById('bubblePreviewStatusPill');
-      const lockNote = document.getElementById('vipBubbleLockNote');
-      if (statusPill) {
-        if (hasVip) {
-          statusPill.innerText = 'VIP Unlocked';
-          statusPill.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-extrabold';
-        } else {
-          statusPill.innerText = 'VIP Locked';
-          statusPill.className = 'px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[9px] font-extrabold';
-        }
-      }
-      if (lockNote) {
-        lockNote.innerText = hasVip
-          ? 'VIP Active! Your chosen bubble will appear on all your messages.'
-          : 'Previewing VIP bubbles — unlock VIP in the Shop to equip!';
-      }
-
-      if (currentUser) {
-        const u = currentUser.username_lower;
-        const previewAvatar = document.getElementById('bubblePreviewAvatar');
-        const previewHeader = document.getElementById('bubblePreviewHeader');
-        const previewBox = document.getElementById('bubblePreviewMessageBox');
-        const previewText = document.getElementById('bubblePreviewMessageText');
-        if (previewAvatar) previewAvatar.innerHTML = getAvatarIconHtml(u, 'w-7 h-7 text-[10px]');
-        if (previewHeader) {
-          previewHeader.innerHTML = `${getStyledNameHtml(u)} ${getVerifiedBadgeHtml(u)} ${getRankBadgeHtml(u)} <span class="font-mono text-[9px] text-slate-400">Now</span>`;
-        }
-        if (previewBox) {
-          const bubbleCls = selectedBubble !== 'default' ? `chat-bubble-${selectedBubble} text-white` : 'bg-eclipse-600 text-white';
-          previewBox.className = `px-3.5 py-2 rounded-2xl rounded-bl-sm text-xs break-words max-w-full transition-all ${bubbleCls}`;
-        }
-        if (previewText) {
-          previewText.style.fontFamily = getFontFamilyCss(chatFontKey);
-          previewText.style.color = chatColor;
-          previewText.className = chatAnim !== 'none' ? `name-anim-${chatAnim}` : '';
-        }
-      }
-
-      const ringBox = document.getElementById('pfpRingLivePreviewContainer');
-      if (ringBox && currentUser) {
-        const ringClass = getPfpRingClass(ring);
-        const prof = getProfileCustomization(currentUser.username_lower);
-        const src = pendingAvatarDataUrl || prof.avatarUrl;
-        if (src) {
-          ringBox.innerHTML = `<img src="${escapeHTML(src)}" class="w-16 h-16 rounded-full object-cover ${ringClass}" />`;
-        } else {
-          const letter = (getUserDisplayName(currentUser.username_lower)[0] || '?').toUpperCase();
-          ringBox.innerHTML = `<div class="w-16 h-16 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white text-xl font-extrabold flex items-center justify-center ${ringClass}">${escapeHTML(letter)}</div>`;
-        }
+      if (forceScrollBottom || wasNearBottom) {
+        list.scrollTop = list.scrollHeight;
+        requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
       }
     }
 
@@ -4082,6 +3061,7 @@
         const payload = `__img:${compressed}`;
         const newMsg = {
           id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          _localSentAt: Date.now(),
           sender_username: me,
           sender_role: getUserRankName(currentUser),
           content: payload,
@@ -4090,15 +3070,1434 @@
         globalMessagesCache.push(newMsg);
         if (globalMessagesCache.length > 500) globalMessagesCache = globalMessagesCache.slice(-500);
         persistGlobalMessagesLocal();
-        renderGlobalMessages();
+        renderGlobalMessages(true);
         e.target.value = '';
         const savedRow = await insertGlobalMessageRow(me, getUserRankName(currentUser), payload);
-        if (savedRow && savedRow.id) {
-          newMsg.id = savedRow.id;
+        if (savedRow) {
+          if (savedRow.id) newMsg.id = savedRow.id;
           persistGlobalMessagesLocal();
         }
       };
       reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // CLIPS & SHORTS FEED TAB + POST DETAIL & COMMENTS
+    // =========================================================================
+    function setFeedFilter(filter) {
+      currentFeedFilter = filter === 'following' ? 'following' : 'foryou';
+      const fBtn = document.getElementById('feedFilterFollowing');
+      const yBtn = document.getElementById('feedFilterForYou');
+      if (fBtn) {
+        fBtn.className = currentFeedFilter === 'following'
+          ? 'text-sm font-extrabold text-white border-b-2 border-white pb-1 transition-all'
+          : 'text-sm font-bold text-white/65 hover:text-white pb-1 transition-all';
+      }
+      if (yBtn) {
+        yBtn.className = currentFeedFilter === 'foryou'
+          ? 'text-sm font-extrabold text-white border-b-2 border-white pb-1 transition-all'
+          : 'text-sm font-bold text-white/65 hover:text-white pb-1 transition-all';
+      }
+      renderFeedTab();
+    }
+
+    function renderFeedTab() {
+      const list = document.getElementById('socialFeedList');
+      if (!list) return;
+      const me = currentUser ? currentUser.username_lower : '';
+      const myFollowing = Array.isArray(socialState.follows[me]) ? socialState.follows[me] : [];
+      let posts = Array.isArray(socialState.posts) ? socialState.posts.slice() : [];
+
+      if (currentFeedFilter === 'following') {
+        posts = posts.filter(p => myFollowing.includes(normalizeUserHandle(p.author)) || normalizeUserHandle(p.author) === me);
+      }
+
+      if (posts.length === 0) {
+        list.innerHTML = `
+          <div class="h-full w-full flex flex-col items-center justify-center p-6 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-white/10 text-rose-400 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-clapperboard"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-white">${currentFeedFilter === 'following' ? 'No posts from people you follow yet' : 'No Clips or Shorts yet'}</h3>
+            <p class="text-xs text-slate-400 max-w-xs">Tap <strong>+ Post</strong> in the top right to share an image or video clip with Eclipse!</p>
+            <button type="button" onclick="openCreatePostModal()" class="px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold">+ Create First Post</button>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = posts.map(post => {
+        const author = normalizeUserHandle(post.author);
+        const likes = Array.isArray(post.likes) ? post.likes : [];
+        const favorites = Array.isArray(post.favorites) ? post.favorites : [];
+        const comments = Array.isArray(post.comments) ? post.comments : [];
+        const isLiked = me && likes.includes(me);
+        const isFav = me && favorites.includes(me);
+        const isFollowing = me && myFollowing.includes(author);
+        const canDelete = (me && author === me) || isHeadModeratorUser(currentUser);
+        const mediaHtml = post.mediaType === 'video'
+          ? `<video src="${escapeHTML(post.mediaUrl)}" controls playsinline loop class="max-h-full max-w-full object-contain"></video>`
+          : `<img src="${escapeHTML(post.mediaUrl)}" alt="Post" onclick="openPostDetailModal('${escapeHTML(post.id)}')" class="max-h-full max-w-full object-contain cursor-pointer" />`;
+
+        return `
+          <article class="relative w-full h-full snap-start flex items-center justify-center bg-black overflow-hidden border-b border-white/10">
+            <div class="w-full h-full flex items-center justify-center pb-16 pt-12">
+              ${mediaHtml}
+            </div>
+
+            <div class="absolute right-3 bottom-24 z-20 flex flex-col items-center gap-4">
+              <button type="button" onclick="openUserProfile('${escapeHTML(author)}')" class="relative">
+                ${getAvatarIconHtml(author, 'w-11 h-11 text-sm')}
+              </button>
+              <button type="button" onclick="toggleLikePost('${escapeHTML(post.id)}')" class="flex flex-col items-center gap-1 text-white">
+                <span class="w-10 h-10 rounded-full bg-white/15 backdrop-blur flex items-center justify-center text-lg ${isLiked ? 'text-rose-500' : 'text-white'}">
+                  <i class="fa-${isLiked ? 'solid' : 'regular'} fa-heart"></i>
+                </span>
+                <span class="text-[11px] font-extrabold">${likes.length}</span>
+              </button>
+              <button type="button" onclick="openPostDetailModal('${escapeHTML(post.id)}')" class="flex flex-col items-center gap-1 text-white">
+                <span class="w-10 h-10 rounded-full bg-white/15 backdrop-blur flex items-center justify-center text-lg">
+                  <i class="fa-regular fa-comment-dots"></i>
+                </span>
+                <span class="text-[11px] font-extrabold">${comments.length}</span>
+              </button>
+              <button type="button" onclick="toggleFavoritePost('${escapeHTML(post.id)}')" class="flex flex-col items-center gap-1 text-white">
+                <span class="w-10 h-10 rounded-full bg-white/15 backdrop-blur flex items-center justify-center text-lg ${isFav ? 'text-amber-400' : 'text-white'}">
+                  <i class="fa-${isFav ? 'solid' : 'regular'} fa-bookmark"></i>
+                </span>
+                <span class="text-[11px] font-extrabold">${favorites.length}</span>
+              </button>
+              ${canDelete ? `
+                <button type="button" onclick="deletePostById('${escapeHTML(post.id)}')" class="w-9 h-9 rounded-full bg-rose-500/25 text-rose-300 flex items-center justify-center text-xs" title="Delete Post">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="absolute left-4 right-16 bottom-6 z-20 space-y-1.5 pointer-events-auto">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openUserProfile('${escapeHTML(author)}')" class="flex items-center gap-1.5 text-sm hover:underline">
+                  ${getStyledNameHtml(author)}
+                  ${getVerifiedBadgeHtml(author)}
+                </button>
+                ${getRankBadgeHtml(author)}
+                ${me && author !== me ? `
+                  <button type="button" onclick="toggleFollowUser('${escapeHTML(author)}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isFollowing ? 'bg-white/20 text-white' : 'bg-rose-500 text-white'}">
+                    ${isFollowing ? 'Following' : 'Follow'}
+                  </button>
+                ` : ''}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-100 line-clamp-2">${escapeHTML(post.caption || '')}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openCreatePostModal() {
+      pendingPostMedia = null;
+      const box = document.getElementById('postMediaPreviewBox');
+      if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
+      const cap = document.getElementById('postCaptionInput');
+      if (cap) cap.value = '';
+      document.getElementById('createPostModal')?.classList.remove('hidden');
+    }
+
+    function closeCreatePostModal() {
+      document.getElementById('createPostModal')?.classList.add('hidden');
+    }
+
+    function previewNewPostMedia(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const isVideo = file.type.startsWith('video/');
+      if (isVideo && file.size > 4.5 * 1024 * 1024) {
+        showToast('Video must be under 4.5 MB.', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        let dataUrl = reader.result;
+        if (!isVideo) {
+          dataUrl = await compressImageDataUrl(dataUrl, 900, 0.82);
+        }
+        pendingPostMedia = { type: isVideo ? 'video' : 'image', url: dataUrl };
+        const box = document.getElementById('postMediaPreviewBox');
+        if (box) {
+          box.classList.remove('hidden');
+          box.innerHTML = isVideo
+            ? `<video src="${dataUrl}" controls class="max-h-48 rounded-lg"></video>`
+            : `<img src="${dataUrl}" alt="Preview" class="max-h-48 rounded-lg object-contain" />`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitNewSocialPost(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      if (!pendingPostMedia || !pendingPostMedia.url) {
+        showToast('Please select an image or short video first.', 'error');
+        return;
+      }
+      const caption = document.getElementById('postCaptionInput')?.value.trim() || '';
+      const postObj = {
+        id: `post_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        author: currentUser.username_lower,
+        mediaType: pendingPostMedia.type,
+        mediaUrl: pendingPostMedia.url,
+        caption,
+        likes: [],
+        favorites: [],
+        comments: [],
+        createdAt: Date.now()
+      };
+      await broadcastSocialEvent('POST_CREATE', { post: postObj });
+      closeCreatePostModal();
+      renderFeedTab();
+      showToast('Published to Feed!', 'success');
+    }
+
+    async function toggleLikePost(postId) {
+      if (!currentUser) return;
+      const post = socialState.posts.find(p => p.id === postId);
+      if (!post) return;
+      const me = currentUser.username_lower;
+      const likes = Array.isArray(post.likes) ? post.likes : [];
+      const liked = !likes.includes(me);
+      await broadcastSocialEvent('POST_LIKE', { postId, username_lower: me, liked });
+      if (activeMainTab === 'feed') renderFeedTab();
+      if (activeMainTab === 'profile') renderProfileTab();
+    }
+
+    async function toggleFavoritePost(postId) {
+      if (!currentUser) return;
+      const post = socialState.posts.find(p => p.id === postId);
+      if (!post) return;
+      const me = currentUser.username_lower;
+      const favs = Array.isArray(post.favorites) ? post.favorites : [];
+      const favorited = !favs.includes(me);
+      await broadcastSocialEvent('POST_FAVORITE', { postId, username_lower: me, favorited });
+      if (activeMainTab === 'feed') renderFeedTab();
+      if (activeMainTab === 'profile') renderProfileTab();
+    }
+
+    async function deletePostById(postId) {
+      if (!currentUser) return;
+      await broadcastSocialEvent('POST_DELETE', { postId });
+      closePostDetailModal();
+      if (activeMainTab === 'feed') renderFeedTab();
+      if (activeMainTab === 'profile') renderProfileTab();
+      showToast('Post deleted.', 'info');
+    }
+
+    function openPostDetailModal(postId) {
+      const post = socialState.posts.find(p => p.id === postId);
+      if (!post) return;
+      activeModalPostId = postId;
+      const author = normalizeUserHandle(post.author);
+      const me = currentUser ? currentUser.username_lower : '';
+
+      const authorEl = document.getElementById('postModalAuthorInfo');
+      if (authorEl) {
+        authorEl.onclick = () => { closePostDetailModal(); openUserProfile(author); };
+        authorEl.innerHTML = `${getAvatarIconHtml(author, 'w-8 h-8 text-xs')} ${getStyledNameHtml(author)} ${getVerifiedBadgeHtml(author)} ${getRankBadgeHtml(author)}`;
+      }
+      const delBtn = document.getElementById('postModalAdminDeleteBtn');
+      if (delBtn) delBtn.classList.toggle('hidden', !(author === me || isHeadModeratorUser(currentUser)));
+
+      const mediaBox = document.getElementById('postModalMediaContainer');
+      if (mediaBox) {
+        mediaBox.innerHTML = post.mediaType === 'video'
+          ? `<video src="${escapeHTML(post.mediaUrl)}" controls playsinline class="max-h-64 rounded-xl"></video>`
+          : `<img src="${escapeHTML(post.mediaUrl)}" alt="Post" class="max-h-64 rounded-xl object-contain" />`;
+      }
+      const capEl = document.getElementById('postModalCaption');
+      if (capEl) capEl.innerText = post.caption || '';
+
+      const comments = Array.isArray(post.comments) ? post.comments : [];
+      const countEl = document.getElementById('postModalCommentCountHeader');
+      if (countEl) countEl.innerText = `${comments.length} comment${comments.length === 1 ? '' : 's'}`;
+
+      const commentsList = document.getElementById('postModalCommentsList');
+      if (commentsList) {
+        commentsList.innerHTML = comments.length === 0
+          ? `<div class="text-xs text-slate-400">No comments yet. Be the first to reply!</div>`
+          : comments.map(c => {
+              const cu = normalizeUserHandle(c.author);
+              return `
+                <div class="flex items-start gap-2 text-xs">
+                  ${getAvatarIconHtml(cu, 'w-6 h-6 text-[10px]')}
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5">${getStyledNameHtml(cu)} ${getRankBadgeHtml(cu)} <span class="text-[10px] text-slate-500">${formatExactTimestamp(c.createdAt)}</span></div>
+                    <p class="text-slate-200 break-words">${escapeHTML(c.text || '')}</p>
+                  </div>
+                </div>
+              `;
+            }).join('');
+      }
+      const compAv = document.getElementById('commentComposerAvatar');
+      if (compAv && me) compAv.innerHTML = getAvatarIconHtml(me, 'w-7 h-7 text-[10px]');
+
+      document.getElementById('postDetailModal')?.classList.remove('hidden');
+    }
+
+    function closePostDetailModal() {
+      activeModalPostId = null;
+      document.getElementById('postDetailModal')?.classList.add('hidden');
+    }
+
+    function deleteActiveModalPost() {
+      if (activeModalPostId) deletePostById(activeModalPostId);
+    }
+
+    async function submitPostComment(e) {
+      e.preventDefault();
+      if (!currentUser || !activeModalPostId) return;
+      const input = document.getElementById('postCommentInput');
+      const text = input ? input.value.trim() : '';
+      if (!text) return;
+      input.value = '';
+      const comment = {
+        id: `cmt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        author: currentUser.username_lower,
+        text,
+        createdAt: Date.now()
+      };
+      await broadcastSocialEvent('POST_COMMENT', { postId: activeModalPostId, comment });
+      openPostDetailModal(activeModalPostId);
+      if (activeMainTab === 'feed') renderFeedTab();
+    }
+
+    // =========================================================================
+    // DIRECT MESSAGES & GROUPS TAB
+    // =========================================================================
+    function getDmThreadsSummary() {
+      const me = currentUser ? currentUser.username_lower : '';
+      const threadsMap = new Map();
+
+      (socialState.dms || []).forEach(dm => {
+        if (dm.groupId) {
+          const members = Array.isArray(dm.members) ? dm.members.map(normalizeUserHandle) : [];
+          if (!members.includes(me) && normalizeUserHandle(dm.from) !== me) return;
+          const existing = threadsMap.get(dm.groupId);
+          if (!existing || (dm.createdAt || 0) >= (existing.lastTs || 0)) {
+            threadsMap.set(dm.groupId, {
+              id: dm.groupId,
+              isGroup: true,
+              title: dm.groupName || 'Group Chat',
+              members,
+              lastText: dm.text && dm.text.startsWith('__img:') ? 'Sent an image' : (dm.text || ''),
+              lastTs: dm.createdAt || 0
+            });
+          }
+          return;
+        }
+        const from = normalizeUserHandle(dm.from);
+        const to = normalizeUserHandle(dm.to);
+        if (from !== me && to !== me) return;
+        const peer = from === me ? to : from;
+        if (!peer) return;
+        const existing = threadsMap.get(peer);
+        if (!existing || (dm.createdAt || 0) >= (existing.lastTs || 0)) {
+          threadsMap.set(peer, {
+            id: peer,
+            isGroup: false,
+            title: getUserDisplayName(peer),
+            peer,
+            lastText: dm.text && dm.text.startsWith('__img:') ? 'Sent an image' : (dm.text || ''),
+            lastTs: dm.createdAt || 0
+          });
+        }
+      });
+
+      allUsersCache.forEach(u => {
+        const handle = normalizeUserHandle(u.username_lower || u.username);
+        if (handle && handle !== me && !threadsMap.has(handle)) {
+          threadsMap.set(handle, {
+            id: handle,
+            isGroup: false,
+            title: getUserDisplayName(handle),
+            peer: handle,
+            lastText: 'Tap to start a DM',
+            lastTs: 0
+          });
+        }
+      });
+
+      return Array.from(threadsMap.values()).sort((a, b) => (b.lastTs || 0) - (a.lastTs || 0));
+    }
+
+    function openDmWithUser(username) {
+      const target = normalizeUserHandle(username);
+      if (!target) return;
+      activeDmPeer = target;
+      switchMainTab('dms');
+      selectDmThread(target);
+    }
+
+    function selectDmThread(threadId) {
+      activeDmPeer = threadId;
+      const sidebar = document.getElementById('dmThreadsSidebar');
+      const pane = document.getElementById('dmConversationPane');
+      if (window.innerWidth < 640 && sidebar && pane) {
+        sidebar.classList.add('hidden');
+        pane.classList.remove('hidden');
+        pane.classList.add('flex');
+      }
+      renderDMsTab();
+    }
+
+    function closeMobileDmConversation() {
+      const sidebar = document.getElementById('dmThreadsSidebar');
+      const pane = document.getElementById('dmConversationPane');
+      if (sidebar && pane) {
+        sidebar.classList.remove('hidden');
+        pane.classList.add('hidden');
+        pane.classList.remove('flex');
+      }
+    }
+
+    function renderDMsTab() {
+      const convList = document.getElementById('dmConversationsList');
+      const msgList = document.getElementById('dmMessagesList');
+      const headerEl = document.getElementById('activeDmHeaderUser');
+      if (!convList || !msgList) return;
+
+      const me = currentUser ? currentUser.username_lower : '';
+      const threads = getDmThreadsSummary();
+
+      if (!activeDmPeer && threads.length > 0) {
+        activeDmPeer = threads[0].id;
+      }
+
+      convList.innerHTML = threads.length === 0
+        ? `<div class="p-4 text-xs text-slate-400">No conversations yet.</div>`
+        : threads.map(t => {
+            const active = activeDmPeer === t.id;
+            const avatar = t.isGroup
+              ? `<div class="w-9 h-9 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-indigo-300 font-extrabold text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-users"></i></div>`
+              : getAvatarIconHtml(t.peer, 'w-9 h-9 text-xs');
+            const nameHtml = t.isGroup
+              ? `<span class="font-extrabold text-white text-xs truncate">${escapeHTML(t.title)}</span>`
+              : `<div class="flex items-center gap-1 truncate text-xs">${getStyledNameHtml(t.peer)} ${getRankBadgeHtml(t.peer)}</div>`;
+            return `
+              <button type="button" onclick="selectDmThread('${escapeHTML(t.id)}')" class="w-full p-3 flex items-center gap-2.5 text-left transition-all ${active ? 'bg-eclipse-600/25' : 'hover:bg-white/5'}">
+                ${avatar}
+                <div class="flex-1 min-w-0">
+                  ${nameHtml}
+                  <div class="text-[11px] text-slate-400 truncate">${escapeHTML(t.lastText)}</div>
+                </div>
+              </button>
+            `;
+          }).join('');
+
+      const currentThread = threads.find(t => t.id === activeDmPeer);
+      if (!currentThread) {
+        if (headerEl) headerEl.innerHTML = `<div class="text-sm font-extrabold text-white">Select a chat</div><div class="text-xs text-slate-400">Direct Message</div>`;
+        msgList.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-400">Select a conversation to start messaging.</div>`;
+        return;
+      }
+
+      if (headerEl) {
+        if (currentThread.isGroup) {
+          headerEl.innerHTML = `
+            <div class="text-sm font-extrabold text-white">${escapeHTML(currentThread.title)}</div>
+            <div class="text-[11px] text-slate-400 truncate">${currentThread.members.map(m => '@' + m).join(', ')}</div>
+          `;
+        } else {
+          headerEl.innerHTML = `
+            <button type="button" onclick="openUserProfile('${escapeHTML(currentThread.peer)}')" class="flex items-center gap-1.5 text-sm hover:underline">
+              ${getStyledNameHtml(currentThread.peer)} ${getVerifiedBadgeHtml(currentThread.peer)} ${getRankBadgeHtml(currentThread.peer)}
+            </button>
+            <div class="text-[11px] text-slate-400">@${escapeHTML(currentThread.peer)} • ${formatRelativeLastSeen(getUserStats(currentThread.peer).last_seen)}</div>
+          `;
+        }
+      }
+
+      const threadMsgs = (socialState.dms || []).filter(dm => {
+        if (currentThread.isGroup) return dm.groupId === currentThread.id;
+        if (dm.groupId) return false;
+        const from = normalizeUserHandle(dm.from);
+        const to = normalizeUserHandle(dm.to);
+        return (from === me && to === currentThread.peer) || (from === currentThread.peer && to === me);
+      });
+
+      msgList.innerHTML = threadMsgs.length === 0
+        ? `<div class="h-full flex items-center justify-center text-xs text-slate-400">No messages here yet. Say hi!</div>`
+        : threadMsgs.map(dm => {
+            const sender = normalizeUserHandle(dm.from);
+            const isMine = sender === me;
+            const chatStyle = getChatTextStyleInfo(sender);
+            const customBubbleClass = getChatBubbleClass(sender);
+            const bubbleClass = customBubbleClass
+              ? `${customBubbleClass} text-white ${isMine ? 'rounded-br-sm' : 'rounded-bl-sm'}`
+              : (isMine ? 'bg-eclipse-600 text-white rounded-br-sm' : 'bg-darkCard border border-darkBorder text-slate-100 rounded-bl-sm');
+            return `
+              <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'} gap-1">
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
+                  <span>@${escapeHTML(sender)}</span>
+                  <span>•</span>
+                  <span>${formatExactTimestamp(dm.createdAt)}</span>
+                </div>
+                <div class="max-w-[80%] px-3.5 py-2 rounded-2xl text-xs sm:text-sm break-words ${bubbleClass}">
+                  ${renderChatContentHtml(dm.text || '', chatStyle, false)}
+                </div>
+              </div>
+            `;
+          }).join('');
+      msgList.scrollTop = msgList.scrollHeight;
+    }
+
+    async function sendDirectMessage(e) {
+      e.preventDefault();
+      if (!currentUser || !activeDmPeer) return;
+      const input = document.getElementById('dmMessageInput');
+      const text = input ? input.value.trim() : '';
+      if (!text) return;
+      input.value = '';
+
+      const me = currentUser.username_lower;
+      const threads = getDmThreadsSummary();
+      const activeThread = threads.find(t => t.id === activeDmPeer);
+      const dmObj = activeThread && activeThread.isGroup
+        ? {
+            id: `dm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            from: me,
+            groupId: activeThread.id,
+            groupName: activeThread.title,
+            members: activeThread.members,
+            text,
+            createdAt: Date.now()
+          }
+        : {
+            id: `dm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            from: me,
+            to: activeDmPeer,
+            text,
+            createdAt: Date.now()
+          };
+
+      ingestDirectMessage(dmObj, false);
+      await insertGlobalMessageRow(me, getUserRankName(currentUser), DM_EVENT_PREFIX + JSON.stringify(dmObj));
+    }
+
+    function handleDmImageUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !currentUser || !activeDmPeer) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const compressed = await compressImageDataUrl(reader.result, 640, 0.78);
+        const me = currentUser.username_lower;
+        const threads = getDmThreadsSummary();
+        const activeThread = threads.find(t => t.id === activeDmPeer);
+        const payload = `__img:${compressed}`;
+        const dmObj = activeThread && activeThread.isGroup
+          ? { id: `dm_${Date.now()}`, from: me, groupId: activeThread.id, groupName: activeThread.title, members: activeThread.members, text: payload, createdAt: Date.now() }
+          : { id: `dm_${Date.now()}`, from: me, to: activeDmPeer, text: payload, createdAt: Date.now() };
+        ingestDirectMessage(dmObj, false);
+        e.target.value = '';
+        await insertGlobalMessageRow(me, getUserRankName(currentUser), DM_EVENT_PREFIX + JSON.stringify(dmObj));
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openCreateGroupModal() { document.getElementById('createGroupModal')?.classList.remove('hidden'); }
+    function closeCreateGroupModal() { document.getElementById('createGroupModal')?.classList.add('hidden'); }
+
+    async function submitNewGroupChat(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const name = document.getElementById('groupNameInput')?.value.trim() || 'Eclipse Group';
+      const rawMembers = document.getElementById('groupMembersInput')?.value || '';
+      const me = currentUser.username_lower;
+      const members = Array.from(new Set([
+        me,
+        ...rawMembers.split(',').map(normalizeUserHandle).filter(Boolean)
+      ]));
+      if (members.length < 2) {
+        showToast('Add at least one other username.', 'error');
+        return;
+      }
+      const groupId = `grp_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+      const dmObj = {
+        id: `dm_${Date.now()}_init`,
+        from: me,
+        groupId,
+        groupName: name,
+        members,
+        text: `Created group "${name}"`,
+        createdAt: Date.now()
+      };
+      ingestDirectMessage(dmObj, false);
+      await insertGlobalMessageRow(me, getUserRankName(currentUser), DM_EVENT_PREFIX + JSON.stringify(dmObj));
+      closeCreateGroupModal();
+      selectDmThread(groupId);
+    }
+
+    // =========================================================================
+    // ONLINE DIRECTORY TAB
+    // =========================================================================
+    function setOnlineDirectoryFilter(mode) {
+      onlineDirectoryFilter = mode === 'online' ? 'online' : 'all';
+      const allBtn = document.getElementById('onlineFilterAllBtn');
+      const onBtn = document.getElementById('onlineFilterOnlineBtn');
+      if (allBtn) {
+        allBtn.className = onlineDirectoryFilter === 'all'
+          ? 'px-3.5 py-1.5 rounded-xl bg-eclipse-600 text-white text-xs font-extrabold transition-all'
+          : 'px-3.5 py-1.5 rounded-xl text-slate-400 hover:text-white text-xs font-bold transition-all';
+      }
+      if (onBtn) {
+        onBtn.className = onlineDirectoryFilter === 'online'
+          ? 'px-3.5 py-1.5 rounded-xl bg-eclipse-600 text-white text-xs font-extrabold transition-all'
+          : 'px-3.5 py-1.5 rounded-xl text-slate-400 hover:text-white text-xs font-bold transition-all';
+      }
+      renderOnlineTab();
+    }
+
+    function renderOnlineTab() {
+      updateOnlineCountersUI();
+      const grid = document.getElementById('onlineUsersGrid');
+      if (!grid) return;
+      const q = (document.getElementById('onlineSearchInput')?.value || '').trim().toLowerCase();
+      const rankOrder = { 'Admin': 0, 'Head Mod': 1, 'Mod': 2, 'VIP': 3, 'Member': 4 };
+
+      let users = allUsersCache.slice().filter(u => {
+        const handle = normalizeUserHandle(u.username_lower || u.username);
+        if (!handle || socialState.deletedAccounts[handle]) return false;
+        if (onlineDirectoryFilter === 'online' && !isUserCurrentlyOnline(handle)) return false;
+        if (q) {
+          const disp = getUserDisplayName(handle).toLowerCase();
+          const rank = getUserRankName(handle).toLowerCase();
+          if (!handle.includes(q) && !disp.includes(q) && !rank.includes(q)) return false;
+        }
+        return true;
+      });
+
+      users.sort((a, b) => {
+        const ha = normalizeUserHandle(a.username_lower || a.username);
+        const hb = normalizeUserHandle(b.username_lower || b.username);
+        const oa = isUserCurrentlyOnline(ha) ? 0 : 1;
+        const ob = isUserCurrentlyOnline(hb) ? 0 : 1;
+        if (oa !== ob) return oa - ob;
+        const ra = rankOrder[getUserRankName(ha)] ?? 5;
+        const rb = rankOrder[getUserRankName(hb)] ?? 5;
+        if (ra !== rb) return ra - rb;
+        return ha.localeCompare(hb);
+      });
+
+      if (users.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-6 text-center text-xs text-slate-400">No matching accounts found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = users.map(u => {
+        const handle = normalizeUserHandle(u.username_lower || u.username);
+        const online = isUserCurrentlyOnline(handle);
+        const st = getUserStats(handle);
+        return `
+          <div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="relative shrink-0">
+                ${getAvatarIconHtml(handle, 'w-11 h-11 text-sm')}
+                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-darkCard ${online ? 'bg-emerald-400' : 'bg-slate-600'}"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap text-sm">
+                  ${getStyledNameHtml(handle)}
+                  ${getVerifiedBadgeHtml(handle)}
+                  ${getRankBadgeHtml(handle)}
+                </div>
+                <div class="text-[11px] text-slate-400 truncate">@${escapeHTML(handle)} • ${formatRelativeLastSeen(st.last_seen)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openUserProfile('${escapeHTML(handle)}')" class="px-3 py-1.5 rounded-xl bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-xs font-bold text-slate-200">Profile</button>
+              <button type="button" onclick="openDmWithUser('${escapeHTML(handle)}')" class="px-3 py-1.5 rounded-xl bg-eclipse-600 hover:bg-eclipse-500 text-xs font-extrabold text-white">DM</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // POLLS & DAILY TEMPORARY MODERATOR ELECTION TAB
+    // =========================================================================
+    function getTodayElectionDateKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function renderPollsTab() {
+      const todayKey = getTodayElectionDateKey();
+      const dateHeading = document.getElementById('dailyElectionDateHeading');
+      if (dateHeading) dateHeading.innerText = todayKey;
+
+      const votesMap = socialState.dailyModVotes[todayKey] || {};
+      const tally = {};
+      Object.values(votesMap).forEach(cand => {
+        const c = normalizeUserHandle(cand);
+        if (c) tally[c] = (tally[c] || 0) + 1;
+      });
+
+      const standings = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+      const standingsGrid = document.getElementById('dailyModStandingsGrid');
+      if (standingsGrid) {
+        standingsGrid.innerHTML = standings.length === 0
+          ? `<div class="col-span-full p-3 rounded-2xl bg-eclipse-950 border border-darkBorder text-xs text-slate-400">No votes cast yet today. Click <strong>View My Ballot</strong> to cast your daily vote!</div>`
+          : standings.map(([cand, count], idx) => `
+              <div class="p-3 rounded-2xl bg-eclipse-950 border border-amber-400/25 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs font-extrabold flex items-center justify-center">#${idx + 1}</span>
+                  ${getAvatarIconHtml(cand, 'w-8 h-8 text-xs')}
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1 text-xs truncate">${getStyledNameHtml(cand)} ${getRankBadgeHtml(cand)}</div>
+                    <div class="text-[10px] text-slate-400">@${escapeHTML(cand)}</div>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-mono text-xs font-extrabold">${count} vote${count === 1 ? '' : 's'}</span>
+              </div>
+            `).join('');
+      }
+
+      const activeList = document.getElementById('pollsTabActiveList');
+      if (!activeList) return;
+      const polls = Array.isArray(socialState.polls) ? socialState.polls : [];
+      const me = currentUser ? currentUser.username_lower : '';
+
+      if (polls.length === 0) {
+        activeList.innerHTML = `<div class="p-4 rounded-2xl bg-eclipse-950 border border-darkBorder text-xs text-slate-400">No community polls active right now. Click <strong>+ New Poll</strong> to start one!</div>`;
+        return;
+      }
+
+      activeList.innerHTML = polls.map(poll => {
+        const votes = poll.votes || {};
+        const totalVotes = Object.keys(votes).length;
+        const myVote = me in votes ? votes[me] : null;
+        const isExpired = poll.expiresAt && Date.now() > Number(poll.expiresAt);
+        const minsLeft = poll.expiresAt ? Math.max(0, Math.ceil((Number(poll.expiresAt) - Date.now()) / 60000)) : 0;
+
+        return `
+          <div class="p-4 rounded-2xl bg-eclipse-950 border border-darkBorder space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-extrabold text-white">${escapeHTML(poll.question)}</h4>
+                <p class="text-[11px] text-slate-400">By @${escapeHTML(poll.author || 'member')} • ${totalVotes} vote${totalVotes === 1 ? '' : 's'} • ${isExpired ? 'Ended' : `${minsLeft}m left`}</p>
+              </div>
+            </div>
+            <div class="space-y-2">
+              ${(poll.options || []).map((opt, idx) => {
+                const optCount = Object.values(votes).filter(v => v === idx).length;
+                const pct = totalVotes > 0 ? Math.round((optCount / totalVotes) * 100) : 0;
+                const chosen = myVote === idx;
+                return `
+                  <button type="button" ${isExpired ? 'disabled' : ''} onclick="voteOnPoll('${escapeHTML(poll.id)}', ${idx})" class="w-full relative overflow-hidden p-2.5 rounded-xl border text-left transition-all ${chosen ? 'border-amber-400 bg-amber-500/15' : 'border-darkBorder bg-darkCard hover:border-white/25'}">
+                    <div class="absolute inset-y-0 left-0 bg-indigo-500/20 pointer-events-none" style="width:${pct}%"></div>
+                    <div class="relative flex items-center justify-between text-xs">
+                      <span class="font-bold text-white">${escapeHTML(opt)} ${chosen ? '✓' : ''}</span>
+                      <span class="font-mono text-[11px] text-slate-300">${pct}% (${optCount})</span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCreatePollModal() {
+      const container = document.getElementById('pollOptionsInputsContainer');
+      const qInput = document.getElementById('pollQuestionInput');
+      if (qInput) qInput.value = '';
+      if (container) {
+        container.innerHTML = `
+          <input type="text" required maxlength="60" placeholder="Option 1" class="poll-option-field w-full px-3.5 py-2 rounded-xl bg-eclipse-950 border border-darkBorder text-xs text-white" />
+          <input type="text" required maxlength="60" placeholder="Option 2" class="poll-option-field w-full px-3.5 py-2 rounded-xl bg-eclipse-950 border border-darkBorder text-xs text-white" />
+        `;
+      }
+      document.getElementById('createPollModal')?.classList.remove('hidden');
+    }
+
+    function closeCreatePollModal() { document.getElementById('createPollModal')?.classList.add('hidden'); }
+
+    function addPollOptionInput() {
+      const container = document.getElementById('pollOptionsInputsContainer');
+      if (!container) return;
+      const count = container.querySelectorAll('.poll-option-field').length;
+      if (count >= 6) { showToast('Maximum 6 options per poll.', 'info'); return; }
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.maxLength = 60;
+      inp.placeholder = `Option ${count + 1}`;
+      inp.className = 'poll-option-field w-full px-3.5 py-2 rounded-xl bg-eclipse-950 border border-darkBorder text-xs text-white';
+      container.appendChild(inp);
+    }
+
+    async function submitNewGlobalPoll(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const question = document.getElementById('pollQuestionInput')?.value.trim() || '';
+      const options = Array.from(document.querySelectorAll('.poll-option-field'))
+        .map(el => el.value.trim())
+        .filter(Boolean);
+      if (!question || options.length < 2) {
+        showToast('Enter a question and at least 2 options.', 'error');
+        return;
+      }
+      const amt = Math.max(1, Number(document.getElementById('pollDurationAmountInput')?.value || 60));
+      const unit = document.getElementById('pollDurationUnitInput')?.value || 'minutes';
+      const durationMs = unit === 'hours' ? Math.min(24, amt) * 3600000 : Math.min(1440, amt) * 60000;
+
+      const poll = {
+        id: `poll_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        author: currentUser.username_lower,
+        question,
+        options,
+        votes: {},
+        createdAt: Date.now(),
+        expiresAt: Date.now() + durationMs
+      };
+      await broadcastSocialEvent('POLL_CREATE', { poll });
+      closeCreatePollModal();
+      renderPollsTab();
+      showToast('Poll launched!', 'success');
+    }
+
+    async function voteOnPoll(pollId, optionIndex) {
+      if (!currentUser) return;
+      await broadcastSocialEvent('POLL_VOTE', {
+        pollId,
+        voter: currentUser.username_lower,
+        optionIndex
+      });
+      renderPollsTab();
+    }
+
+    function openDailyModElectionModal() {
+      const list = document.getElementById('dailyModCandidatesList');
+      if (!list || !currentUser) return;
+      const me = currentUser.username_lower;
+      const todayKey = getTodayElectionDateKey();
+      const myLockedVote = (socialState.dailyModVotes[todayKey] || {})[me] || null;
+      selectedDailyCandidate = myLockedVote;
+
+      const candidates = allUsersCache
+        .map(u => normalizeUserHandle(u.username_lower || u.username))
+        .filter(u => u && u !== me && !socialState.deletedAccounts[u]);
+
+      list.innerHTML = candidates.length === 0
+        ? `<div class="text-xs text-slate-400">No other eligible users found yet.</div>`
+        : candidates.map(cand => {
+            const isSel = selectedDailyCandidate === cand;
+            return `
+              <button type="button" ${myLockedVote ? 'disabled' : ''} onclick="selectDailyModCandidate('${escapeHTML(cand)}')" class="w-full p-2.5 rounded-xl border flex items-center justify-between text-left ${isSel ? 'border-amber-400 bg-amber-500/20' : 'border-darkBorder bg-eclipse-950 hover:border-white/25'}">
+                <div class="flex items-center gap-2">
+                  ${getAvatarIconHtml(cand, 'w-7 h-7 text-xs')}
+                  <span class="text-xs font-extrabold text-white">${escapeHTML(getUserDisplayName(cand))}</span>
+                  <span class="text-[11px] text-slate-400">@${escapeHTML(cand)}</span>
+                </div>
+                ${isSel ? '<span class="text-xs font-extrabold text-amber-300">Selected ✓</span>' : ''}
+              </button>
+            `;
+          }).join('');
+
+      document.getElementById('dailyModElectionModal')?.classList.remove('hidden');
+    }
+
+    function closeDailyModElectionModal() { document.getElementById('dailyModElectionModal')?.classList.add('hidden'); }
+
+    function selectDailyModCandidate(cand) {
+      selectedDailyCandidate = normalizeUserHandle(cand);
+      openDailyModElectionModal();
+    }
+
+    async function submitDailyModVote() {
+      if (!currentUser || !selectedDailyCandidate) {
+        showToast('Select a candidate first.', 'error');
+        return;
+      }
+      const me = currentUser.username_lower;
+      const todayKey = getTodayElectionDateKey();
+      if ((socialState.dailyModVotes[todayKey] || {})[me]) {
+        showToast('Your daily vote is already locked in for today!', 'info');
+        closeDailyModElectionModal();
+        return;
+      }
+      await broadcastSocialEvent('DAILY_MOD_VOTE', {
+        voteDate: todayKey,
+        voter: me,
+        candidate: selectedDailyCandidate
+      });
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('daily_mod_votes').upsert([{
+            vote_date: todayKey,
+            voter_username: me,
+            candidate_username: selectedDailyCandidate
+          }], { onConflict: 'vote_date,voter_username' });
+        } catch (e) {}
+      }
+      closeDailyModElectionModal();
+      renderPollsTab();
+      showToast(`Locked in your vote for @${selectedDailyCandidate}!`, 'success');
+    }
+
+    // =========================================================================
+    // PROFILE TAB & EDIT PROFILE CUSTOMIZER (WITH LIVE VIP BUBBLE PREVIEW)
+    // =========================================================================
+    function openUserProfile(username) {
+      const u = normalizeUserHandle(username) || (currentUser && currentUser.username_lower) || '';
+      if (!u) return;
+      currentProfileUsername = u;
+      currentProfileSubTab = 'posts';
+      switchMainTab('profile');
+    }
+
+    function setProfileSubTab(subTab) {
+      currentProfileSubTab = subTab;
+      ['posts', 'favorites', 'liked'].forEach(t => {
+        const btn = document.getElementById(`profSubTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (!btn) return;
+        btn.className = t === subTab
+          ? 'pb-2.5 text-xs font-extrabold text-white border-b-2 border-white flex items-center gap-1.5'
+          : 'pb-2.5 text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1.5';
+      });
+      renderProfileTab();
+    }
+
+    async function toggleFollowUser(targetUsername) {
+      if (!currentUser) return;
+      const me = currentUser.username_lower;
+      const target = normalizeUserHandle(targetUsername);
+      if (!target || target === me) return;
+      const list = Array.isArray(socialState.follows[me]) ? socialState.follows[me] : [];
+      const following = !list.includes(target);
+      await broadcastSocialEvent('FOLLOW_TOGGLE', { follower: me, target, following });
+      if (activeMainTab === 'profile') renderProfileTab();
+      if (activeMainTab === 'feed') renderFeedTab();
+    }
+
+    function renderProfileTab() {
+      const me = currentUser ? currentUser.username_lower : '';
+      const target = normalizeUserHandle(currentProfileUsername) || me;
+      if (!target) return;
+      currentProfileUsername = target;
+
+      const prof = getProfileCustomization(target);
+      const followingCount = Array.isArray(socialState.follows[target]) ? socialState.follows[target].length : 0;
+      const followersCount = Object.values(socialState.follows || {}).filter(arr => Array.isArray(arr) && arr.includes(target)).length;
+      const userPosts = (socialState.posts || []).filter(p => normalizeUserHandle(p.author) === target);
+      const totalLikes = userPosts.reduce((sum, p) => sum + (Array.isArray(p.likes) ? p.likes.length : 0), 0);
+
+      const avEl = document.getElementById('profileAvatarContainer');
+      if (avEl) avEl.innerHTML = getAvatarIconHtml(target, 'w-20 h-20 text-2xl');
+
+      const nameRow = document.getElementById('profileDisplayNameRow');
+      if (nameRow) {
+        nameRow.innerHTML = `
+          ${getStyledNameHtml(target)}
+          ${getVerifiedBadgeHtml(target)}
+          ${getRankBadgeHtml(target)}
+          <span class="text-xs font-mono font-normal text-slate-400">@${escapeHTML(target)}</span>
+        `;
+      }
+
+      const fwingEl = document.getElementById('profileStatFollowing');
+      const fwersEl = document.getElementById('profileStatFollowers');
+      const likesEl = document.getElementById('profileStatLikes');
+      if (fwingEl) fwingEl.innerText = String(followingCount);
+      if (fwersEl) fwersEl.innerText = String(followersCount);
+      if (likesEl) likesEl.innerText = String(totalLikes);
+
+      const bioEl = document.getElementById('profileBioText');
+      if (bioEl) bioEl.innerText = prof.bio || 'No bio set yet.';
+
+      const actionsEl = document.getElementById('profileActionButtons');
+      if (actionsEl) {
+        if (target === me) {
+          actionsEl.innerHTML = `
+            <button type="button" onclick="openEditProfileModal()" class="px-4 py-2 rounded-xl bg-eclipse-600 hover:bg-eclipse-500 text-white text-xs font-extrabold">
+              <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Profile &amp; VIP Bubbles
+            </button>
+          `;
+        } else {
+          const isFollowing = Array.isArray(socialState.follows[me]) && socialState.follows[me].includes(target);
+          actionsEl.innerHTML = `
+            <button type="button" onclick="toggleFollowUser('${escapeHTML(target)}')" class="px-4 py-2 rounded-xl ${isFollowing ? 'bg-white/15 text-white' : 'bg-rose-500 hover:bg-rose-400 text-white'} text-xs font-extrabold">
+              ${isFollowing ? 'Following' : 'Follow'}
+            </button>
+            <button type="button" onclick="openDmWithUser('${escapeHTML(target)}')" class="px-4 py-2 rounded-xl bg-eclipse-600 hover:bg-eclipse-500 text-white text-xs font-extrabold">
+              Message
+            </button>
+          `;
+        }
+      }
+
+      const grid = document.getElementById('profilePostsGrid');
+      if (!grid) return;
+      let shownPosts = userPosts;
+      if (currentProfileSubTab === 'favorites') {
+        shownPosts = (socialState.posts || []).filter(p => Array.isArray(p.favorites) && p.favorites.includes(target));
+      } else if (currentProfileSubTab === 'liked') {
+        shownPosts = (socialState.posts || []).filter(p => Array.isArray(p.likes) && p.likes.includes(target));
+      }
+
+      if (shownPosts.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-slate-400">Nothing here yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = shownPosts.map(p => `
+        <button type="button" onclick="openPostDetailModal('${escapeHTML(p.id)}')" class="aspect-[9/12] rounded-2xl bg-black border border-white/10 overflow-hidden relative group">
+          ${p.mediaType === 'video'
+            ? `<video src="${escapeHTML(p.mediaUrl)}" class="w-full h-full object-cover"></video>`
+            : `<img src="${escapeHTML(p.mediaUrl)}" alt="Post" class="w-full h-full object-cover" />`}
+          <div class="absolute bottom-1.5 left-2 text-[11px] font-extrabold text-white drop-shadow">
+            <i class="fa-solid fa-heart text-rose-400"></i> ${(p.likes || []).length}
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openEditProfileModal() {
+      if (!currentUser) return;
+      pendingAvatarDataUrl = null;
+      const u = currentUser.username_lower;
+      const prof = getProfileCustomization(u);
+
+      document.getElementById('editDisplayNameInput').value = prof.displayName || u;
+      document.getElementById('editBioInput').value = prof.bio || '';
+      document.getElementById('editNameFontSelect').value = prof.nameFont || 'sans';
+      document.getElementById('editNameColorInput').value = prof.nameColor || '#ffffff';
+      document.getElementById('editNameAnimSelect').value = prof.nameAnim || 'none';
+      document.getElementById('editChatFontSelect').value = prof.chatFont || 'sans';
+      document.getElementById('editChatColorInput').value = prof.chatColor || '#ffffff';
+      document.getElementById('editChatAnimSelect').value = prof.chatAnim || 'none';
+      document.getElementById('editChatBubbleSelect').value = prof.chatBubble || 'default';
+      document.getElementById('editPfpRingSelect').value = prof.pfpRing || 'none';
+
+      updateProfileCustomizerPreviews();
+      document.getElementById('editProfileModal')?.classList.remove('hidden');
+    }
+
+    function closeEditProfileModal() {
+      document.getElementById('editProfileModal')?.classList.add('hidden');
+    }
+
+    function handleAvatarFileUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        pendingAvatarDataUrl = await compressImageDataUrl(reader.result, 320, 0.82);
+        updateProfileCustomizerPreviews();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateProfileCustomizerPreviews() {
+      if (!currentUser) return;
+      const u = currentUser.username_lower;
+      const isVip = isVipUser(u);
+      const dispName = document.getElementById('editDisplayNameInput')?.value.trim() || u;
+      const nameFont = document.getElementById('editNameFontSelect')?.value || 'sans';
+      const nameColor = document.getElementById('editNameColorInput')?.value || '#ffffff';
+      const nameAnim = document.getElementById('editNameAnimSelect')?.value || 'none';
+
+      const chatFont = document.getElementById('editChatFontSelect')?.value || 'sans';
+      const chatColor = document.getElementById('editChatColorInput')?.value || '#ffffff';
+      const chatAnim = document.getElementById('editChatAnimSelect')?.value || 'none';
+      const chatBubble = document.getElementById('editChatBubbleSelect')?.value || 'default';
+      const pfpRing = document.getElementById('editPfpRingSelect')?.value || 'none';
+
+      const pangramEl = document.getElementById('pangramLivePreviewText');
+      if (pangramEl) {
+        pangramEl.style.fontFamily = getFontFamilyCss(nameFont);
+        pangramEl.style.color = nameColor;
+        pangramEl.className = `text-sm font-extrabold leading-relaxed break-words ${nameAnim !== 'none' ? 'name-anim-' + nameAnim : ''}`;
+      }
+
+      const chatPangramEl = document.getElementById('chatPangramLivePreviewText');
+      if (chatPangramEl) {
+        chatPangramEl.style.fontFamily = getFontFamilyCss(chatFont);
+        chatPangramEl.style.color = chatColor;
+        chatPangramEl.className = `text-sm font-semibold leading-relaxed break-words ${chatAnim !== 'none' ? 'name-anim-' + chatAnim : ''}`;
+      }
+
+      const statusPill = document.getElementById('bubblePreviewStatusPill');
+      const lockNote = document.getElementById('vipBubbleLockNote');
+      if (statusPill) {
+        if (isVip) {
+          statusPill.innerText = 'VIP Unlocked';
+          statusPill.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-extrabold';
+        } else {
+          statusPill.innerText = chatBubble === 'default' ? 'Default' : 'VIP Required';
+          statusPill.className = chatBubble === 'default'
+            ? 'px-2 py-0.5 rounded-full bg-white/10 text-slate-300 text-[9px] font-bold'
+            : 'px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-300 text-[9px] font-extrabold';
+        }
+      }
+      if (lockNote) {
+        lockNote.innerText = isVip
+          ? 'VIP Active — your selected text bubble will appear live in Global Chat & DMs!'
+          : 'Preview any bubble below! Unlock VIP in the Shop (500 Pts) to equip custom bubbles.';
+      }
+
+      const prof = getProfileCustomization(u);
+      const avatarSrc = pendingAvatarDataUrl || prof.avatarUrl;
+      const ringClass = getPfpRingClass(pfpRing);
+      const letter = (dispName[0] || u[0] || '?').toUpperCase();
+      const avatarHtml = avatarSrc
+        ? `<img src="${escapeHTML(avatarSrc)}" alt="Avatar" class="w-8 h-8 rounded-full object-cover shrink-0 ${ringClass}" />`
+        : `<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0 ${ringClass}">${escapeHTML(letter)}</div>`;
+
+      const bAvatar = document.getElementById('bubblePreviewAvatar');
+      if (bAvatar) bAvatar.innerHTML = avatarHtml;
+
+      const bHeader = document.getElementById('bubblePreviewHeader');
+      if (bHeader) {
+        bHeader.innerHTML = `
+          <span class="font-extrabold ${nameAnim !== 'none' ? 'name-anim-' + nameAnim : ''}" style="font-family:${getFontFamilyCss(nameFont)};color:${escapeHTML(nameColor)};">${escapeHTML(dispName)}</span>
+          ${getVerifiedBadgeHtml(u)}
+          ${getRankBadgeHtml(u)}
+        `;
+      }
+
+      const bBox = document.getElementById('bubblePreviewMessageBox');
+      const bText = document.getElementById('bubblePreviewMessageText');
+      if (bBox) {
+        const bubbleClass = chatBubble && chatBubble !== 'default' ? `chat-bubble-${chatBubble}` : '';
+        bBox.className = `px-3.5 py-2 rounded-2xl rounded-bl-sm bg-darkCard border border-darkBorder text-xs break-words max-w-full text-white ${bubbleClass}`;
+      }
+      if (bText) {
+        bText.style.fontFamily = getFontFamilyCss(chatFont);
+        bText.style.color = chatColor;
+        bText.className = chatAnim !== 'none' ? `name-anim-${chatAnim}` : '';
+      }
+
+      const ringContainer = document.getElementById('pfpRingLivePreviewContainer');
+      if (ringContainer) {
+        ringContainer.innerHTML = avatarSrc
+          ? `<img src="${escapeHTML(avatarSrc)}" alt="Ring preview" class="w-16 h-16 rounded-full object-cover ${ringClass}" />`
+          : `<div class="w-16 h-16 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white font-extrabold text-xl flex items-center justify-center ${ringClass}">${escapeHTML(letter)}</div>`;
+      }
+    }
+
+    // =========================================================================
+    // INBOX, STAFF COMMANDS MODAL, AUDIT LOGS & CHAT COMMAND EXECUTION
+    // =========================================================================
+    function openStaffCommandsModal() {
+      const isStaff = isAnyStaffUser(currentUser);
+      const staffSection = document.getElementById('staffOnlyCommandsSection');
+      const headerTitle = document.getElementById('staffModalHeaderTitle');
+      if (staffSection) staffSection.classList.toggle('hidden', !isStaff);
+      if (headerTitle) {
+        headerTitle.innerText = isStaff ? 'Staff Commands & Community Inbox' : 'Community Inbox';
+      }
+      renderPublicInboxList();
+      document.getElementById('staffCommandsModal')?.classList.remove('hidden');
+    }
+
+    function closeStaffCommandsModal() {
+      document.getElementById('staffCommandsModal')?.classList.add('hidden');
+    }
+
+    function prefillChatCommand(prefix) {
+      closeStaffCommandsModal();
+      switchMainTab('global');
+      const input = document.getElementById('globalChatInput');
+      if (input) {
+        input.value = prefix;
+        input.focus();
+      }
+    }
+
+    async function submitPublicInboxItem(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const input = document.getElementById('inboxMessageInput');
+      const text = input ? input.value.trim() : '';
+      if (!text) return;
+      input.value = '';
+      const item = {
+        id: `inb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        author: currentUser.username_lower,
+        text,
+        createdAt: Date.now()
+      };
+      await broadcastSocialEvent('INBOX_ADD', { item });
+      renderPublicInboxList();
+      showToast('Submitted to Inbox!', 'success');
+    }
+
+    function renderPublicInboxList() {
+      const list = document.getElementById('publicInboxList');
+      const badge = document.getElementById('publicInboxCountBadge');
+      const items = Array.isArray(socialState.inbox) ? socialState.inbox : [];
+      if (badge) badge.innerText = `${items.length} item${items.length === 1 ? '' : 's'}`;
+      if (!list) return;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="text-xs text-slate-400">Inbox is empty.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(it => `
+        <div class="p-2.5 rounded-xl bg-darkCard border border-darkBorder text-xs flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <span class="font-extrabold text-amber-300">@${escapeHTML(it.author || 'user')}</span>
+              <span class="text-slate-500">${formatExactTimestamp(it.createdAt)}</span>
+            </div>
+            <p class="text-slate-200 break-words mt-0.5">${escapeHTML(it.text || '')}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLogsViewerModal() {
+      const list = document.getElementById('commandLogsList');
+      const logs = Array.isArray(socialState.logs) ? socialState.logs : [];
+      if (list) {
+        list.innerHTML = logs.length === 0
+          ? `<div class="text-slate-400">No command logs recorded yet.</div>`
+          : logs.map(l => `
+              <div class="p-2.5 rounded-xl bg-eclipse-950 border border-darkBorder space-y-0.5">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-amber-300 font-bold">@${escapeHTML(l.actor)} (${escapeHTML(l.rank)})</span>
+                  <span class="text-slate-500">${formatExactTimestamp(l.createdAt)}</span>
+                </div>
+                <div class="text-white">${escapeHTML(l.commandText)}</div>
+                ${l.details ? `<div class="text-[11px] text-slate-400">${escapeHTML(l.details)}</div>` : ''}
+              </div>
+            `).join('');
+      }
+      document.getElementById('logsViewerModal')?.classList.remove('hidden');
+    }
+
+    function closeLogsViewerModal() {
+      document.getElementById('logsViewerModal')?.classList.add('hidden');
+    }
+
+    function resolveCommandTargets(selectorRaw) {
+      const me = currentUser ? currentUser.username_lower : '';
+      const sel = normalizeUserHandle(selectorRaw);
+      const allHandles = allUsersCache
+        .map(u => normalizeUserHandle(u.username_lower || u.username))
+        .filter(u => u && !socialState.deletedAccounts[u]);
+
+      if (!sel) return [];
+      if (sel.includes('+')) return sel.split('+').map(normalizeUserHandle).filter(Boolean);
+      if (sel === 'me') return me ? [me] : [];
+      if (sel === 'all') return allHandles;
+      if (sel === 'others') return allHandles.filter(u => u !== me);
+      if (sel === 'random') return allHandles.length ? [allHandles[Math.floor(Math.random() * allHandles.length)]] : [];
+      if (sel === 'online') return allHandles.filter(isUserCurrentlyOnline);
+      if (sel === 'vip') return allHandles.filter(isVipUser);
+      if (sel === 'mods') return allHandles.filter(isAnyStaffUser);
+      if (sel === 'members') return allHandles.filter(u => !isAnyStaffUser(u));
+      return [sel];
+    }
+
+    async function tryExecuteChatCommand(rawText) {
+      const parts = rawText.trim().split(/\s+/);
+      const cmd = (parts[0] || '').toLowerCase();
+      const me = currentUser ? currentUser.username_lower : '';
+
+      if (cmd === '?logs') {
+        if (!isAnyStaffUser(currentUser)) {
+          showToast('Only Mod+ can view ?logs.', 'error');
+          return false;
+        }
+        openLogsViewerModal();
+        return true;
+      }
+
+      if (cmd === '?lockdown') {
+        if (!isAdminUser(currentUser)) {
+          showToast('Only Admin can toggle ?lockdown.', 'error');
+          return false;
+        }
+        const mode = (parts[1] || '').toLowerCase();
+        const enabled = mode === 'on' || mode === 'true' || mode === '1';
+        await broadcastSocialEvent('LOCKDOWN', { enabled });
+        await recordCommandAuditLog(rawText, '', `Global lockdown ${enabled ? 'enabled' : 'disabled'}`);
+        showToast(`Global lockdown ${enabled ? 'ENABLED' : 'DISABLED'}.`, 'info');
+        return true;
+      }
+
+      if (cmd === '?timeout') {
+        if (!isAnyStaffUser(currentUser)) {
+          showToast('Only Mod+ can use ?timeout.', 'error');
+          return false;
+        }
+        const targets = resolveCommandTargets(parts[1]);
+        const reason = parts.slice(2).join(' ') || 'Timed out by staff';
+        for (const t of targets) {
+          if (CREATOR_ACCOUNTS.includes(t)) continue;
+          await broadcastSocialEvent('TIMEOUT_USER', { target: t, reason });
+        }
+        await recordCommandAuditLog(rawText, targets.join(','), reason);
+        showToast(`Timed out ${targets.join(', ')} for 1 minute.`, 'info');
+        return true;
+      }
+
+      if (cmd === '?requestban') {
+        if (!isAnyStaffUser(currentUser)) {
+          showToast('Only Mod+ can use ?requestban.', 'error');
+          return false;
+        }
+        const target = normalizeUserHandle(parts[1]);
+        const reason = parts.slice(2).join(' ') || 'Requested ban';
+        await broadcastSocialEvent('INBOX_ADD', {
+          item: {
+            id: `reqban_${Date.now()}`,
+            author: me,
+            text: `[BAN REQUEST] Target: @${target} — Reason: ${reason}`,
+            createdAt: Date.now()
+          }
+        });
+        await recordCommandAuditLog(rawText, target, reason);
+        showToast(`Ban request for @${target} sent to Inbox.`, 'success');
+        return true;
+      }
+
+      if (cmd === '?tempban') {
+        if (!isHeadModeratorUser(currentUser)) {
+          showToast('Only Head Mod+ can use ?tempban.', 'error');
+          return false;
+        }
+        const targets = resolveCommandTargets(parts[1]);
+        const amount = Math.max(1, Number(parts[2] || 10));
+        const unit = (parts[3] || 'minutes').toLowerCase();
+        const reason = parts.slice(4).join(' ') || 'Tempbanned by staff';
+        const unitMsMap = {
+          s: 1000, sec: 1000, second: 1000, seconds: 1000,
+          m: 60000, min: 60000, minute: 60000, minutes: 60000,
+          h: 3600000, hr: 3600000, hour: 3600000, hours: 3600000,
+          d: 86400000, day: 86400000, days: 86400000,
+          w: 604800000, week: 604800000, weeks: 604800000,
+          mo: 2592000000, month: 2592000000, months: 2592000000,
+          y: 31536000000, year: 31536000000, years: 31536000000
+        };
+        let durationMs = amount * (unitMsMap[unit] || 60000);
+        if (!isAdminUser(currentUser)) durationMs = Math.min(durationMs, 3600000);
+        const expiresAt = new Date(Date.now() + durationMs).toISOString();
+
+        for (const t of targets) {
+          if (CREATOR_ACCOUNTS.includes(t)) continue;
+          await broadcastSocialEvent('BAN_USER', { target: t, banType: 'tempban', reason, expiresAt, by: me });
+        }
+        await recordCommandAuditLog(rawText, targets.join(','), reason);
+        showToast(`Tempbanned ${targets.join(', ')}.`, 'info');
+        return true;
+      }
+
+      if (cmd === '?permban' || cmd === '?ipban') {
+        if (!isAdminUser(currentUser)) {
+          showToast(`Only Admin can use ${cmd}.`, 'error');
+          return false;
+        }
+        const targets = resolveCommandTargets(parts[1]);
+        const reason = parts.slice(2).join(' ') || 'Banned by Admin';
+        for (const t of targets) {
+          if (CREATOR_ACCOUNTS.includes(t)) continue;
+          await broadcastSocialEvent('BAN_USER', { target: t, banType: cmd.slice(1), reason, expiresAt: null, by: me });
+        }
+        await recordCommandAuditLog(rawText, targets.join(','), reason);
+        showToast(`Applied ${cmd} to ${targets.join(', ')}.`, 'info');
+        return true;
+      }
+
+      if (cmd === '?unban') {
+        if (!isHeadModeratorUser(currentUser)) {
+          showToast('Only Head Mod+ can use ?unban.', 'error');
+          return false;
+        }
+        const targets = resolveCommandTargets(parts[1]);
+        for (const t of targets) {
+          await broadcastSocialEvent('UNBAN_USER', { target: t });
+        }
+        await recordCommandAuditLog(rawText, targets.join(','), 'Unbanned');
+        showToast(`Unbanned ${targets.join(', ')}.`, 'success');
+        return true;
+      }
+
+      if (cmd === '?deleteaccount') {
+        if (!isAdminUser(currentUser)) {
+          showToast('Only Admin can use ?deleteaccount.', 'error');
+          return false;
+        }
+        const targets = resolveCommandTargets(parts[1]);
+        const reason = parts.slice(2).join(' ') || 'Account deleted by Admin';
+        for (const t of targets) {
+          if (CREATOR_ACCOUNTS.includes(t)) continue;
+          await broadcastSocialEvent('DELETE_ACCOUNT', { target: t, reason });
+        }
+        await recordCommandAuditLog(rawText, targets.join(','), reason);
+        showToast(`Deleted account(s): ${targets.join(', ')}.`, 'info');
+        return true;
+      }
+
+      if (cmd === '?give') {
+        if (!isAdminUser(currentUser)) {
+          showToast('Only Admin can use ?give.', 'error');
+          return false;
+        }
+        const targets = resolveCommandTargets(parts[1]);
+        const amount = Number(parts[2] || 0);
+        const currency = (parts[3] || 'points').toLowerCase();
+        if (!targets.length || isNaN(amount)) {
+          showToast('Usage: ?give (user) (#) (points|coins|gems)', 'error');
+          return false;
+        }
+        for (const t of targets) {
+          const st = getUserStats(t);
+          if (currency === 'coins') st.coins = Math.max(0, Number(st.coins || 0) + amount);
+          else if (currency === 'gems') st.gems = Math.max(0, Number(st.gems || 0) + amount);
+          else st.points = Math.max(0, Number(st.points || 0) + amount);
+          await broadcastSocialEvent('CURRENCY_UPDATE', { target: t, points: st.points, coins: st.coins, gems: st.gems });
+          await syncPlayerStatsToDB(t);
+        }
+        await recordCommandAuditLog(rawText, targets.join(','), `${amount} ${currency}`);
+        showToast(`Updated ${currency} for ${targets.join(', ')}.`, 'success');
+        return true;
+      }
+
+      if (cmd === '?rank') {
+        if (!isAdminUser(currentUser)) {
+          showToast('Only Admin can use ?rank.', 'error');
+          return false;
+        }
+        const targets = resolveCommandTargets(parts[1]);
+        const rankRaw = parts.slice(2).join(' ').toLowerCase();
+        const rankMap = {
+          'member': 'Member',
+          'vip': 'VIP',
+          'mod': 'Mod',
+          'head mod': 'Head Mod',
+          'headmod': 'Head Mod',
+          'admin': 'Admin'
+        };
+        const newRank = rankMap[rankRaw];
+        if (!targets.length || !newRank) {
+          showToast('Usage: ?rank (user) (member|vip|mod|head mod|admin)', 'error');
+          return false;
+        }
+        for (const t of targets) {
+          if (CREATOR_ACCOUNTS.includes(t)) continue;
+          const st = getUserStats(t);
+          st.rank = newRank;
+          if (newRank === 'VIP' || newRank === 'Admin') st.is_vip = true;
+          await broadcastSocialEvent('RANK_UPDATE', { target: t, rank: newRank });
+          await syncPlayerStatsToDB(t);
+        }
+        await recordCommandAuditLog(rawText, targets.join(','), `Rank -> ${newRank}`);
+        showToast(`Set rank of ${targets.join(', ')} to ${newRank}.`, 'success');
+        return true;
+      }
+
+      return true;
     }
 
     // =========================================================================
