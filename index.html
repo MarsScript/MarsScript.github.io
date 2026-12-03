@@ -152,6 +152,39 @@
       animation: ringRainbowSpin 3s linear infinite;
     }
 
+    /* VIP Custom Chat Text Bubbles */
+    .chat-bubble-royal_gradient {
+      background: linear-gradient(135deg, #4338ca 0%, #7e22ce 100%) !important;
+      border: 1px solid rgba(196, 181, 253, 0.55) !important;
+      box-shadow: 0 6px 20px -4px rgba(124, 58, 237, 0.55);
+    }
+    .chat-bubble-cyber_neon {
+      background: linear-gradient(135deg, #071927 0%, #0b293d 100%) !important;
+      border: 1px solid #22d3ee !important;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35), inset 0 0 10px rgba(34, 211, 238, 0.14);
+    }
+    .chat-bubble-gold_luxe {
+      background: linear-gradient(135deg, #271a04 0%, #4a3006 100%) !important;
+      border: 1px solid #fbbf24 !important;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.38), inset 0 0 10px rgba(251, 191, 36, 0.16);
+    }
+    .chat-bubble-rose_velvet {
+      background: linear-gradient(135deg, #4c0519 0%, #881337 100%) !important;
+      border: 1px solid rgba(251, 113, 133, 0.65) !important;
+      box-shadow: 0 6px 20px -4px rgba(244, 63, 94, 0.48);
+    }
+    .chat-bubble-emerald_aura {
+      background: linear-gradient(135deg, #022c22 0%, #065f46 100%) !important;
+      border: 1px solid rgba(52, 211, 153, 0.65) !important;
+      box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.45);
+    }
+    .chat-bubble-glass_frost {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24) 0%, rgba(168, 85, 247, 0.24) 100%) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(224, 242, 254, 0.55) !important;
+      box-shadow: 0 8px 24px -6px rgba(56, 189, 248, 0.35);
+    }
+
     /* Troll Screen Effects */
     .troll-flip-screen { transform: rotate(180deg); }
     .troll-mirror-vision { transform: scaleX(-1); }
@@ -172,6 +205,11 @@
     }
     .troll-earthquake { animation: trollEarthquake 0.22s infinite; }
 
+    input, textarea, select {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
@@ -179,7 +217,7 @@
 </head>
 <body class="h-[100dvh] w-screen overflow-hidden flex flex-col bg-darkBg text-slate-100 select-none">
 
-  <!-- TOP IN-APP NOTIFICATION / @MENTION / ?m MASK ANNOUNCEMENT BANNER -->
+  <!-- TOP IN-APP NOTIFICATION / @MENTION BANNER -->
   <div id="topNotificationBanner" class="fixed top-3 left-1/2 -translate-x-1/2 z-[120] w-[92%] max-w-lg hidden">
     <div id="topNotificationCard" class="rounded-2xl bg-eclipse-900/95 backdrop-blur-xl border border-indigo-400/50 shadow-2xl px-4 py-3 flex items-center gap-3">
       <div id="topNotificationIcon" class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-base shrink-0">
@@ -221,7 +259,7 @@
           <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Password</label>
           <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-eclipse-950 border border-darkBorder text-sm text-white focus:outline-none focus:border-eclipse-500" />
         </div>
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-eclipse-600 hover:bg-eclipse-500 text-white font-extrabold text-sm shadow-lg shadow-indigo-600/25 transition-all">
+        <button id="loginSubmitBtn" type="submit" class="w-full py-3.5 rounded-xl bg-eclipse-600 hover:bg-eclipse-500 text-white font-extrabold text-sm shadow-lg shadow-indigo-600/25 transition-all">
           Sign In to Eclipse
         </button>
       </form>
@@ -615,10 +653,6 @@
               <div class="flex items-center justify-between"><span class="font-mono font-extrabold text-amber-300">?rank (user) (member|vip|mod|head mod|admin)</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">Admin</span></div>
               <p class="text-[11px] text-slate-400">Updates a user's rank.</p>
             </button>
-            <button type="button" onclick="prefillChatCommand('?m ')" class="p-3 rounded-2xl bg-eclipse-950 border border-amber-400/30 hover:border-amber-400 text-left space-y-1">
-              <div class="flex items-center justify-between"><span class="font-mono font-extrabold text-amber-300">?m (text)</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">Mod+</span></div>
-              <p class="text-[11px] text-slate-400">HD Admin-style global mask announcement banner.</p>
-            </button>
             <button type="button" onclick="prefillChatCommand('?lockdown ')" class="p-3 rounded-2xl bg-eclipse-950 border border-amber-400/30 hover:border-amber-400 text-left space-y-1">
               <div class="flex items-center justify-between"><span class="font-mono font-extrabold text-amber-300">?lockdown (on|off)</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">Admin</span></div>
               <p class="text-[11px] text-slate-400">Locks or unlocks Global Chat for non-staff.</p>
@@ -786,6 +820,45 @@
           </div>
         </div>
 
+        <!-- VIP CUSTOM TEXT BUBBLES WITH TIKTOK-STYLE LIVE PREVIEW -->
+        <div class="p-4 rounded-2xl bg-eclipse-950 border border-amber-400/35 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-[11px] font-bold uppercase text-slate-300">Custom Text Bubble</label>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold">👑 VIP ONLY</span>
+            </div>
+            <select id="editChatBubbleSelect" onchange="updateProfileCustomizerPreviews()" class="w-full px-3 py-2.5 rounded-xl bg-darkCard border border-darkBorder text-xs text-white">
+              <option value="default">Classic Eclipse (Default)</option>
+              <option value="royal_gradient">Royal Nebula Gradient</option>
+              <option value="cyber_neon">Cyber Cyan Neon</option>
+              <option value="gold_luxe">VIP Gold Luxe</option>
+              <option value="rose_velvet">Crimson Velvet</option>
+              <option value="emerald_aura">Emerald Matrix Aura</option>
+              <option value="glass_frost">Frosted Aurora Glass</option>
+            </select>
+            <p id="vipBubbleLockNote" class="text-[10px] text-amber-300/90 leading-relaxed">
+              VIP members can equip custom chat bubbles in Global Chat &amp; DMs.
+            </p>
+          </div>
+
+          <!-- TIKTOK-STYLE LIVE BUBBLE PREVIEW -->
+          <div class="p-3.5 rounded-2xl bg-darkCard border border-white/10 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Live Text Bubble Preview</span>
+              <span id="bubblePreviewStatusPill" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-extrabold">VIP Unlocked</span>
+            </div>
+            <div id="chatBubbleLivePreviewCard" class="flex items-start gap-2 pt-1">
+              <div id="bubblePreviewAvatar"></div>
+              <div class="flex flex-col items-start gap-1 min-w-0 flex-1">
+                <div id="bubblePreviewHeader" class="flex items-center gap-1.5 text-[11px]"></div>
+                <div id="bubblePreviewMessageBox" class="px-3.5 py-2 rounded-2xl rounded-bl-sm bg-darkCard border border-darkBorder text-xs break-words max-w-full">
+                  <span id="bubblePreviewMessageText">Hey everyone! Check out my VIP bubble ✨</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- PFP RING SELECTOR WITH LIVE RING PREVIEW ON THE RIGHT -->
         <div class="p-4 rounded-2xl bg-eclipse-950 border border-darkBorder grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
           <div class="space-y-1.5">
@@ -911,7 +984,7 @@
         <button type="button" onclick="closePatchNotesModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4">
-        <li><strong>Command-Only Staff System &amp; Head Mod Rank:</strong> Type <code>?tempban</code>, <code>?permban</code>, <code>?ipban</code>, <code>?unban</code>, <code>?deleteaccount</code>, <code>?give</code>, <code>?rank</code>, <code>?m (text)</code>, <code>?lockdown</code>, <code>?timeout</code>, <code>?requestban</code>, and <code>?logs</code> directly in chat with golden pulsing bubbles.</li>
+        <li><strong>Command-Only Staff System &amp; Head Mod Rank:</strong> Type <code>?tempban</code>, <code>?permban</code>, <code>?ipban</code>, <code>?unban</code>, <code>?deleteaccount</code>, <code>?give</code>, <code>?rank</code>, <code>?lockdown</code>, <code>?timeout</code>, <code>?requestban</code>, and <code>?logs</code> directly in chat with golden pulsing bubbles.</li>
         <li><strong>Community Inbox:</strong> Located right below Commands for everyone to view and submit reports.</li>
         <li><strong>Live Font/Color/Animation &amp; PFP Ring Previews:</strong> Side-by-side pangram and PFP ring previews in Edit Profile.</li>
         <li><strong>300-Message Global Feed, @Mentions &amp; Auto-Login:</strong> Stay logged in automatically until you click Log Out.</li>
@@ -981,6 +1054,27 @@
     const LOCAL_ACCOUNTS_KEY = 'eclipse_local_accounts_v1';
     const LOCAL_SOCIAL_KEY = 'eclipse_social_state_v1';
     const LOCAL_GLOBAL_MSGS_KEY = 'eclipse_global_messages_v1';
+    const ECLIPSE_IDB_NAME = 'eclipse_persistent_db_v1';
+    const CREATOR_ACCOUNTS = ['fareed'];
+
+    let currentUser = null;
+    let activeMainTab = 'global';
+    let activeDmPeer = null;
+    let unreadDmCount = 0;
+    let onlineDirectoryFilter = 'all';
+    let currentFeedFilter = 'foryou';
+    let currentProfileUsername = '';
+    let currentProfileSubTab = 'posts';
+    let selectedDailyCandidate = null;
+    let pendingPostMedia = null;
+    let activeModalPostId = null;
+    let allUsersCache = [];
+    let globalMessagesCache = [];
+    let activeChatCurses = { uwuUntil: 0, backwardsUntil: 0 };
+    let realtimeSyncTimer = null;
+    let globalRealtimeChannel = null;
+    let detectedGlobalMsgColumns = null;
+    let globalSyncInFlight = false;
 
     let supabaseClient = null;
     try {
@@ -989,171 +1083,321 @@
       }
     } catch (e) {}
 
-    function savePersistentSession(userObj) {
-      if (!userObj) return;
-      const serialized = JSON.stringify(userObj);
-      try { localStorage.setItem(SESSION_STORAGE_KEY, serialized); } catch (e) {}
-      try { sessionStorage.setItem(SESSION_STORAGE_KEY, serialized); } catch (e) {}
+    function createDefaultSocialState() {
+      return {
+        stats: {},
+        profiles: {},
+        bans: {},
+        deletedAccounts: {},
+        timeouts: {},
+        lockdown: false,
+        inbox: [],
+        logs: [],
+        follows: {},
+        posts: [],
+        polls: [],
+        dailyModVotes: {},
+        dms: []
+      };
+    }
+
+    let socialState = createDefaultSocialState();
+    try {
+      const savedSocial = JSON.parse(localStorage.getItem(LOCAL_SOCIAL_KEY) || 'null');
+      if (savedSocial && typeof savedSocial === 'object') {
+        socialState = Object.assign(createDefaultSocialState(), savedSocial);
+      }
+    } catch (e) {}
+
+    try {
+      const savedMsgs = JSON.parse(localStorage.getItem(LOCAL_GLOBAL_MSGS_KEY) || '[]');
+      if (Array.isArray(savedMsgs)) globalMessagesCache = savedMsgs;
+    } catch (e) {}
+
+    function persistSocialStateLocal() {
+      try { localStorage.setItem(LOCAL_SOCIAL_KEY, JSON.stringify(socialState)); } catch (e) {}
+      idbSetItem(LOCAL_SOCIAL_KEY, socialState);
+    }
+
+    function persistGlobalMessagesLocal() {
+      try { localStorage.setItem(LOCAL_GLOBAL_MSGS_KEY, JSON.stringify(globalMessagesCache.slice(-500))); } catch (e) {}
+    }
+
+    function openEclipseIDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) { resolve(null); return; }
+        try {
+          const req = indexedDB.open(ECLIPSE_IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    async function idbSetItem(key, value) {
+      const db = await openEclipseIDB();
+      if (!db) return;
       try {
-        document.cookie = `${SESSION_STORAGE_KEY}=${encodeURIComponent(serialized)}; path=/; max-age=315360000; SameSite=Lax`;
+        const tx = db.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put(value, key);
       } catch (e) {}
     }
 
-    function loadPersistentSession() {
-      let raw = null;
-      try { raw = localStorage.getItem(SESSION_STORAGE_KEY); } catch (e) {}
-      if (!raw) { try { raw = sessionStorage.getItem(SESSION_STORAGE_KEY); } catch (e) {} }
-      if (!raw) {
+    function idbGetItem(key) {
+      return new Promise(async (resolve) => {
+        const db = await openEclipseIDB();
+        if (!db) { resolve(null); return; }
         try {
-          const match = document.cookie.match(new RegExp('(?:^|; )' + SESSION_STORAGE_KEY + '=([^;]*)'));
-          if (match) raw = decodeURIComponent(match[1]);
-        } catch (e) {}
-      }
-      if (!raw) return null;
+          const tx = db.transaction('kv', 'readonly');
+          const req = tx.objectStore('kv').get(key);
+          req.onsuccess = () => resolve(req.result ?? null);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    async function hydrateFromIndexedDB() {
       try {
-        const parsed = JSON.parse(raw);
-        if (parsed && (parsed.username_lower || parsed.username)) {
-          parsed.username_lower = normalizeUserHandle(parsed.username_lower || parsed.username);
-          savePersistentSession(parsed);
-          return parsed;
+        const idbSocial = await idbGetItem(LOCAL_SOCIAL_KEY);
+        if (idbSocial && typeof idbSocial === 'object') {
+          socialState = Object.assign(createDefaultSocialState(), idbSocial, socialState);
+        }
+        const idbSession = await idbGetItem(SESSION_STORAGE_KEY);
+        if (idbSession && idbSession.username_lower && !loadPersistentSession()) {
+          savePersistentSession(idbSession);
         }
       } catch (e) {}
-      return null;
     }
 
     function clearPersistentSession() {
       try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
       try { sessionStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
-      try { document.cookie = `${SESSION_STORAGE_KEY}=; path=/; max-age=0; SameSite=Lax`; } catch (e) {}
-    }
-
-    // =========================================================================
-    // GLOBAL STATE
-    // =========================================================================
-    let currentUser = null;
-    let allUsersCache = [];
-    let globalMessagesCache = [];
-    try {
-      const cachedMsgs = localStorage.getItem(LOCAL_GLOBAL_MSGS_KEY);
-      if (cachedMsgs) {
-        const parsedMsgs = JSON.parse(cachedMsgs);
-        if (Array.isArray(parsedMsgs)) globalMessagesCache = parsedMsgs.slice(-500);
-      }
-    } catch (e) {}
-    let activeMainTab = 'global';
-    let activeDmPeer = null;
-    let onlineDirectoryFilter = 'all';
-    let currentFeedFilter = 'foryou';
-    let currentProfileUsername = '';
-    let currentProfileSubTab = 'posts';
-    let pendingPostMedia = null;
-    let activeModalPostId = null;
-    let selectedDailyCandidate = null;
-    let unreadDmCount = 0;
-    let activeChatCurses = { uwuUntil: 0, backwardsUntil: 0 };
-
-    const CREATOR_ACCOUNTS = ['fareed', 'marsscript'];
-
-    let socialState = {
-      profiles: {},
-      stats: {},
-      bans: {},
-      timeouts: {},
-      deletedAccounts: {},
-      posts: [],
-      polls: [],
-      dailyModVotes: {},
-      follows: {},
-      dms: [],
-      groups: [],
-      inbox: [],
-      logs: [],
-      lockdown: false
-    };
-
-    try {
-      const savedSocial = localStorage.getItem(LOCAL_SOCIAL_KEY);
-      if (savedSocial) {
-        socialState = Object.assign(socialState, JSON.parse(savedSocial));
-      }
-    } catch (e) {}
-
-    function persistSocialStateLocal() {
-      try { localStorage.setItem(LOCAL_SOCIAL_KEY, JSON.stringify(socialState)); } catch (e) {}
-    }
-
-    function persistGlobalMessagesLocal() {
       try {
-        localStorage.setItem(LOCAL_GLOBAL_MSGS_KEY, JSON.stringify(globalMessagesCache.slice(-500)));
+        document.cookie = `${SESSION_STORAGE_KEY}=; path=/; max-age=0; SameSite=Lax`;
       } catch (e) {}
+      idbSetItem(SESSION_STORAGE_KEY, null);
     }
 
-    async function insertGlobalMessageRow(senderUsername, senderRole, content) {
-      if (!supabaseClient || !senderUsername || !content) return null;
+    function getSupabaseRestHeaders(preferHeader = 'return=representation') {
+      const headers = {
+        'apikey': SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': preferHeader
+      };
+      if (!SUPABASE_ANON_KEY.startsWith('sb_publishable_')) {
+        headers['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
+      }
+      return headers;
+    }
+
+    async function lookupUserInSupabase(usernameLower) {
+      if (!usernameLower) return null;
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from('users')
+            .select('*')
+            .eq('username_lower', usernameLower)
+            .limit(1);
+          if (!error && Array.isArray(data) && data[0]) return data[0];
+        } catch (e) {}
+      }
       try {
-        const res = await supabaseClient
-          .from('global_messages')
-          .insert([{ sender_username: senderUsername, sender_role: senderRole || 'Member', content }])
-          .select();
-        if (!res.error && Array.isArray(res.data) && res.data[0]) {
-          return res.data[0];
-        }
-        // Fallback if sender_role column does not exist on global_messages
-        const fallback = await supabaseClient
-          .from('global_messages')
-          .insert([{ sender_username: senderUsername, content }])
-          .select();
-        if (!fallback.error && Array.isArray(fallback.data) && fallback.data[0]) {
-          return fallback.data[0];
+        const resp = await fetch(`${SUPABASE_URL}/rest/v1/users?username_lower=eq.${encodeURIComponent(usernameLower)}&limit=1`, {
+          method: 'GET',
+          headers: getSupabaseRestHeaders('return=representation')
+        });
+        if (resp.ok) {
+          const rows = await resp.json();
+          if (Array.isArray(rows) && rows[0]) return rows[0];
         }
       } catch (e) {}
       return null;
     }
 
-    function compressImageDataUrl(dataUrl, maxDim = 900, quality = 0.78) {
-      return new Promise(resolve => {
-        if (!dataUrl || !String(dataUrl).startsWith('data:image/')) {
-          resolve(dataUrl);
-          return;
-        }
-        const img = new Image();
-        img.onload = () => {
-          try {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-              else { w = Math.round((w * maxDim) / h); h = maxDim; }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          } catch (e) {
-            resolve(dataUrl);
-          }
-        };
-        img.onerror = () => resolve(dataUrl);
-        img.src = dataUrl;
-      });
-    }
-
-    // =========================================================================
-    // HELPERS: HANDLES, RANKS, VERIFIED CHECKMARK, TIMESTAMPS, AVATARS
-    // =========================================================================
     function normalizeUserHandle(raw) {
       return String(raw || '').trim().replace(/^@+/, '').toLowerCase();
     }
 
+    function savePersistentSession(userObj) {
+      if (!userObj || !userObj.username_lower) return;
+      const serialized = JSON.stringify(userObj);
+      try { localStorage.setItem(SESSION_STORAGE_KEY, serialized); } catch (e) {}
+      try { sessionStorage.setItem(SESSION_STORAGE_KEY, serialized); } catch (e) {}
+      try {
+        document.cookie = `${SESSION_STORAGE_KEY}=${encodeURIComponent(serialized)}; path=/; max-age=31536000; SameSite=Lax`;
+      } catch (e) {}
+      idbSetItem(SESSION_STORAGE_KEY, userObj);
+    }
+
+    function loadPersistentSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_STORAGE_KEY) || sessionStorage.getItem(SESSION_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      try {
+        const match = document.cookie.split('; ').find(r => r.startsWith(`${SESSION_STORAGE_KEY}=`));
+        if (match) return JSON.parse(decodeURIComponent(match.split('=')[1]));
+      } catch (e) {}
+      return null;
+    }
+
     function escapeHTML(str) {
-      return String(str || '')
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    async function handleLogin(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const submitBtn = document.getElementById('loginSubmitBtn');
+      const origLabel = submitBtn ? submitBtn.innerText : 'Sign In to Eclipse';
+      try {
+        const rawUser = document.getElementById('loginUsername')?.value || '';
+        const password = document.getElementById('loginPassword')?.value || '';
+        const usernameLower = normalizeUserHandle(rawUser);
+        if (!usernameLower || !password) {
+          showToast('Enter your username and password.', 'error');
+          return;
+        }
+
+        const banReason = checkAccountBanStatus(usernameLower);
+        if (banReason) { showToast(banReason, 'error'); return; }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerText = 'Signing in...';
+        }
+
+        let matchedUser = null;
+        const dbRow = await lookupUserInSupabase(usernameLower);
+        if (dbRow) {
+          if (!dbRow.password || dbRow.password === password) {
+            matchedUser = dbRow;
+          } else {
+            showToast('Incorrect password.', 'error');
+            return;
+          }
+        }
+
+        const localAccs = getLocalAccounts();
+        if (!matchedUser && localAccs[usernameLower]) {
+          if (localAccs[usernameLower].password !== password) {
+            showToast('Incorrect password.', 'error');
+            return;
+          }
+          matchedUser = localAccs[usernameLower];
+        }
+
+        if (!matchedUser) {
+          showToast('Account not found. Switch to "Create Account" to sign up!', 'error');
+          return;
+        }
+
+        const sessionUser = {
+          username: matchedUser.username || usernameLower,
+          username_lower: usernameLower,
+          display_name: matchedUser.display_name || matchedUser.username || usernameLower
+        };
+        savePersistentSession(sessionUser);
+        openApp(sessionUser);
+      } catch (err) {
+        showToast('Login error. Please try again.', 'error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerText = origLabel;
+        }
+      }
+    }
+
+    async function insertGlobalMessageRow(senderUsername, senderRole, content) {
+      if (!senderUsername || !content) return null;
+      const cleanUser = normalizeUserHandle(senderUsername) || senderUsername;
+      const cleanRole = senderRole || 'Member';
+      const displayName = getUserDisplayName(cleanUser) || cleanUser;
+
+      const dynamicPayloads = [];
+      if (Array.isArray(detectedGlobalMsgColumns) && detectedGlobalMsgColumns.length > 0) {
+        const cols = new Set(detectedGlobalMsgColumns);
+        const obj = {};
+        if (cols.has('sender_username')) obj.sender_username = cleanUser;
+        if (cols.has('username')) obj.username = cleanUser;
+        if (cols.has('username_lower')) obj.username_lower = cleanUser;
+        if (cols.has('sender')) obj.sender = cleanUser;
+        if (cols.has('author')) obj.author = cleanUser;
+        if (cols.has('sender_role')) obj.sender_role = cleanRole;
+        if (cols.has('role')) obj.role = cleanRole;
+        if (cols.has('display_name')) obj.display_name = displayName;
+        if (cols.has('sender_display_name')) obj.sender_display_name = displayName;
+        if (cols.has('content')) obj.content = content;
+        if (cols.has('message')) obj.message = content;
+        if (cols.has('text')) obj.text = content;
+        if (Object.keys(obj).length >= 2) dynamicPayloads.push(obj);
+      }
+
+      const payloads = [
+        ...dynamicPayloads,
+        { sender_username: cleanUser, sender_role: cleanRole, content },
+        { sender_username: cleanUser, content },
+        { username: cleanUser, role: cleanRole, content },
+        { username: cleanUser, content },
+        { sender_username: cleanUser, message: content },
+        { username: cleanUser, message: content },
+        { username: cleanUser, text: content },
+        { sender_username: cleanUser, text: content }
+      ];
+
+      if (supabaseClient) {
+        for (const bodyObj of payloads) {
+          try {
+            const res = await supabaseClient.from('global_messages').insert([bodyObj]).select();
+            if (!res.error && Array.isArray(res.data) && res.data[0]) {
+              return res.data[0];
+            }
+          } catch (e) {}
+          try {
+            const resNoSelect = await supabaseClient.from('global_messages').insert([bodyObj]);
+            if (!resNoSelect.error) {
+              return Object.assign({ id: `db_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, created_at: new Date().toISOString() }, bodyObj);
+            }
+          } catch (e) {}
+        }
+      }
+
+      // Direct REST API fallback
+      for (const bodyObj of payloads) {
+        try {
+          const resp = await fetch(`${SUPABASE_URL}/rest/v1/global_messages`, {
+            method: 'POST',
+            headers: getSupabaseRestHeaders('return=representation'),
+            body: JSON.stringify([bodyObj])
+          });
+          if (resp.ok) {
+            const rows = await resp.json();
+            if (Array.isArray(rows) && rows[0]) return rows[0];
+            return Object.assign({ id: `rest_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, created_at: new Date().toISOString() }, bodyObj);
+          }
+        } catch (e) {}
+        try {
+          const respMin = await fetch(`${SUPABASE_URL}/rest/v1/global_messages`, {
+            method: 'POST',
+            headers: getSupabaseRestHeaders('return=minimal'),
+            body: JSON.stringify([bodyObj])
+          });
+          if (respMin.ok) {
+            return Object.assign({ id: `rest_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, created_at: new Date().toISOString() }, bodyObj);
+          }
+        } catch (e) {}
+      }
+      return null;
     }
 
     function showToast(message, type = 'info') {
@@ -1228,9 +1472,9 @@
       } catch (e) {}
     }
 
-    function showTopNotification(title, body, isMaskAnnouncement = false, sendToDevice = true) {
+    function showTopNotification(title, body, sendToDevice = true) {
       if (sendToDevice) {
-        sendDeviceNotification(title, body, isMaskAnnouncement ? 'eclipse-mask' : 'eclipse-ping');
+        sendDeviceNotification(title, body, 'eclipse-ping');
       }
       const wrap = document.getElementById('topNotificationBanner');
       const card = document.getElementById('topNotificationCard');
@@ -1239,15 +1483,9 @@
       const bodyEl = document.getElementById('topNotificationBody');
       if (!wrap || !card || !titleEl || !bodyEl) return;
 
-      if (isMaskAnnouncement) {
-        card.className = 'rounded-2xl bg-amber-950/95 backdrop-blur-xl border-2 border-amber-400 shadow-2xl px-4 py-3.5 flex items-center gap-3';
-        icon.className = 'w-10 h-10 rounded-xl bg-amber-400/25 text-amber-300 flex items-center justify-center text-lg shrink-0';
-        icon.innerHTML = '<i class="fa-solid fa-mask"></i>';
-      } else {
-        card.className = 'rounded-2xl bg-eclipse-900/95 backdrop-blur-xl border border-indigo-400/50 shadow-2xl px-4 py-3 flex items-center gap-3';
-        icon.className = 'w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-base shrink-0';
-        icon.innerHTML = '<i class="fa-solid fa-bell"></i>';
-      }
+      card.className = 'rounded-2xl bg-eclipse-900/95 backdrop-blur-xl border border-indigo-400/50 shadow-2xl px-4 py-3 flex items-center gap-3';
+      icon.className = 'w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-base shrink-0';
+      icon.innerHTML = '<i class="fa-solid fa-bell"></i>';
 
       titleEl.innerText = title;
       bodyEl.innerText = body;
@@ -1256,7 +1494,7 @@
       if (topBannerTimeout) clearTimeout(topBannerTimeout);
       topBannerTimeout = setTimeout(() => {
         wrap.classList.add('hidden');
-      }, isMaskAnnouncement ? 7000 : 4200);
+      }, 4200);
     }
 
     function dismissTopNotification() {
@@ -1370,8 +1608,18 @@
         chatFont: base.chatFont || 'sans',
         chatColor: base.chatColor || '#ffffff',
         chatAnim: base.chatAnim || 'none',
+        chatBubble: base.chatBubble || 'default',
         pfpRing: base.pfpRing || 'none'
       };
+    }
+
+    function getChatBubbleClass(username) {
+      const u = normalizeUserHandle(username);
+      if (!isVipUser(u)) return '';
+      const prof = getProfileCustomization(u);
+      const b = prof.chatBubble || 'default';
+      if (!b || b === 'default') return '';
+      return `chat-bubble-${b}`;
     }
 
     function getChatTextStyleInfo(username) {
@@ -1474,59 +1722,6 @@
       return `Account suspended (${ban.type || 'banned'}): ${ban.reason || 'Rule violation'}`;
     }
 
-    async function handleLogin(e) {
-      e.preventDefault();
-      try {
-        const rawUser = document.getElementById('loginUsername')?.value || '';
-        const password = document.getElementById('loginPassword')?.value || '';
-        const usernameLower = normalizeUserHandle(rawUser);
-        if (!usernameLower || !password) return;
-
-        const banReason = checkAccountBanStatus(usernameLower);
-        if (banReason) { showToast(banReason, 'error'); return; }
-
-        let matchedUser = null;
-        if (supabaseClient) {
-          try {
-            const { data } = await supabaseClient.from('users').select('*').eq('username_lower', usernameLower).limit(1);
-            if (data && data.length > 0) {
-              const row = data[0];
-              if (!row.password || row.password === password) {
-                matchedUser = row;
-              } else {
-                showToast('Incorrect password.', 'error');
-                return;
-              }
-            }
-          } catch (err) {}
-        }
-
-        const localAccs = getLocalAccounts();
-        if (!matchedUser && localAccs[usernameLower]) {
-          if (localAccs[usernameLower].password !== password) {
-            showToast('Incorrect password.', 'error');
-            return;
-          }
-          matchedUser = localAccs[usernameLower];
-        }
-
-        if (!matchedUser) {
-          showToast('Account not found. Switch to "Create Account" to sign up!', 'error');
-          return;
-        }
-
-        const sessionUser = {
-          username: matchedUser.username || usernameLower,
-          username_lower: usernameLower,
-          display_name: matchedUser.display_name || matchedUser.username || usernameLower
-        };
-        savePersistentSession(sessionUser);
-        openApp(sessionUser);
-      } catch (err) {
-        showToast('Login error. Please try again.', 'error');
-      }
-    }
-
     async function handleSignup(e) {
       e.preventDefault();
       try {
@@ -1595,6 +1790,8 @@
       };
       savePersistentSession(currentUser);
 
+      // Ensure stale local lockdown flags do not block speaking unless active in live stream
+      socialState.lockdown = false;
       const st = getUserStats(currentUser.username_lower);
       st.last_seen = Date.now();
       persistSocialStateLocal();
@@ -1729,13 +1926,13 @@
             st.gems = Number(row.gems || 0);
             if (row.rank && !CREATOR_ACCOUNTS.includes(u)) st.rank = row.rank;
             if (typeof row.is_vip === 'boolean') st.is_vip = row.is_vip || CREATOR_ACCOUNTS.includes(u);
-            if (row.temp_mod_until) st.temp_mod_until = row.temp_mod_until;
-            if (row.pfp_ring || row.text_color || row.chat_font || row.chat_anim) {
+            if (row.pfp_ring || row.text_color || row.chat_font || row.chat_anim || row.chat_bubble) {
               const prof = getProfileCustomization(u);
               if (row.pfp_ring) prof.pfpRing = row.pfp_ring;
               if (row.text_color) prof.chatColor = row.text_color;
               if (row.chat_font) prof.chatFont = row.chat_font;
               if (row.chat_anim) prof.chatAnim = row.chat_anim;
+              if (row.chat_bubble) prof.chatBubble = row.chat_bubble;
               socialState.profiles[u] = prof;
             }
           });
@@ -1782,6 +1979,7 @@
           text_color: prof.chatColor || '#ffffff',
           chat_font: prof.chatFont || 'sans',
           chat_anim: prof.chatAnim || 'none',
+          chat_bubble: prof.chatBubble || 'default',
           pfp_ring: prof.pfpRing || 'none',
           updated_at: new Date().toISOString()
         }], { onConflict: 'username_lower' });
@@ -1798,7 +1996,7 @@
       applySocialEvent(evt, true);
       persistSocialStateLocal();
 
-      if (supabaseClient && currentUser) {
+      if (currentUser) {
         await insertGlobalMessageRow(
           currentUser.username_lower,
           getUserRankName(currentUser),
@@ -1876,9 +2074,6 @@
         case 'LOCKDOWN':
           socialState.lockdown = Boolean(evt.enabled);
           document.getElementById('globalLockdownPill')?.classList.toggle('hidden', !socialState.lockdown);
-          break;
-        case 'MASK_ANNOUNCE':
-          if (evt.text) showTopNotification(`Announcement from @${evt.actor || 'Staff'}`, evt.text, true);
           break;
         case 'TROLL_TRIGGER':
           if (evt.trollId) {
@@ -1999,26 +2194,69 @@
     }
 
     let lastSeenGlobalMsgId = null;
-    async function loadGlobalMessagesFromDB() {
-      if (!supabaseClient) {
-        renderGlobalMessages();
-        return;
-      }
-      try {
-        // Fetch enough rows so after filtering hidden social events, up to 500 chat messages remain
-        const { data } = await supabaseClient
-          .from('global_messages')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(1000);
+    async function fetchGlobalMessageRowsFromSupabase(limitCount = 600) {
+      const orderQueries = [
+        `select=*&order=created_at.desc&limit=${limitCount}`,
+        `select=*&order=id.desc&limit=${limitCount}`,
+        `select=*&limit=${limitCount}`
+      ];
 
-        if (!Array.isArray(data)) return;
-        const chronological = data.slice().reverse();
+      if (supabaseClient) {
+        try {
+          const r1 = await supabaseClient.from('global_messages').select('*').order('created_at', { ascending: false }).limit(limitCount);
+          if (!r1.error && Array.isArray(r1.data)) return r1.data;
+        } catch (e) {}
+        try {
+          const r2 = await supabaseClient.from('global_messages').select('*').order('id', { ascending: false }).limit(limitCount);
+          if (!r2.error && Array.isArray(r2.data)) return r2.data;
+        } catch (e) {}
+        try {
+          const r3 = await supabaseClient.from('global_messages').select('*').limit(limitCount);
+          if (!r3.error && Array.isArray(r3.data)) return r3.data;
+        } catch (e) {}
+      }
+
+      for (const qs of orderQueries) {
+        try {
+          const resp = await fetch(`${SUPABASE_URL}/rest/v1/global_messages?${qs}`, {
+            method: 'GET',
+            headers: getSupabaseRestHeaders('return=representation')
+          });
+          if (resp.ok) {
+            const rows = await resp.json();
+            if (Array.isArray(rows)) return rows;
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    async function loadGlobalMessagesFromDB() {
+      if (globalSyncInFlight) return;
+      globalSyncInFlight = true;
+      try {
+        const data = await fetchGlobalMessageRowsFromSupabase(600);
+        if (!Array.isArray(data)) {
+          renderGlobalMessages();
+          return;
+        }
+        if (data.length > 0 && typeof data[0] === 'object' && data[0] !== null) {
+          detectedGlobalMsgColumns = Object.keys(data[0]);
+        }
+        const chronological = data.slice().sort((a, b) => {
+          const ta = a.created_at ? new Date(a.created_at).getTime() : 0;
+          const tb = b.created_at ? new Date(b.created_at).getTime() : 0;
+          if (ta && tb && ta !== tb) return ta - tb;
+          const ia = Number(a.id);
+          const ib = Number(b.id);
+          if (!isNaN(ia) && !isNaN(ib)) return ia - ib;
+          return 0;
+        });
         const visibleChat = [];
 
         chronological.forEach(row => {
-          const content = String(row.content || '');
-          const sender = normalizeUserHandle(row.sender_username);
+          const content = String(row.content ?? row.message ?? row.text ?? '');
+          const sender = normalizeUserHandle(row.sender_username || row.username || row.sender || row.author || '');
           if (sender && row.created_at) {
             const st = getUserStats(sender);
             st.last_seen = Math.max(Number(st.last_seen || 0), new Date(row.created_at).getTime() || 0);
@@ -2034,7 +2272,7 @@
           if (content.startsWith(DM_EVENT_PREFIX)) {
             try {
               const dm = JSON.parse(content.slice(DM_EVENT_PREFIX.length));
-              const isBrandNew = lastSeenGlobalMsgId !== null && row.id > lastSeenGlobalMsgId;
+              const isBrandNew = lastSeenGlobalMsgId !== null && row.id !== lastSeenGlobalMsgId;
               ingestDirectMessage(dm, isBrandNew);
             } catch (e) {}
             return;
@@ -2048,154 +2286,60 @@
             } catch (e) {}
             return;
           }
-          visibleChat.push(row);
+          if (content) {
+            visibleChat.push({
+              id: row.id || `row_${visibleChat.length}_${row.created_at || ''}`,
+              sender_username: sender || 'member',
+              sender_role: row.sender_role || row.role || 'Member',
+              content,
+              created_at: row.created_at || new Date().toISOString()
+            });
+          }
         });
 
         const capped500 = visibleChat.slice(-500);
 
         if (capped500.length > 0 && currentUser) {
-          const newest = capped500[capped500.length - 1];
-          if (lastSeenGlobalMsgId !== null && newest.id !== lastSeenGlobalMsgId) {
-            const sender = normalizeUserHandle(newest.sender_username);
-            const text = String(newest.content || '');
-            const me = currentUser.username_lower;
-            if (sender !== me) {
-              const isMention = new RegExp(`@${me}\\b`, 'i').test(text);
-              if (isMention) {
-                showTopNotification(`@${sender} tagged you in Global Chat!`, text);
-              } else if (activeMainTab !== 'global') {
-                showTopNotification(`Global Chat • @${sender}`, text);
+          const me = currentUser.username_lower;
+          if (lastSeenGlobalMsgId !== null) {
+            const lastIdx = capped500.findIndex(m => String(m.id) === String(lastSeenGlobalMsgId));
+            const newMessages = lastIdx >= 0 ? capped500.slice(lastIdx + 1) : [capped500[capped500.length - 1]];
+            for (const msg of newMessages) {
+              const sender = normalizeUserHandle(msg.sender_username);
+              const text = String(msg.content || '');
+              if (sender && sender !== me) {
+                const tagCheck = doesMessageTagCurrentUser(text);
+                if (tagCheck.matched) {
+                  showTopNotification(`@${sender} ${tagCheck.label} in Global Chat!`, text.startsWith('__img:') ? 'Sent an image' : text);
+                }
               }
             }
           }
-          lastSeenGlobalMsgId = newest.id;
+          lastSeenGlobalMsgId = capped500[capped500.length - 1].id;
         }
 
         if (capped500.length > 0) {
-          globalMessagesCache = capped500;
+          const pendingLocalMsgs = globalMessagesCache.filter(m => {
+            if (!String(m.id).startsWith('local_')) return false;
+            return !capped500.slice(-40).some(
+              dbm => normalizeUserHandle(dbm.sender_username) === normalizeUserHandle(m.sender_username) &&
+                     String(dbm.content || '') === String(m.content || '')
+            );
+          });
+          globalMessagesCache = capped500.concat(pendingLocalMsgs).slice(-500);
           persistGlobalMessagesLocal();
         }
         persistSocialStateLocal();
         if (activeMainTab === 'global') renderGlobalMessages();
         if (activeMainTab === 'feed') renderFeedTab();
         if (activeMainTab === 'polls') renderPollsTab();
+        if (activeMainTab === 'dms') renderDMsTab();
         if (activeMainTab === 'online') renderOnlineTab();
         if (activeMainTab === 'profile') renderProfileTab();
-      } catch (e) {}
-    }
-
-    let syncLoopStarted = false;
-    function startRealtimeSyncLoops() {
-      if (syncLoopStarted) return;
-      syncLoopStarted = true;
-      setInterval(() => {
-        if (!currentUser) return;
-        loadGlobalMessagesFromDB();
-      }, 2800);
-
-      setInterval(() => {
-        if (!currentUser) return;
-        const st = getUserStats(currentUser.username_lower);
-        st.last_seen = Date.now();
-        updateOnlineCountersUI();
-        broadcastSocialEvent('HEARTBEAT', { username_lower: currentUser.username_lower });
-      }, 25000);
-    }
-
-    // =========================================================================
-    // GLOBAL CHAT RENDERING (EXACT v1.8.1 LEFT/RIGHT BUBBLES + TIMESTAMPS + GOLD CMDS)
-    // =========================================================================
-    function renderGlobalMessages() {
-      const list = document.getElementById('globalMessagesList');
-      if (!list) return;
-      const wasNearBottom = (list.scrollHeight - list.scrollTop - list.clientHeight) < 140;
-
-      if (globalMessagesCache.length === 0) {
-        list.innerHTML = `<div class="text-center text-xs text-slate-400 py-10">No messages in Global Chat yet. Say hello!</div>`;
-        return;
-      }
-
-      const me = currentUser ? currentUser.username_lower : '';
-      list.innerHTML = globalMessagesCache.map(msg => {
-        const sender = normalizeUserHandle(msg.sender_username);
-        const isMine = me && sender === me;
-        const rawText = String(msg.content || '');
-        const isCmd = rawText.trim().startsWith('?');
-        const timeLabel = formatExactTimestamp(msg.created_at);
-        const canDelete = currentUser && (isMine || isAnyStaffUser(currentUser));
-        const chatStyle = getChatTextStyleInfo(sender);
-        const inlineChatCss = isCmd ? '' : `font-family:${chatStyle.fontCss};color:${escapeHTML(chatStyle.color)};`;
-        const animChatClass = isCmd ? '' : chatStyle.animClass;
-
-        let formattedBody = escapeHTML(rawText).replace(/@([a-z0-9_]+)/gi, (m, handle) => {
-          const isMeTag = handle.toLowerCase() === me;
-          return `<span class="px-1 py-0.2 rounded ${isMeTag ? 'bg-amber-400/35 text-amber-100 font-extrabold' : 'bg-white/15 text-white font-bold'}">@${escapeHTML(handle)}</span>`;
-        });
-
-        const deleteBtn = (canDelete && msg.id)
-          ? `<button type="button" onclick="deleteGlobalMessage('${escapeHTML(String(msg.id))}')" class="text-slate-400 hover:text-rose-400 text-[11px] transition-colors" title="Delete message"><i class="fa-solid fa-trash"></i></button>`
-          : '';
-
-        if (isMine) {
-          const mineBubbleStyle = isCmd
-            ? 'cmd-gold-pulse border text-amber-100 font-mono'
-            : 'bg-eclipse-600 text-white';
-          return `
-            <div class="flex flex-col items-end space-y-1">
-              <div class="flex items-center gap-2 text-xs">
-                ${deleteBtn}
-                <span class="text-[11px] font-mono text-slate-400">${escapeHTML(timeLabel)}</span>
-                <button type="button" onclick="openUserProfile('${escapeHTML(sender)}')" class="flex items-center gap-1.5 hover:underline">
-                  ${getAvatarIconHtml(sender, 'w-6 h-6 text-[10px]')}
-                  ${getStyledNameHtml(sender)}
-                  ${getVerifiedBadgeHtml(sender)}
-                </button>
-                ${getRankBadgeHtml(sender)}
-              </div>
-              <div class="max-w-[82%] sm:max-w-[70%] px-4 py-2.5 rounded-2xl rounded-tr-sm text-xs sm:text-sm break-words shadow ${mineBubbleStyle}">
-                <span class="${animChatClass}" style="${inlineChatCss}">${formattedBody}</span>
-              </div>
-            </div>
-          `;
-        }
-
-        const otherBubbleStyle = isCmd
-          ? 'cmd-gold-pulse border text-amber-100 font-mono'
-          : 'bg-darkCard border border-darkBorder text-slate-100';
-
-        return `
-          <div class="flex items-start gap-2.5">
-            <button type="button" onclick="openUserProfile('${escapeHTML(sender)}')" class="shrink-0 mt-0.5">
-              ${getAvatarIconHtml(sender, 'w-9 h-9 text-xs')}
-            </button>
-            <div class="flex-1 min-w-0 space-y-1">
-              <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <button type="button" onclick="openUserProfile('${escapeHTML(sender)}')" class="hover:underline flex items-center gap-1">
-                  ${getStyledNameHtml(sender)}
-                  ${getVerifiedBadgeHtml(sender)}
-                </button>
-                ${getRankBadgeHtml(sender)}
-                <span class="text-[11px] font-mono text-slate-400">${escapeHTML(timeLabel)}</span>
-                ${deleteBtn}
-              </div>
-              <div class="inline-block max-w-[85%] sm:max-w-[72%] px-4 py-2.5 rounded-2xl rounded-tl-sm text-xs sm:text-sm break-words ${otherBubbleStyle}">
-                <span class="${animChatClass}" style="${inlineChatCss}">${formattedBody}</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      if (wasNearBottom) list.scrollTop = list.scrollHeight;
-    }
-
-    async function deleteGlobalMessage(msgId) {
-      if (!msgId) return;
-      globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== String(msgId));
-      persistGlobalMessagesLocal();
-      renderGlobalMessages();
-      if (supabaseClient) {
-        try { await supabaseClient.from('global_messages').delete().eq('id', msgId); } catch (e) {}
+      } catch (e) {
+        renderGlobalMessages();
+      } finally {
+        globalSyncInFlight = false;
       }
     }
 
@@ -2203,8 +2347,8 @@
     function checkMessageRateLimit() {
       if (isAdminUser(currentUser)) return true;
       const now = Date.now();
-      recentSentMessageTimestamps = recentSentMessageTimestamps.filter(ts => (now - ts) < 10000);
-      if (recentSentMessageTimestamps.length >= 3) {
+      recentSentMessageTimestamps = recentSentMessageTimestamps.filter(ts => (now - ts) < 8000 && ts <= now);
+      if (recentSentMessageTimestamps.length >= 5) {
         document.getElementById('rateLimitPopup').classList.remove('hidden');
         return false;
       }
@@ -2212,6 +2356,36 @@
       return true;
     }
     function closeRateLimitPopup() { document.getElementById('rateLimitPopup').classList.add('hidden'); }
+
+    function getMyRankMentionAliases() {
+      if (!currentUser) return [];
+      const rank = getUserRankName(currentUser);
+      if (rank === 'Admin') return ['admins', 'admin'];
+      if (rank === 'Head Mod') return ['headmods', 'headmod', 'head_mods', 'head_mod'];
+      if (rank === 'Mod') return ['mods', 'mod'];
+      if (rank === 'VIP') return ['vips', 'vip'];
+      return ['members', 'member'];
+    }
+
+    function doesMessageTagCurrentUser(text) {
+      if (!currentUser || !text) return { matched: false, label: '' };
+      const me = currentUser.username_lower;
+      const str = String(text);
+
+      if (new RegExp(`(^|\\s)@${me}\\b`, 'i').test(str)) {
+        return { matched: true, label: 'tagged you' };
+      }
+      if (/(^|\s)@everybody\b/i.test(str)) {
+        return { matched: true, label: 'tagged @everybody' };
+      }
+      const rankAliases = getMyRankMentionAliases();
+      for (const alias of rankAliases) {
+        if (new RegExp(`(^|\\s)@${alias}\\b`, 'i').test(str)) {
+          return { matched: true, label: `tagged @${alias}` };
+        }
+      }
+      return { matched: false, label: '' };
+    }
 
     function applyChatTrollFilters(text) {
       let out = text;
@@ -2230,8 +2404,12 @@
     }
 
     async function sendGlobalMessage(e) {
-      e.preventDefault();
-      if (!currentUser) return;
+      if (e && e.preventDefault) e.preventDefault();
+      if (!currentUser) {
+        const recovered = loadPersistentSession();
+        if (recovered && recovered.username_lower) currentUser = recovered;
+        else return;
+      }
       const input = document.getElementById('globalChatInput');
       let rawText = input ? input.value.trim() : '';
       if (!rawText) return;
@@ -2260,7 +2438,7 @@
 
       input.value = '';
       const newMsg = {
-        id: `local_${Date.now()}`,
+        id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
         sender_username: me,
         sender_role: getUserRankName(currentUser),
         content: rawText,
@@ -2271,41 +2449,156 @@
       persistGlobalMessagesLocal();
       renderGlobalMessages();
 
-      if (supabaseClient) {
-        const savedRow = await insertGlobalMessageRow(me, getUserRankName(currentUser), rawText);
-        if (savedRow && savedRow.id) {
-          newMsg.id = savedRow.id;
-          if (savedRow.created_at) newMsg.created_at = savedRow.created_at;
-          persistGlobalMessagesLocal();
-        }
+      let savedRow = await insertGlobalMessageRow(me, getUserRankName(currentUser), rawText);
+      if (!savedRow) {
+        setTimeout(async () => {
+          const retryRow = await insertGlobalMessageRow(me, getUserRankName(currentUser), rawText);
+          if (retryRow && retryRow.id) {
+            newMsg.id = retryRow.id;
+            if (retryRow.created_at) newMsg.created_at = retryRow.created_at;
+            persistGlobalMessagesLocal();
+            loadGlobalMessagesFromDB();
+          } else {
+            showToast('Message saved locally — server sync failed.', 'error');
+          }
+        }, 1200);
+      } else if (savedRow.id) {
+        newMsg.id = savedRow.id;
+        if (savedRow.created_at) newMsg.created_at = savedRow.created_at;
+        persistGlobalMessagesLocal();
+        setTimeout(() => { loadGlobalMessagesFromDB(); }, 350);
       }
     }
 
-    // =========================================================================
-    // ? COMMAND EXECUTION ENGINE (ALL COMMANDS PULSE GOLDEN IN GLOBAL CHAT)
-    // =========================================================================
-    async function recordCommandAuditLog(commandText, targetUser, details) {
+    function renderChatContentHtml(content, chatStyle, isCommandBubble) {
+      const str = String(content || '');
+      if (str.startsWith('__img:')) {
+        const imgSrc = str.slice(6);
+        return `<img src="${escapeHTML(imgSrc)}" alt="Shared image" onclick="openImageLightbox('${escapeHTML(imgSrc)}')" class="max-h-60 rounded-xl object-contain cursor-zoom-in" />`;
+      }
+      return `<span class="${chatStyle.animClass}" style="font-family:${chatStyle.fontCss};color:${isCommandBubble ? '#fef3c7' : escapeHTML(chatStyle.color)};">${formatChatMessageWithMentions(str)}</span>`;
+    }
+
+    function formatChatMessageWithMentions(text) {
+      const escaped = escapeHTML(text);
+      const me = currentUser ? currentUser.username_lower : '';
+      const rankAliases = getMyRankMentionAliases();
+      return escaped.replace(/(^|\s)(@[a-z0-9_]+)/gi, (full, pre, tag) => {
+        const tagName = tag.slice(1).toLowerCase();
+        const isDirectHighlight = (me && tagName === me) || tagName === 'everybody' || rankAliases.includes(tagName);
+        const badgeCls = isDirectHighlight
+          ? 'px-1.5 py-0.5 rounded bg-amber-400/30 border border-amber-300 text-amber-200 font-extrabold'
+          : 'px-1 py-0.2 rounded bg-indigo-400/20 text-indigo-200 font-bold';
+        return `${pre}<span class="${badgeCls}">${tag}</span>`;
+      });
+    }
+
+    async function deleteGlobalMessage(msgId) {
       if (!currentUser) return;
-      const entry = {
-        id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        actor: currentUser.username_lower,
-        rank: getUserRankName(currentUser),
-        commandText,
-        target: targetUser || '',
-        details: details || '',
-        createdAt: Date.now()
-      };
-      await broadcastSocialEvent('LOG_ADD', { entry });
-      if (supabaseClient) {
+      globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== String(msgId));
+      persistGlobalMessagesLocal();
+      renderGlobalMessages();
+      if (supabaseClient && !String(msgId).startsWith('local_')) {
+        try { await supabaseClient.from('global_messages').delete().eq('id', msgId); } catch (e) {}
+      }
+    }
+
+    function renderGlobalMessages() {
+      const list = document.getElementById('globalMessagesList');
+      if (!list) return;
+      const me = currentUser ? currentUser.username_lower : '';
+      const canModerate = isHeadModeratorUser(currentUser);
+      const msgs = globalMessagesCache.slice(-500);
+
+      if (msgs.length === 0) {
+        list.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-400">No messages in Global Chat yet. Say hello!</div>`;
+        return;
+      }
+
+      list.innerHTML = msgs.map(m => {
+        const sender = normalizeUserHandle(m.sender_username);
+        const isMine = me && sender === me;
+        const content = String(m.content || '');
+        const isCommandBubble = content.startsWith('?');
+        const timeStr = formatExactTimestamp(m.created_at);
+        const chatStyle = getChatTextStyleInfo(sender);
+        const customBubbleClass = isCommandBubble ? '' : getChatBubbleClass(sender);
+        const canDelete = isMine || canModerate;
+        const deleteBtn = canDelete
+          ? `<button type="button" onclick="deleteGlobalMessage('${escapeHTML(String(m.id))}')" class="text-slate-400 hover:text-rose-400 text-[11px] px-1" title="Delete message"><i class="fa-solid fa-trash-can"></i></button>`
+          : '';
+
+        const bubbleClass = isCommandBubble
+          ? 'cmd-gold-pulse border text-amber-100'
+          : (customBubbleClass
+              ? `${customBubbleClass} text-white ${isMine ? 'rounded-br-sm' : 'rounded-bl-sm'}`
+              : (isMine ? 'bg-eclipse-600 text-white rounded-br-sm' : 'bg-darkCard border border-darkBorder text-slate-100 rounded-bl-sm'));
+
+        if (isMine) {
+          return `
+            <div class="flex flex-col items-end gap-1">
+              <div class="flex items-center gap-1.5 text-[11px]">
+                ${deleteBtn}
+                <span class="font-mono text-[10px] text-slate-400">${timeStr}</span>
+                <button type="button" onclick="openUserProfile('${escapeHTML(sender)}')" class="flex items-center gap-1.5 hover:underline">
+                  ${getAvatarIconHtml(sender, 'w-5 h-5 text-[10px]')}
+                  ${getStyledNameHtml(sender)}
+                  ${getVerifiedBadgeHtml(sender)}
+                  ${getRankBadgeHtml(sender)}
+                </button>
+              </div>
+              <div class="max-w-[82%] sm:max-w-[70%] px-4 py-2.5 rounded-2xl text-xs sm:text-sm break-words ${bubbleClass}">
+                ${renderChatContentHtml(content, chatStyle, isCommandBubble)}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="flex items-start gap-2.5">
+            <button type="button" onclick="openUserProfile('${escapeHTML(sender)}')" class="mt-0.5 shrink-0">
+              ${getAvatarIconHtml(sender, 'w-8 h-8 text-xs')}
+            </button>
+            <div class="flex flex-col items-start gap-1 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <button type="button" onclick="openUserProfile('${escapeHTML(sender)}')" class="flex items-center gap-1 hover:underline">
+                  ${getStyledNameHtml(sender)}
+                  ${getVerifiedBadgeHtml(sender)}
+                </button>
+                ${getRankBadgeHtml(sender)}
+                <span class="font-mono text-[10px] text-slate-400">${timeStr}</span>
+                ${deleteBtn}
+              </div>
+              <div class="max-w-[85%] sm:max-w-[72%] px-4 py-2.5 rounded-2xl text-xs sm:text-sm break-words ${bubbleClass}">
+                ${renderChatContentHtml(content, chatStyle, isCommandBubble)}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.scrollTop = list.scrollHeight;
+      requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
+    }
+
+    function startRealtimeSyncLoops() {
+      if (realtimeSyncTimer) clearInterval(realtimeSyncTimer);
+      realtimeSyncTimer = setInterval(async () => {
+        if (!currentUser) return;
+        const st = getUserStats(currentUser.username_lower);
+        st.last_seen = Date.now();
+        persistSocialStateLocal();
+        await loadGlobalMessagesFromDB();
+      }, 3500);
+
+      if (supabaseClient && !globalRealtimeChannel) {
         try {
-          await supabaseClient.from('command_logs').insert([{
-            id: entry.id,
-            actor_username: entry.actor,
-            actor_rank: entry.rank,
-            command_text: entry.commandText,
-            target_username: entry.target,
-            details: entry.details
-          }]);
+          globalRealtimeChannel = supabaseClient
+            .channel('eclipse-global-messages-live')
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'global_messages' }, () => {
+              loadGlobalMessagesFromDB();
+            })
+            .subscribe();
         } catch (e) {}
       }
     }
@@ -2370,15 +2663,6 @@
         if (!isMod) { showToast('Only Mod+ can view ?logs.', 'error'); return false; }
         openLogsViewerModal();
         await recordCommandAuditLog(rawText, '', 'Opened logs viewer');
-        return true;
-      }
-
-      if (cmd === '?m') {
-        if (!isMod) { showToast('Only Mod+ can use ?m announcements.', 'error'); return false; }
-        const msgText = parts.slice(1).join(' ').trim();
-        if (!msgText) { showToast('Usage: ?m (announcement text)', 'error'); return false; }
-        await broadcastSocialEvent('MASK_ANNOUNCE', { actor: currentUser.username_lower, text: msgText });
-        await recordCommandAuditLog(rawText, '', msgText);
         return true;
       }
 
@@ -2735,7 +3019,7 @@
               return `
                 <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'}">
                   <div class="text-[10px] font-mono text-slate-400 mb-0.5">${formatExactTimestamp(d.createdAt)}</div>
-                  <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm break-words ${isMine ? 'bg-eclipse-600 text-white rounded-br-sm' : 'bg-darkCard border border-darkBorder text-slate-100 rounded-bl-sm'}">
+                  <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm break-words ${getChatBubbleClass(senderHandle) ? `${getChatBubbleClass(senderHandle)} text-white ${isMine ? 'rounded-br-sm' : 'rounded-bl-sm'}` : (isMine ? 'bg-eclipse-600 text-white rounded-br-sm' : 'bg-darkCard border border-darkBorder text-slate-100 rounded-bl-sm')}">
                     <span class="${chatStyle.animClass}" style="font-family:${chatStyle.fontCss};color:${escapeHTML(chatStyle.color)};">${escapeHTML(d.text)}</span>
                   </div>
                 </div>
@@ -2763,13 +3047,11 @@
       };
       ingestDirectMessage(dmObj, false);
 
-      if (supabaseClient) {
-        await insertGlobalMessageRow(
-          currentUser.username_lower,
-          getUserRankName(currentUser),
-          DM_EVENT_PREFIX + JSON.stringify(dmObj)
-        );
-      }
+      await insertGlobalMessageRow(
+        currentUser.username_lower,
+        getUserRankName(currentUser),
+        DM_EVENT_PREFIX + JSON.stringify(dmObj)
+      );
     }
 
     function openCreateGroupModal() { document.getElementById('createGroupModal')?.classList.remove('hidden'); }
@@ -3403,6 +3685,8 @@
       document.getElementById('editChatFontSelect').value = prof.chatFont || 'sans';
       document.getElementById('editChatColorInput').value = prof.chatColor || '#ffffff';
       document.getElementById('editChatAnimSelect').value = prof.chatAnim || 'none';
+      const bubbleSelect = document.getElementById('editChatBubbleSelect');
+      if (bubbleSelect) bubbleSelect.value = prof.chatBubble || 'default';
       document.getElementById('editPfpRingSelect').value = prof.pfpRing || 'none';
       updateProfileCustomizerPreviews();
       document.getElementById('editProfileModal')?.classList.remove('hidden');
@@ -3443,6 +3727,46 @@
         chatPangramEl.className = `text-sm font-semibold leading-relaxed break-words ${chatAnim !== 'none' ? `name-anim-${chatAnim}` : ''}`;
       }
 
+      const selectedBubble = document.getElementById('editChatBubbleSelect')?.value || 'default';
+      const hasVip = currentUser ? isVipUser(currentUser.username_lower) : false;
+      const statusPill = document.getElementById('bubblePreviewStatusPill');
+      const lockNote = document.getElementById('vipBubbleLockNote');
+      if (statusPill) {
+        if (hasVip) {
+          statusPill.innerText = 'VIP Unlocked';
+          statusPill.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-extrabold';
+        } else {
+          statusPill.innerText = 'VIP Locked';
+          statusPill.className = 'px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[9px] font-extrabold';
+        }
+      }
+      if (lockNote) {
+        lockNote.innerText = hasVip
+          ? 'VIP Active! Your chosen bubble will appear on all your messages.'
+          : 'Previewing VIP bubbles — unlock VIP in the Shop to equip!';
+      }
+
+      if (currentUser) {
+        const u = currentUser.username_lower;
+        const previewAvatar = document.getElementById('bubblePreviewAvatar');
+        const previewHeader = document.getElementById('bubblePreviewHeader');
+        const previewBox = document.getElementById('bubblePreviewMessageBox');
+        const previewText = document.getElementById('bubblePreviewMessageText');
+        if (previewAvatar) previewAvatar.innerHTML = getAvatarIconHtml(u, 'w-7 h-7 text-[10px]');
+        if (previewHeader) {
+          previewHeader.innerHTML = `${getStyledNameHtml(u)} ${getVerifiedBadgeHtml(u)} ${getRankBadgeHtml(u)} <span class="font-mono text-[9px] text-slate-400">Now</span>`;
+        }
+        if (previewBox) {
+          const bubbleCls = selectedBubble !== 'default' ? `chat-bubble-${selectedBubble} text-white` : 'bg-eclipse-600 text-white';
+          previewBox.className = `px-3.5 py-2 rounded-2xl rounded-bl-sm text-xs break-words max-w-full transition-all ${bubbleCls}`;
+        }
+        if (previewText) {
+          previewText.style.fontFamily = getFontFamilyCss(chatFontKey);
+          previewText.style.color = chatColor;
+          previewText.className = chatAnim !== 'none' ? `name-anim-${chatAnim}` : '';
+        }
+      }
+
       const ringBox = document.getElementById('pfpRingLivePreviewContainer');
       if (ringBox && currentUser) {
         const ringClass = getPfpRingClass(ring);
@@ -3470,6 +3794,13 @@
       prof.chatFont = document.getElementById('editChatFontSelect')?.value || 'sans';
       prof.chatColor = document.getElementById('editChatColorInput')?.value || '#ffffff';
       prof.chatAnim = document.getElementById('editChatAnimSelect')?.value || 'none';
+      const chosenBubble = document.getElementById('editChatBubbleSelect')?.value || 'default';
+      if (chosenBubble !== 'default' && !isVipUser(u)) {
+        prof.chatBubble = 'default';
+        showToast('Custom text bubbles require VIP! Unlock VIP in the Shop.', 'error');
+      } else {
+        prof.chatBubble = chosenBubble;
+      }
       prof.pfpRing = document.getElementById('editPfpRingSelect')?.value || 'none';
       if (pendingAvatarDataUrl) prof.avatarUrl = pendingAvatarDataUrl;
 
@@ -3683,16 +4014,98 @@
     }
     function closeImageLightbox() { document.getElementById('imageLightboxModal')?.classList.add('hidden'); }
 
+    function compressImageDataUrl(dataUrl, maxDim = 720, quality = 0.8) {
+      return new Promise((resolve) => {
+        try {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) { resolve(dataUrl); return; }
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(dataUrl);
+          img.src = dataUrl;
+        } catch (e) {
+          resolve(dataUrl);
+        }
+      });
+    }
+
+    async function recordCommandAuditLog(commandText, targetUsername = '', details = '') {
+      if (!currentUser) return;
+      const entry = {
+        id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        actor: currentUser.username_lower,
+        rank: getUserRankName(currentUser),
+        commandText,
+        target: targetUsername,
+        details,
+        createdAt: Date.now()
+      };
+      await broadcastSocialEvent('LOG_ADD', { entry });
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('command_logs').insert([{
+            id: entry.id,
+            actor_username: entry.actor,
+            actor_rank: entry.rank,
+            command_text: entry.commandText,
+            target_username: entry.target || null,
+            details: entry.details || null
+          }]);
+        } catch (e) {}
+      }
+    }
+
     function handleGlobalImageUpload(e) {
       const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      showToast('Image selected!', 'info');
+      if (!file || !currentUser) return;
+      if (socialState.lockdown && !isAnyStaffUser(currentUser)) {
+        showToast('Global Chat is currently in Admin Lockdown.', 'error');
+        return;
+      }
+      if (!checkMessageRateLimit()) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const compressed = await compressImageDataUrl(reader.result, 640, 0.78);
+        const me = currentUser.username_lower;
+        const payload = `__img:${compressed}`;
+        const newMsg = {
+          id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          sender_username: me,
+          sender_role: getUserRankName(currentUser),
+          content: payload,
+          created_at: new Date().toISOString()
+        };
+        globalMessagesCache.push(newMsg);
+        if (globalMessagesCache.length > 500) globalMessagesCache = globalMessagesCache.slice(-500);
+        persistGlobalMessagesLocal();
+        renderGlobalMessages();
+        e.target.value = '';
+        const savedRow = await insertGlobalMessageRow(me, getUserRankName(currentUser), payload);
+        if (savedRow && savedRow.id) {
+          newMsg.id = savedRow.id;
+          persistGlobalMessagesLocal();
+        }
+      };
+      reader.readAsDataURL(file);
     }
 
     // =========================================================================
     // BOOTSTRAP AUTO-LOGIN ON PAGE LOAD
     // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
+      await hydrateFromIndexedDB();
       await handleReturningRewardClaim();
       const savedUser = loadPersistentSession();
       if (savedUser && savedUser.username_lower) {
