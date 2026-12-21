@@ -4,13 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Eclipse Chat • v1.8.4</title>
-  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M38 14a18 18 0 1 0 12 31.4A15 15 0 0 1 38 14z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@600;800&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -213,6 +212,23 @@
 </head>
 <body class="h-[100dvh] w-screen overflow-hidden flex flex-col text-slate-100 select-none">
 
+  <!-- ECLIPSE LOADING SCREEN -->
+  <div id="eclipseLoadingScreen" class="fixed inset-0 z-[200] bg-darkBg flex flex-col items-center justify-center p-6 transition-opacity duration-300">
+    <div class="flex flex-col items-center gap-4 text-center">
+      <div class="relative w-16 h-16">
+        <div class="absolute inset-0 rounded-2xl bg-indigo-500/25 blur-xl animate-pulse"></div>
+        <img src="favicon.ico" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%234f46e5%22/%3E%3Cpath d=%22M38 14a18 18 0 1 0 12 31.4A15 15 0 0 1 38 14z%22 fill=%22%23ffffff%22/%3E%3C/svg%3E';" alt="Eclipse" class="relative w-16 h-16 rounded-2xl object-cover bg-indigo-600 p-1.5 shadow-2xl border border-indigo-400/40" />
+      </div>
+      <div class="space-y-1">
+        <h1 class="text-xl font-extrabold tracking-tight text-white">ECLIPSE <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-indigo-300 align-middle">v1.8.4</span></h1>
+        <p id="eclipseLoadingStatusText" class="text-xs text-slate-400">Starting up...</p>
+      </div>
+      <div class="w-48 h-1.5 rounded-full bg-slate-800/90 overflow-hidden p-0.5">
+        <div id="eclipseLoadingBar" class="h-full w-1/4 rounded-full bg-gradient-to-r from-indigo-500 via-purple-400 to-emerald-400 transition-all duration-300"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOP IN-APP NOTIFICATION / @MENTION BANNER -->
   <div id="topNotificationBanner" class="fixed top-3 left-1/2 -translate-x-1/2 z-[120] w-[92%] max-w-lg hidden">
     <div id="topNotificationCard" class="rounded-2xl bg-eclipse-900/95 backdrop-blur-xl border border-indigo-400/50 shadow-2xl px-4 py-3 flex items-center gap-3">
@@ -236,7 +252,7 @@
   <div id="authScreen" class="fixed inset-0 z-50 bg-darkBg flex items-center justify-center p-4 overflow-y-auto">
     <div class="glass-card rounded-3xl w-full max-w-md p-6 sm:p-8 space-y-6 animate-fade-in">
       <div class="text-center space-y-2">
-        <img src="favicon.ico" alt="Eclipse" class="w-14 h-14 mx-auto rounded-2xl object-cover shadow-lg bg-white p-1" />
+        <img src="favicon.ico" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%234f46e5%22/%3E%3Cpath d=%22M38 14a18 18 0 1 0 12 31.4A15 15 0 0 1 38 14z%22 fill=%22%23ffffff%22/%3E%3C/svg%3E';" alt="Eclipse" class="w-14 h-14 mx-auto rounded-2xl object-cover shadow-lg bg-indigo-600 p-1" />
         <h1 class="text-2xl font-extrabold tracking-tight text-white">ECLIPSE <span class="text-xs font-mono px-2 py-0.5 rounded bg-white/10 text-indigo-300 align-middle">v1.8.4</span></h1>
         <p class="text-xs text-slate-400">Global Lounge • Clips &amp; Shorts • Direct Messages • Polls &amp; Trolls</p>
       </div>
@@ -286,8 +302,8 @@
     <!-- TOP HEADER BAR -->
     <header class="h-16 px-4 sm:px-6 bg-darkCard/95 backdrop-blur-xl border-b border-darkBorder flex items-center justify-between gap-2 shrink-0 z-30">
       <div class="flex items-center gap-3 min-w-0">
-        <button type="button" onclick="switchMainTab('global')" class="relative w-10 h-10 rounded-xl bg-white overflow-hidden flex items-center justify-center shadow shrink-0">
-          <img src="favicon.ico" alt="Eclipse" class="w-full h-full object-cover" />
+        <button type="button" onclick="switchMainTab('global')" class="relative w-10 h-10 rounded-xl bg-indigo-600 overflow-hidden flex items-center justify-center shadow shrink-0">
+          <img src="favicon.ico" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%234f46e5%22/%3E%3Cpath d=%22M38 14a18 18 0 1 0 12 31.4A15 15 0 0 1 38 14z%22 fill=%22%23ffffff%22/%3E%3C/svg%3E';" alt="Eclipse" class="w-full h-full object-cover" />
           <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-darkCard"></span>
         </button>
         <div class="min-w-0">
@@ -308,6 +324,10 @@
 
       <!-- RIGHT HEADER BUTTONS -->
       <div class="flex items-center gap-2 shrink-0">
+        <button id="openLunarBtn" type="button" onclick="openLunarHubModal()" class="px-3 py-2 rounded-xl bg-eclipse-950 hover:bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 text-xs font-bold flex items-center gap-1.5 transition-all" title="Open Built-In Lunar (marsscript.github.io/lunar)">
+          <i class="fa-solid fa-moon text-indigo-300"></i>
+          <span class="hidden sm:inline">Lunar</span>
+        </button>
         <button id="deviceNotifBtn" type="button" onclick="requestDeviceNotificationPermission(true)" class="px-3 py-2 rounded-xl bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-all" title="Enable Device Notifications">
           <i class="fa-solid fa-bell text-indigo-400"></i>
           <span class="hidden sm:inline">Alerts</span>
@@ -335,38 +355,33 @@
 
       <!-- TAB 1: GLOBAL CHAT -->
       <section id="globalTab" class="flex-1 flex flex-col h-full overflow-hidden">
-        <div id="globalMessagesList" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 select-text"></div>
+        <div id="globalMessagesList" class="flex-1 overflow-y-auto p-3 sm:p-5 space-y-3 select-text"></div>
 
-        <!-- COMPOSER BAR -->
-        <form onsubmit="sendGlobalMessage(event)" class="p-3 sm:p-4 bg-darkCard/95 border-t border-darkBorder flex items-center gap-2 shrink-0">
-          <label class="w-10 h-10 rounded-full bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-300 flex items-center justify-center cursor-pointer shrink-0 transition-all" title="Upload Image">
+        <form onsubmit="sendGlobalMessage(event)" class="p-3 bg-darkCard/95 border-t border-darkBorder flex items-center gap-2 shrink-0">
+          <button id="composerCmdsBtn" type="button" onclick="openStaffCommandsModal()" class="hidden px-2.5 h-10 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-300 text-xs font-extrabold items-center gap-1 shrink-0 transition-all" title="Staff Commands">
+            <i class="fa-solid fa-terminal"></i>
+            <span class="hidden sm:inline">Cmds</span>
+          </button>
+          <label class="w-10 h-10 rounded-full bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-300 flex items-center justify-center cursor-pointer shrink-0" title="Upload Image">
             <i class="fa-regular fa-image text-sm"></i>
-            <input id="globalImageInput" type="file" accept="image/*" onchange="handleGlobalImageUpload(event)" class="hidden" />
+            <input type="file" accept="image/*" onchange="handleGlobalImageUpload(event)" class="hidden" />
           </label>
-          <button type="button" onclick="openCreatePollModal()" class="w-10 h-10 rounded-full bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-300 flex items-center justify-center shrink-0 transition-all" title="Create Poll">
-            <i class="fa-solid fa-square-poll-vertical text-sm"></i>
-          </button>
-          <button id="composerCmdsBtn" type="button" onclick="openStaffCommandsModal()" class="hidden px-3 h-10 rounded-full bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/70 text-amber-200 text-xs font-extrabold items-center gap-1.5 shrink-0 shadow-lg shadow-amber-500/15 transition-all" title="Staff Commands">
-            <i class="fa-solid fa-terminal text-amber-300"></i>
-            <span>Cmds</span>
-          </button>
-          <input id="globalChatInput" type="text" maxlength="500" autocomplete="off" placeholder="Message Global Chat (max 200 chars)..." class="flex-1 px-4 py-2.5 rounded-full bg-eclipse-950 border border-darkBorder text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-eclipse-500 select-text" />
-          <button type="submit" class="w-10 h-10 rounded-full bg-eclipse-600 hover:bg-eclipse-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-indigo-600/25 transition-all" title="Send">
+          <input id="globalChatInput" type="text" maxlength="500" autocomplete="off" placeholder="Message Global Lounge (or ?command for staff)..." class="flex-1 px-4 py-2.5 rounded-full bg-eclipse-950 border border-darkBorder text-xs sm:text-sm text-white focus:outline-none focus:border-eclipse-500" />
+          <button type="submit" class="w-10 h-10 rounded-full bg-eclipse-600 hover:bg-eclipse-500 text-white flex items-center justify-center shrink-0 shadow-lg transition-all" title="Send Message">
             <i class="fa-solid fa-paper-plane text-xs"></i>
           </button>
         </form>
       </section>
 
       <!-- TAB 2: CLIPS & SHORTS FEED -->
-      <section id="feedTab" class="flex-1 flex flex-col h-full bg-black relative overflow-hidden hidden">
-        <div class="absolute top-3 left-0 right-0 z-30 px-4 flex items-center justify-between pointer-events-none">
-          <div class="w-16"></div>
-          <div class="flex items-center gap-5 pointer-events-auto">
+      <section id="feedTab" class="flex-1 flex flex-col h-full overflow-hidden relative bg-black hidden">
+        <div class="absolute top-3 inset-x-0 z-30 px-4 flex items-center justify-between pointer-events-none">
+          <div class="flex items-center gap-4 pointer-events-auto">
             <button id="feedFilterFollowing" type="button" onclick="setFeedFilter('following')" class="text-sm font-bold text-white/65 hover:text-white pb-1 transition-all">Following</button>
             <button id="feedFilterForYou" type="button" onclick="setFeedFilter('foryou')" class="text-sm font-extrabold text-white border-b-2 border-white pb-1 transition-all">For You</button>
           </div>
-          <button type="button" onclick="openCreatePostModal()" class="pointer-events-auto px-3.5 py-1.5 rounded-full bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs shadow-lg flex items-center gap-1">
-            <i class="fa-solid fa-plus"></i> Post
+          <button type="button" onclick="openCreatePostModal()" class="pointer-events-auto px-3.5 py-1.5 rounded-full bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold shadow-lg">
+            + Post
           </button>
         </div>
         <div id="socialFeedList" class="flex-1 w-full h-full overflow-y-auto snap-y snap-mandatory"></div>
@@ -480,12 +495,29 @@
                 Your Balance: <span id="shopPointsBalance" class="text-white">0</span> Points
                 <span class="text-xs font-mono text-slate-400 ml-2">(<span id="shopCoinsBalance">0</span> Coins • <span id="shopGemsBalance">0</span> Gems)</span>
               </h2>
-              <p class="text-xs text-slate-400">Earn +50 Points per 15s Sponsor Ad (<span id="shopVipRateBadge" class="text-amber-300 font-bold">+100 VIP Bonus Active!</span>).</p>
+              <p class="text-xs text-slate-400">Earn +10 Points per 15s Sponsor Ad (<span id="shopVipRateBadge" class="text-amber-300 font-bold">VIP is customization only</span>).</p>
             </div>
             <button type="button" onclick="startLootLabsTask()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs flex items-center gap-1.5 shadow-lg">
-              <i class="fa-solid fa-bolt"></i> Watch 15s Ad (+50 Pts)
+              <i class="fa-solid fa-bolt"></i> Watch 15s Ad (+10 Pts)
             </button>
           </div>
+        </div>
+
+        <!-- 7-DAY DAILY REWARDS (10 - 20 - 40 - 50 - 60 - 80 - 100) -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-emerald-400/35 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold uppercase">Daily Rewards</span>
+                <span id="dailyRewardStreakBadge" class="text-[11px] font-mono text-slate-400">Day 1 ready</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1">Claim once every day to keep your 7-day streak going!</p>
+            </div>
+            <button id="claimDailyRewardBtn" type="button" onclick="claimDailyReward()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs shrink-0 shadow-lg">
+              Claim Day 1 (+10 Pts)
+            </button>
+          </div>
+          <div id="dailyRewardsGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
         </div>
 
         <!-- VIP MEMBERSHIP AT TOP OF SHOP -->
@@ -494,8 +526,8 @@
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold uppercase">
               <i class="fa-solid fa-crown"></i> VIP Membership
             </div>
-            <h3 class="text-base font-extrabold text-white">Unlock Permanent VIP Rank &amp; 2x Ad Points</h3>
-            <p class="text-xs text-slate-300">Golden VIP badge, +100 Points per 15s Sponsor Ad, custom VIP text bubbles, and full profile customization.</p>
+            <h3 class="text-base font-extrabold text-white">Unlock Permanent VIP Rank &amp; Custom Styles</h3>
+            <p class="text-xs text-slate-300">Golden VIP badge, custom VIP text bubbles, and full profile customization. (VIP is customization only — all users earn +10 Pts per ad.)</p>
           </div>
           <button id="buyVipShopBtn" type="button" onclick="purchaseVipMembership()" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs shrink-0 shadow-lg">
             Unlock VIP (500 Pts)
@@ -573,9 +605,10 @@
         <i class="fa-solid fa-square-poll-vertical text-base"></i>
         <span class="text-[10px]">Polls</span>
       </button>
-      <button type="button" data-tab="shop" onclick="switchMainTab('shop')" class="nav-tab-btn flex flex-col items-center justify-center gap-1 py-1.5 text-slate-400 font-semibold">
+      <button type="button" data-tab="shop" onclick="switchMainTab('shop')" class="nav-tab-btn relative flex flex-col items-center justify-center gap-1 py-1.5 text-slate-400 font-semibold">
         <i class="fa-solid fa-store text-base"></i>
         <span class="text-[10px]">Shop</span>
+        <span id="navDailyRewardDot" class="hidden absolute top-1.5 right-4 w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
       </button>
       <button type="button" data-tab="profile" onclick="openUserProfile(currentUser ? currentUser.username_lower : '')" class="nav-tab-btn flex flex-col items-center justify-center gap-1 py-1.5 text-slate-400 font-semibold">
         <i class="fa-solid fa-user text-base"></i>
@@ -1091,12 +1124,49 @@
     <img id="lightboxImageEl" src="" alt="Full view" class="max-h-[90vh] max-w-[95vw] rounded-2xl object-contain" />
   </div>
 
+  <!-- BUILT-IN LUNAR MODAL (marsscript.github.io & marsscript.github.io/lunar) -->
+  <div id="lunarBuiltInModal" class="fixed inset-0 bg-black/85 backdrop-blur-lg z-[92] flex items-center justify-center p-2 sm:p-4 hidden">
+    <div class="glass-card rounded-3xl w-full max-w-6xl h-[92dvh] flex flex-col overflow-hidden border border-indigo-400/40 shadow-2xl">
+      <div class="px-3 sm:px-4 py-2.5 border-b border-darkBorder bg-darkCard/95 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-moon"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-extrabold text-white leading-tight truncate">Lunar • Built-In</div>
+            <div id="lunarCurrentUrlLabel" class="text-[10px] font-mono text-slate-400 truncate">https://marsscript.github.io/lunar</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" onclick="navigateLunarFrame(LUNAR_PORTAL_URL)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/45 border border-indigo-400/40 text-indigo-200 text-[11px] font-bold">Lunar</button>
+          <button type="button" onclick="navigateLunarFrame(MARSSCRIPT_HOME_URL)" class="px-2.5 py-1.5 rounded-lg bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-200 text-[11px] font-bold">MarsScript</button>
+          <button type="button" onclick="reloadLunarFrame()" class="w-8 h-8 rounded-lg bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-300 flex items-center justify-center text-xs" title="Reload">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+          <a id="lunarExternalLink" href="https://marsscript.github.io/lunar" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-300 flex items-center justify-center text-xs" title="Open in New Tab">
+            <i class="fa-solid fa-up-right-from-square"></i>
+          </a>
+          <button type="button" onclick="minimizeLunarHubModal()" class="px-2.5 py-1.5 rounded-lg bg-eclipse-950 hover:bg-white/10 border border-darkBorder text-slate-300 text-[11px] font-bold" title="Minimize (keeps running)">
+            Hide
+          </button>
+          <button type="button" onclick="closeLunarHubModal()" class="w-8 h-8 rounded-lg bg-eclipse-950 hover:bg-rose-500/20 border border-darkBorder text-slate-300 hover:text-rose-300 flex items-center justify-center text-xs" title="Close &amp; Stop">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 bg-[#06080f] relative overflow-hidden">
+        <iframe id="lunarPortalIframe" src="about:blank" class="w-full h-full border-0" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
-    // SUPABASE CONFIGURATION & PERMANENT AUTO-LOGIN STORAGE
+    // CLOUDFLARE WORKER API CONFIGURATION & PERMANENT AUTO-LOGIN STORAGE
+    // Replace YOUR-WORKER-URL with your deployed *.workers.dev URL (no trailing /)
     // =========================================================================
-    const SUPABASE_URL = 'tempremove/https://ktifvnsfbcnccbreleeb.supabase.co';
-    const SUPABASE_ANON_KEY = 'tempremove/sb_publishable_DMfLelT7_ChPEfdAXOSAZA_coLoyCj0';
+    const WORKER_API_URL = 'https://YOUR-WORKER-URL.workers.dev';
+    const ECLIPSE_TOKEN_KEY = 'eclipse_token';
     const SOCIAL_EVENT_PREFIX = '__eclipse_social_event_v1:';
     const DM_EVENT_PREFIX = '__eclipse_dm_v1:';
     const SESSION_STORAGE_KEY = 'eclipse_persistent_session_v1';
@@ -1107,15 +1177,158 @@
     const ECLIPSE_IDB_NAME = 'eclipse_persistent_db_v1';
     const CREATOR_ACCOUNTS = ['fareed'];
     const MAX_GLOBAL_CHAT_MESSAGES = 50;
+    const AD_REWARD_AMOUNT = 10;
+    const DAILY_REWARD_TIERS = [10, 20, 40, 50, 60, 80, 100];
+    const PENDING_AD_REWARD_KEY = 'eclipse_pending_ad_reward_v1';
+    const MARSSCRIPT_HOME_URL = 'https://marsscript.github.io';
+    const LUNAR_PORTAL_URL = 'https://marsscript.github.io/lunar';
 
-    let supabaseClient = null;
-    try {
-      if (window.supabase && typeof window.supabase.createClient === 'function') {
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    function isWorkerConfigured() {
+      return Boolean(WORKER_API_URL) && !WORKER_API_URL.includes('YOUR-WORKER-URL');
+    }
+
+    // Safe storage & navigation helpers (work inside restricted/sandboxed iframes)
+    const memoryStorageFallback = new Map();
+
+    function safeStorageGet(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return memoryStorageFallback.has(key) ? memoryStorageFallback.get(key) : null;
       }
-    } catch (e) {}
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, String(value));
+      } catch (e) {
+        memoryStorageFallback.set(key, String(value));
+      }
+    }
+
+    function safeStorageRemove(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {
+        memoryStorageFallback.delete(key);
+      }
+    }
+
+    function isNavigableUrl(urlStr) {
+      if (!urlStr || typeof urlStr !== 'string') return false;
+      try {
+        const parsed = new URL(urlStr);
+        return Boolean(parsed.href) && (
+          parsed.protocol === 'http:' ||
+          parsed.protocol === 'https:' ||
+          parsed.protocol === 'file:'
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resolveSafeAppUrl(relativePath) {
+      const cleaned = String(relativePath || '').trim();
+      if (!cleaned) return '';
+      const currentHref = (window.location && typeof window.location.href === 'string') ? window.location.href : '';
+      const referrerHref = (document && typeof document.referrer === 'string') ? document.referrer : '';
+      const baseHref = isNavigableUrl(currentHref)
+        ? currentHref
+        : (isNavigableUrl(referrerHref) ? referrerHref : '');
+      if (!baseHref) return '';
+      try {
+        const resolved = new URL(cleaned, baseHref);
+        return isNavigableUrl(resolved.href) ? resolved.href : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function safeNavigate(urlStr, fallbackMessage = '') {
+      const cleaned = String(urlStr || '').trim();
+      if (!isNavigableUrl(cleaned)) {
+        if (fallbackMessage) showToast(fallbackMessage, 'error');
+        return false;
+      }
+      try {
+        window.location.href = cleaned;
+        return true;
+      } catch (e) {
+        if (fallbackMessage) showToast(fallbackMessage, 'error');
+        return false;
+      }
+    }
+
+    function getEclipseToken() {
+      return safeStorageGet(ECLIPSE_TOKEN_KEY) || '';
+    }
+
+    function setEclipseToken(token) {
+      if (token) safeStorageSet(ECLIPSE_TOKEN_KEY, String(token));
+    }
+
+    function clearEclipseToken() {
+      safeStorageRemove(ECLIPSE_TOKEN_KEY);
+    }
+
+    // Unified helper for calling the Cloudflare Worker API with the wristband token
+    async function workerFetch(path, options = {}, timeoutMs = 8000) {
+      if (!isWorkerConfigured()) {
+        return { ok: false, status: 0, data: { error: 'Set WORKER_API_URL in index.html to your deployed Worker URL.' } };
+      }
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+      const token = getEclipseToken();
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
+      try {
+        const res = await withTimeout(
+          fetch(`${WORKER_API_URL}${path}`, Object.assign({}, options, { headers, cache: 'no-store' })),
+          timeoutMs
+        );
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok, status: res.status, data };
+      } catch (err) {
+        return { ok: false, status: 0, data: { error: 'Network error reaching Worker API.' } };
+      }
+    }
+
+    // Hydrate local stats & customization caches from a Worker user payload
+    function applyServerUserProfile(u) {
+      if (!u || !(u.username_lower || u.username)) return;
+      const k = normalizeUserHandle(u.username_lower || u.username);
+      const st = getUserStats(k);
+      if (typeof u.points === 'number') st.points = u.points;
+      if (typeof u.coins === 'number') st.coins = u.coins;
+      if (typeof u.gems === 'number') st.gems = u.gems;
+      if (u.rank && !CREATOR_ACCOUNTS.includes(k)) st.rank = String(u.rank);
+      if (typeof u.is_vip === 'boolean') st.is_vip = u.is_vip || CREATOR_ACCOUNTS.includes(k);
+      if (u.temp_mod_until) st.temp_mod_until = u.temp_mod_until;
+      if (u.last_seen) {
+        st.last_seen = Math.max(Number(st.last_seen || 0), new Date(u.last_seen).getTime() || 0);
+      }
+      if (u.timeout_until) {
+        const tMs = new Date(u.timeout_until).getTime();
+        if (tMs > Date.now()) socialState.timeouts[k] = tMs;
+      }
+
+      const prof = getProfileCustomization(k);
+      if (u.display_name) prof.displayName = u.display_name;
+      if (typeof u.bio === 'string') prof.bio = u.bio;
+      if (u.avatar_url) prof.avatarUrl = u.avatar_url;
+      if (u.profile_bg_url) prof.bannerUrl = u.profile_bg_url;
+      if (u.text_color) prof.chatColor = u.text_color;
+      if (u.chat_font) prof.chatFont = u.chat_font;
+      if (u.chat_anim) prof.chatAnim = u.chat_anim;
+      if (u.chat_bubble) prof.chatBubble = u.chat_bubble;
+      if (u.pfp_ring) prof.pfpRing = u.pfp_ring;
+      socialState.profiles[k] = prof;
+    }
 
     let currentUser = null;
+    let adRewardClaimInFlight = false;
+    let eclipseLoadingHidden = false;
+    let lunarFrameLoadedUrl = '';
     let activeMainTab = 'global';
     let activeDmPeer = null;
     let unreadDmCount = 0;
@@ -1139,9 +1352,7 @@
     let highestSeenRowId = null;
     let latestSeenCreatedAt = null;
     let lastFullReconcileAt = 0;
-    let cachedWorkingInsertBuilder = null;
     let liveBroadcastChannel = null;
-    let isRealtimeSubscribed = false;
     const deletedGlobalMsgIds = new Set();
 
     const processedTrollIds = new Set();
@@ -1170,12 +1381,27 @@
             try {
               return protocols !== undefined ? new NativeWS(url, protocols) : new NativeWS(url);
             } catch (err) {
+              // Provide a complete EventTarget-safe stub so Supabase Realtime never throws TypeError
               return {
                 readyState: 3,
+                url: String(url || ''),
+                protocol: '',
+                extensions: '',
+                bufferedAmount: 0,
+                binaryType: 'blob',
+                onopen: null,
+                onerror: null,
+                onclose: null,
+                onmessage: null,
+                CONNECTING: 0,
+                OPEN: 1,
+                CLOSING: 2,
+                CLOSED: 3,
                 close() {},
                 send() {},
                 addEventListener() {},
-                removeEventListener() {}
+                removeEventListener() {},
+                dispatchEvent() { return false; }
               };
             }
           };
@@ -1243,6 +1469,7 @@
         dms: [],
         follows: {},
         dailyModVotes: {},
+        dailyRewards: {},
         bans: {},
         deletedAccounts: {},
         deletedMsgIds: [],
@@ -1277,6 +1504,10 @@
     } catch (e) {}
 
     function getSupabaseRestHeaders(prefer = 'return=representation') {
+      // Guard legacy Supabase helper now that API calls route through the Worker
+      if (typeof SUPABASE_ANON_KEY === 'undefined' || !SUPABASE_ANON_KEY) {
+        return { 'Content-Type': 'application/json' };
+      }
       const headers = {
         'apikey': SUPABASE_ANON_KEY,
         'Content-Type': 'application/json',
@@ -1353,7 +1584,12 @@
       globalMessagesCache = trimmed;
       try {
         localStorage.setItem(LOCAL_GLOBAL_MSGS_KEY, JSON.stringify(trimmed));
-      } catch (e) {}
+      } catch (e) {
+        try {
+          const textOnly = trimmed.filter(m => !String(m.content || '').startsWith('__img:')).slice(-30);
+          localStorage.setItem(LOCAL_GLOBAL_MSGS_KEY, JSON.stringify(textOnly));
+        } catch (err) {}
+      }
       idbSetItem(LOCAL_GLOBAL_MSGS_KEY, trimmed);
     }
 
@@ -1376,26 +1612,22 @@
     async function deleteGlobalMessageIdsFromDB(rawIds) {
       const validIds = Array.from(new Set(
         (rawIds || [])
-          .map(id => String(id))
-          .filter(id => id && !id.startsWith('local_') && !id.startsWith('row_'))
+          .map(id => Number(id))
+          .filter(id => Number.isInteger(id) && id > 0)
       ));
       if (validIds.length === 0) return;
 
-      validIds.forEach(id => deletedGlobalMsgIds.add(id));
+      validIds.forEach(id => deletedGlobalMsgIds.add(String(id)));
+      if (!getEclipseToken()) return;
 
-      if (supabaseClient) {
-        try {
-          await supabaseClient.from('global_messages').delete().in('id', validIds);
-        } catch (e) {}
-      }
-
-      try {
-        const encodedList = validIds.map(id => encodeURIComponent(id)).join(',');
-        await fetch(`${SUPABASE_URL}/rest/v1/global_messages?id=in.(${encodedList})`, {
-          method: 'DELETE',
-          headers: getSupabaseRestHeaders('return=minimal')
+      if (validIds.length === 1) {
+        await workerFetch(`/api/messages/${validIds[0]}`, { method: 'DELETE' });
+      } else {
+        await workerFetch('/api/messages/delete-batch', {
+          method: 'POST',
+          body: JSON.stringify({ ids: validIds })
         });
-      } catch (e) {}
+      }
     }
 
     function withTimeout(promise, ms = 5000) {
@@ -1451,7 +1683,7 @@
       const t = normalizeUserHandle(targetUsername);
       if (!t || CREATOR_ACCOUNTS.includes(t)) return;
       const fp = getClientDeviceFingerprint();
-      if (supabaseClient) {
+      if (typeof supabaseClient !== 'undefined' && supabaseClient) {
         try {
           await supabaseClient.from('banned_ips').upsert([{
             id: `ban_${t}`,
@@ -1476,7 +1708,7 @@
 
     async function clearBanRecordInDB(targetUsername) {
       const t = normalizeUserHandle(targetUsername);
-      if (!t || !supabaseClient) return;
+      if (!t || typeof supabaseClient === 'undefined' || !supabaseClient) return;
       try {
         await supabaseClient.from('banned_ips').update({ is_active: false }).eq('username_lower', t);
       } catch (e) {}
@@ -1491,34 +1723,19 @@
 
     async function fetchRemoteBanStatusFromDB(usernameLower) {
       const u = normalizeUserHandle(usernameLower);
-      if (!u || CREATOR_ACCOUNTS.includes(u) || !supabaseClient) return null;
-      try {
-        const { data } = await supabaseClient
-          .from('banned_ips')
-          .select('*')
-          .eq('username_lower', u)
-          .eq('is_active', true)
-          .limit(5);
-        if (Array.isArray(data) && data.length > 0) {
-          for (const row of data) {
-            if (row.expires_at) {
-              const remMs = new Date(row.expires_at).getTime() - Date.now();
-              if (remMs <= 0) {
-                await clearBanRecordInDB(u);
-                continue;
-              }
-            }
-            socialState.bans[u] = {
-              type: row.ban_type || 'permban',
-              reason: row.reason || 'Banned by staff',
-              expiresAt: row.expires_at || null,
-              by: row.banned_by || 'Staff'
-            };
-            persistSocialStateLocal();
-            return checkAccountBanStatus(u);
-          }
-        }
-      } catch (e) {}
+      if (!u || CREATOR_ACCOUNTS.includes(u) || !getEclipseToken()) return null;
+
+      const res = await workerFetch('/api/eclipse/me', { method: 'GET' }, 5000);
+      if (res.status === 401) {
+        return 'Session expired. Please sign in again.';
+      }
+      if (res.status === 403 && res.data && res.data.error) {
+        return res.data.error;
+      }
+      if (res.ok && res.data && res.data.user && u === currentUser?.username_lower) {
+        applyServerUserProfile(res.data.user);
+        persistSocialStateLocal();
+      }
       return checkAccountBanStatus(u);
     }
 
@@ -1540,34 +1757,8 @@
     }
 
     // =========================================================================
-    // LOGIN & SIGNUP
+    // LOGIN & SIGNUP (CLOUDFLARE WORKER API)
     // =========================================================================
-    async function lookupUserInSupabase(usernameLower) {
-      if (supabaseClient) {
-        try {
-          const { data, error } = await withTimeout(
-            supabaseClient.from('users').select('*').eq('username_lower', usernameLower).limit(1),
-            4500
-          );
-          if (!error && Array.isArray(data) && data.length > 0) return data[0];
-        } catch (err) {}
-      }
-      try {
-        const resp = await withTimeout(
-          fetch(`${SUPABASE_URL}/rest/v1/users?username_lower=eq.${encodeURIComponent(usernameLower)}&limit=1`, {
-            method: 'GET',
-            headers: getSupabaseRestHeaders('return=representation')
-          }),
-          4500
-        );
-        if (resp.ok) {
-          const rows = await resp.json();
-          if (Array.isArray(rows) && rows.length > 0) return rows[0];
-        }
-      } catch (err) {}
-      return null;
-    }
-
     async function handleLogin(e) {
       if (e && e.preventDefault) e.preventDefault();
       const submitBtn = document.getElementById('loginSubmitBtn');
@@ -1581,70 +1772,27 @@
           return;
         }
 
-        const banReason = checkAccountBanStatus(usernameLower);
-        if (banReason) { showToast(banReason, 'error'); return; }
-
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.innerText = 'Signing in...';
         }
 
-        const remoteBanReason = await fetchRemoteBanStatusFromDB(usernameLower);
-        if (remoteBanReason) {
-          showToast(remoteBanReason, 'error');
+        const res = await workerFetch('/api/eclipse/login', {
+          method: 'POST',
+          body: JSON.stringify({ username: usernameLower, password })
+        });
+
+        if (!res.ok || !res.data || !res.data.token) {
+          showToast((res.data && res.data.error) || 'Invalid username or password.', 'error');
           return;
         }
 
-        let matchedUser = null;
-        const dbRow = await lookupUserInSupabase(usernameLower);
-        if (dbRow) {
-          if (dbRow.is_deleted) {
-            socialState.deletedAccounts[usernameLower] = true;
-            persistSocialStateLocal();
-            showToast('This account was deleted by an Administrator.', 'error');
-            return;
-          }
-          if (dbRow.is_banned) {
-            const dbBanReason = dbRow.ban_reason || 'Banned by staff';
-            socialState.bans[usernameLower] = {
-              type: 'permban',
-              reason: dbBanReason,
-              expiresAt: dbRow.ban_expires_at || null,
-              by: 'Staff'
-            };
-            persistSocialStateLocal();
-            const activeBanMsg = checkAccountBanStatus(usernameLower);
-            if (activeBanMsg) {
-              showToast(activeBanMsg, 'error');
-              return;
-            }
-          }
-          if (!dbRow.password || dbRow.password === password) {
-            matchedUser = dbRow;
-          } else {
-            showToast('Incorrect password.', 'error');
-            return;
-          }
-        }
-
-        const localAccs = getLocalAccounts();
-        if (!matchedUser && localAccs[usernameLower]) {
-          if (localAccs[usernameLower].password !== password) {
-            showToast('Incorrect password.', 'error');
-            return;
-          }
-          matchedUser = localAccs[usernameLower];
-        }
-
-        if (!matchedUser) {
-          showToast('Account not found. Switch to "Create Account" to sign up!', 'error');
-          return;
-        }
-
+        setEclipseToken(res.data.token);
+        applyServerUserProfile(res.data.user);
         const sessionUser = {
-          username: matchedUser.username || usernameLower,
-          username_lower: usernameLower,
-          display_name: matchedUser.display_name || matchedUser.username || usernameLower
+          username: res.data.user.username || usernameLower,
+          username_lower: res.data.user.username_lower || usernameLower,
+          display_name: res.data.user.display_name || usernameLower
         };
         savePersistentSession(sessionUser);
         openApp(sessionUser);
@@ -1686,79 +1834,28 @@
     }
 
     // =========================================================================
-    // FAST GLOBAL MESSAGE INSERTION & REALTIME SYNC
+    // FAST GLOBAL MESSAGE INSERTION & REALTIME SYNC (CLOUDFLARE WORKER API)
     // =========================================================================
     async function insertGlobalMessageRow(senderUsername, senderRole, content) {
-      if (!senderUsername || !content) return null;
-      const cleanUser = normalizeUserHandle(senderUsername) || senderUsername;
-      const cleanRole = senderRole || 'Member';
-      const displayName = getUserDisplayName(cleanUser) || cleanUser;
+      if (!senderUsername || !content || !getEclipseToken()) return null;
+      const res = await workerFetch('/api/messages', {
+        method: 'POST',
+        body: JSON.stringify({ content })
+      }, 10000);
 
-      const tryInsertSinglePayload = async (bodyObj) => {
-        try {
-          const resp = await fetch(`${SUPABASE_URL}/rest/v1/global_messages`, {
-            method: 'POST',
-            headers: getSupabaseRestHeaders('return=representation'),
-            body: JSON.stringify([bodyObj])
-          });
-          if (resp.ok) {
-            const rows = await resp.json().catch(() => null);
-            return (Array.isArray(rows) && rows[0]) ? rows[0] : { _insertedWithoutId: true };
-          }
-        } catch (e) {}
-        if (supabaseClient) {
-          try {
-            const res = await supabaseClient.from('global_messages').insert([bodyObj]).select();
-            if (!res.error) {
-              return (Array.isArray(res.data) && res.data[0]) ? res.data[0] : { _insertedWithoutId: true };
-            }
-          } catch (e) {}
-        }
-        return null;
-      };
-
-      if (typeof cachedWorkingInsertBuilder === 'function') {
-        const fastRes = await tryInsertSinglePayload(cachedWorkingInsertBuilder(cleanUser, cleanRole, displayName, content));
-        if (fastRes) return fastRes;
-        cachedWorkingInsertBuilder = null;
+      if (res.ok && res.data) {
+        return {
+          id: res.data.id,
+          created_at: res.data.created_at || new Date().toISOString()
+        };
       }
 
-      const builders = [
-        (u, r, d, c) => ({ sender_username: u, sender_role: r, content: c }),
-        (u, r, d, c) => ({ sender_username: u, content: c }),
-        (u, r, d, c) => ({ sender_username: u, sender_display_name: d, sender_role: r, content: c }),
-        (u, r, d, c) => ({ username: u, content: c }),
-        (u, r, d, c) => ({ sender_username: u, message: c }),
-        (u, r, d, c) => ({ author: u, content: c })
-      ];
-
-      if (Array.isArray(detectedGlobalMsgColumns) && detectedGlobalMsgColumns.length > 0) {
-        const cols = new Set(detectedGlobalMsgColumns);
-        builders.unshift((u, r, d, c) => {
-          const obj = {};
-          if (cols.has('sender_username')) obj.sender_username = u;
-          if (cols.has('username')) obj.username = u;
-          if (cols.has('username_lower')) obj.username_lower = u;
-          if (cols.has('sender')) obj.sender = u;
-          if (cols.has('author')) obj.author = u;
-          if (cols.has('sender_role')) obj.sender_role = r;
-          if (cols.has('role')) obj.role = r;
-          if (cols.has('sender_display_name')) obj.sender_display_name = d;
-          if (cols.has('content')) obj.content = c;
-          else if (cols.has('message')) obj.message = c;
-          else if (cols.has('text')) obj.text = c;
-          return obj;
-        });
-      }
-
-      for (const builder of builders) {
-        const bodyObj = builder(cleanUser, cleanRole, displayName, content);
-        if (!bodyObj || Object.keys(bodyObj).length === 0) continue;
-        const result = await tryInsertSinglePayload(bodyObj);
-        if (result) {
-          cachedWorkingInsertBuilder = builder;
-          return result;
-        }
+      if (res.status === 401) {
+        enforceInstantLogoutIfBanned(currentUser?.username_lower, 'Session expired. Please sign in again.');
+      } else if (res.status === 403 && res.data?.error) {
+        showToast(res.data.error, 'error');
+      } else if (res.status === 413 && res.data?.error) {
+        showToast(res.data.error, 'error');
       }
       return null;
     }
@@ -1801,6 +1898,11 @@
     async function requestDeviceNotificationPermission(showFeedback = false) {
       if (!('Notification' in window)) {
         if (showFeedback) showToast('Device notifications are not supported in this browser.', 'error');
+        return;
+      }
+      // Avoid auto-prompting without a user gesture (blocked/throws in modern browsers & iframes)
+      if (!showFeedback) {
+        updateDeviceNotifButtonUI();
         return;
       }
       if (Notification.permission === 'granted') {
@@ -2194,39 +2296,31 @@
           return;
         }
 
-        const newUserRecord = {
-          username: rawUser.trim().replace(/^@+/, ''),
-          username_lower: usernameLower,
-          display_name: displayName || rawUser.trim().replace(/^@+/, ''),
-          password
-        };
+        const res = await workerFetch('/api/eclipse/signup', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: rawUser.trim().replace(/^@+/, ''),
+            display_name: displayName || rawUser.trim().replace(/^@+/, ''),
+            password
+          })
+        });
 
-        if (supabaseClient) {
-          try {
-            const { data: existing } = await supabaseClient.from('users').select('username_lower').eq('username_lower', usernameLower).limit(1);
-            if (existing && existing.length > 0) {
-              showToast('That username is already taken!', 'error');
-              return;
-            }
-            await supabaseClient.from('users').insert([newUserRecord]);
-          } catch (err) {}
-        }
-
-        const localAccs = getLocalAccounts();
-        if (localAccs[usernameLower]) {
-          showToast('That username is already taken!', 'error');
+        if (!res.ok || !res.data || !res.data.token) {
+          showToast((res.data && res.data.error) || 'Could not create account.', 'error');
           return;
         }
-        localAccs[usernameLower] = newUserRecord;
-        saveLocalAccounts(localAccs);
 
-        const prof = getProfileCustomization(usernameLower);
-        prof.displayName = newUserRecord.display_name;
-        socialState.profiles[usernameLower] = prof;
+        setEclipseToken(res.data.token);
+        applyServerUserProfile(res.data.user);
         persistSocialStateLocal();
 
-        savePersistentSession(newUserRecord);
-        openApp(newUserRecord);
+        const sessionUser = {
+          username: res.data.user.username || usernameLower,
+          username_lower: res.data.user.username_lower || usernameLower,
+          display_name: res.data.user.display_name || usernameLower
+        };
+        savePersistentSession(sessionUser);
+        openApp(sessionUser);
         showToast(`Welcome to Eclipse, @${usernameLower}!`, 'success');
       } catch (err) {
         showToast('Could not create account.', 'error');
@@ -2272,19 +2366,42 @@
         if (msg && currentUser) enforceInstantLogoutIfBanned(currentUser.username_lower, msg);
       });
       startRealtimeSyncLoops();
+
+      (async () => {
+        try {
+          setEclipseLoadingProgress(65, 'Syncing profile & rewards...');
+          await Promise.race([
+            Promise.allSettled([
+              loadPlayerStatsFromDB(),
+              loadDailyRewardFromDB(currentUser.username_lower),
+              loadGlobalMessagesFromDB(false)
+            ]),
+            new Promise(resolve => setTimeout(resolve, 2600))
+          ]);
+        } catch (e) {}
+        if (!currentUser) {
+          hideEclipseLoadingScreen();
+          return;
+        }
+        setEclipseLoadingProgress(90, 'Checking sponsor reward...');
+        await checkAndClaimPendingAdReward();
+        renderDailyRewardsCard();
+        updateDailyRewardNavDot();
+        setEclipseLoadingProgress(100, 'Ready!');
+        hideEclipseLoadingScreen();
+      })();
     }
 
     function logout() {
+      if (getEclipseToken()) {
+        workerFetch('/api/eclipse/logout', { method: 'POST' }, 3000);
+      }
+      clearEclipseToken();
       clearPersistentSession();
       currentUser = null;
       if (realtimeSyncTimer) {
         clearInterval(realtimeSyncTimer);
         realtimeSyncTimer = null;
-      }
-      isRealtimeSubscribed = false;
-      if (globalRealtimeChannel && supabaseClient) {
-        try { supabaseClient.removeChannel(globalRealtimeChannel); } catch (e) {}
-        globalRealtimeChannel = null;
       }
       document.getElementById('mainApp')?.classList.add('hidden');
       document.getElementById('authScreen')?.classList.remove('hidden');
@@ -2295,78 +2412,61 @@
     // TAB NAVIGATION
     // =========================================================================
     function switchMainTab(tabName) {
-      activeMainTab = tabName;
-      const tabs = ['global', 'feed', 'dms', 'online', 'polls', 'shop', 'profile'];
-      tabs.forEach(t => {
-        const el = document.getElementById(`${t}Tab`);
-        if (el) el.classList.toggle('hidden', t !== tabName);
-      });
+      const validTabs = ['global', 'feed', 'dms', 'online', 'polls', 'shop', 'profile'];
+      const targetTab = validTabs.includes(tabName) ? tabName : 'global';
+      activeMainTab = targetTab;
 
-      const subtitles = {
-        global: 'Global Lounge • Live',
-        feed: 'For You • Clips & Shorts',
-        dms: 'Direct Messages & Groups',
-        online: 'Online Directory • Live',
-        polls: 'Active Polls & Daily Election',
-        shop: 'Points & Trolls Shop',
-        profile: 'Creator Profile'
-      };
-      const subEl = document.getElementById('headerSubtitleText');
-      if (subEl) subEl.innerText = subtitles[tabName] || 'Global Lounge • Live';
+      validTabs.forEach(t => {
+        const el = document.getElementById(`${t}Tab`);
+        if (el) el.classList.toggle('hidden', t !== targetTab);
+      });
 
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        const isMatch = btn.getAttribute('data-tab') === tabName;
-        btn.classList.toggle('text-eclipse-400', isMatch);
-        btn.classList.toggle('font-extrabold', isMatch);
-        btn.classList.toggle('text-slate-400', !isMatch);
-        btn.classList.toggle('font-semibold', !isMatch);
+        const isActive = btn.getAttribute('data-tab') === targetTab;
+        btn.classList.toggle('text-eclipse-400', isActive);
+        btn.classList.toggle('font-extrabold', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+        btn.classList.toggle('font-semibold', !isActive);
       });
 
-      if (tabName === 'global') renderGlobalMessages();
-      if (tabName === 'feed') renderFeedTab();
-      if (tabName === 'dms') {
+      if (targetTab === 'global') {
+        lastRenderedGlobalFingerprint = '';
+        renderGlobalMessages(false);
+      } else if (targetTab === 'feed') {
+        renderFeedTab();
+      } else if (targetTab === 'dms') {
         unreadDmCount = 0;
         updateDmUnreadBadge();
         renderDMsTab();
+      } else if (targetTab === 'online') {
+        renderOnlineTab();
+      } else if (targetTab === 'polls') {
+        renderPollsTab();
+        loadDailyModVotesFromDB();
+      } else if (targetTab === 'shop') {
+        renderShopTab();
+        if (currentUser) loadDailyRewardFromDB(currentUser.username_lower);
+      } else if (targetTab === 'profile') {
+        if (!currentProfileUsername && currentUser) {
+          currentProfileUsername = currentUser.username_lower;
+        }
+        renderProfileTab();
       }
-      if (tabName === 'online') renderOnlineTab();
-      if (tabName === 'polls') renderPollsTab();
-      if (tabName === 'shop') renderShopTab();
-      if (tabName === 'profile') renderProfileTab();
     }
 
     // =========================================================================
-    // SUPABASE HYDRATION (USERS, PFPs, POSTS, POLLS, DAILY MOD VOTES, MESSAGES)
+    // WORKER API HYDRATION (USERS, PFPs, STATS, DAILY MOD VOTES, MESSAGES)
     // =========================================================================
     async function loadAllUsersDirectory() {
       const merged = new Map();
-      const localAccs = getLocalAccounts();
-      Object.values(localAccs).forEach(u => {
-        const k = normalizeUserHandle(u.username_lower || u.username);
-        if (k && !socialState.deletedAccounts[k]) merged.set(k, u);
-      });
-
-      if (supabaseClient) {
-        try {
-          const { data } = await supabaseClient.from('users').select('*').limit(300);
-          if (Array.isArray(data)) {
-            data.forEach(u => {
-              const k = normalizeUserHandle(u.username_lower || u.username);
-              if (!k || socialState.deletedAccounts[k]) return;
-              merged.set(k, u);
-              const prof = getProfileCustomization(k);
-              if (u.avatar_url || u.pfp_url) prof.avatarUrl = prof.avatarUrl || u.avatar_url || u.pfp_url;
-              if (u.profile_bg_url || u.banner_url) prof.bannerUrl = prof.bannerUrl || u.profile_bg_url || u.banner_url;
-              if (u.bio) prof.bio = prof.bio || u.bio;
-              if (u.display_name) prof.displayName = prof.displayName || u.display_name;
-              socialState.profiles[k] = prof;
-              if (u.last_seen) {
-                const st = getUserStats(k);
-                st.last_seen = Math.max(Number(st.last_seen || 0), new Date(u.last_seen).getTime() || 0);
-              }
-            });
-          }
-        } catch (e) {}
+      const res = await workerFetch('/api/users', { method: 'GET' }, 7000);
+      if (res.ok && res.data && Array.isArray(res.data.users)) {
+        res.data.users.forEach(u => {
+          const k = normalizeUserHandle(u.username_lower || u.username);
+          if (!k || socialState.deletedAccounts[k]) return;
+          merged.set(k, u);
+          applyServerUserProfile(u);
+        });
       }
 
       if (currentUser && !merged.has(currentUser.username_lower)) {
@@ -2375,6 +2475,8 @@
 
       allUsersCache = Array.from(merged.values());
       persistSocialStateLocal();
+      updateStaffComposerVisibility();
+      updatePointsHeaderBadge();
       updateOnlineCountersUI();
       if (activeMainTab === 'online') renderOnlineTab();
       if (activeMainTab === 'global') renderGlobalMessages();
@@ -2382,158 +2484,61 @@
     }
 
     async function loadPlayerStatsFromDB() {
-      if (!supabaseClient) return;
-      try {
-        const { data } = await supabaseClient.from('user_points').select('*').limit(300);
-        if (Array.isArray(data)) {
-          if (!socialState.rankUpdatedAt) socialState.rankUpdatedAt = {};
-          const repairQueue = [];
-          data.forEach(row => {
-            const u = normalizeUserHandle(row.username_lower);
-            if (!u) return;
-            const st = getUserStats(u);
-            const dbPts = Number(row.points || 0);
-            const localPts = Number(st.points || 0);
-            if (currentUser && u === currentUser.username_lower && localPts > dbPts && (Date.now() - Number(st._pointsUpdatedAt || 0)) < 30000) {
-              st.points = localPts;
-            } else {
-              st.points = dbPts;
-            }
-            st.coins = Number(row.coins || 0);
-            st.gems = Number(row.gems || 0);
-            if (row.rank && !CREATOR_ACCOUNTS.includes(u)) {
-              const dbRank = String(row.rank);
-              const currentRank = String(st.rank || 'Member');
-              const hasNewerRankAssignment = Number(socialState.rankUpdatedAt[u] || 0) > 0;
-              if (dbRank === 'Member' && currentRank !== 'Member' && hasNewerRankAssignment) {
-                repairQueue.push(u);
-              } else {
-                st.rank = dbRank;
-              }
-            }
-            if (typeof row.is_vip === 'boolean') {
-              st.is_vip = row.is_vip || st.is_vip || CREATOR_ACCOUNTS.includes(u);
-            }
-            if (row.temp_mod_until) st.temp_mod_until = row.temp_mod_until;
-            if (row.pfp_ring || row.text_color || row.chat_font || row.chat_anim || row.chat_bubble) {
-              const prof = getProfileCustomization(u);
-              if (row.pfp_ring) prof.pfpRing = row.pfp_ring;
-              if (row.text_color) prof.chatColor = row.text_color;
-              if (row.chat_font) prof.chatFont = row.chat_font;
-              if (row.chat_anim) prof.chatAnim = row.chat_anim;
-              if (row.chat_bubble) prof.chatBubble = row.chat_bubble;
-              socialState.profiles[u] = prof;
-            }
-          });
-          persistSocialStateLocal();
-          updateStaffComposerVisibility();
-          updatePointsHeaderBadge();
-          if (activeMainTab === 'global') renderGlobalMessages();
-          if (activeMainTab === 'online') renderOnlineTab();
-          for (const uToRepair of repairQueue) {
-            await syncPlayerStatsToDB(uToRepair);
-          }
-        }
-      } catch (e) {}
+      if (!getEclipseToken()) return;
+      const res = await workerFetch('/api/eclipse/me', { method: 'GET' }, 5000);
+      if (res.status === 401) {
+        enforceInstantLogoutIfBanned(currentUser?.username_lower, 'Session expired. Please sign in again.');
+        return;
+      }
+      if (res.status === 403) {
+        enforceInstantLogoutIfBanned(currentUser?.username_lower, res.data?.error || 'Account suspended.');
+        return;
+      }
+      if (res.ok && res.data && res.data.user) {
+        applyServerUserProfile(res.data.user);
+        persistSocialStateLocal();
+        updateStaffComposerVisibility();
+        updatePointsHeaderBadge();
+        if (activeMainTab === 'shop') renderDailyRewardsCard();
+      }
     }
 
     async function loadDailyModVotesFromDB() {
-      if (!supabaseClient) return;
-      try {
-        const { data } = await supabaseClient.from('daily_mod_votes').select('*').limit(500);
-        if (Array.isArray(data)) {
-          data.forEach(row => {
-            if (row.vote_date && row.voter_username && row.candidate_username) {
-              if (!socialState.dailyModVotes[row.vote_date]) socialState.dailyModVotes[row.vote_date] = {};
-              socialState.dailyModVotes[row.vote_date][normalizeUserHandle(row.voter_username)] = normalizeUserHandle(row.candidate_username);
-            }
-          });
-          persistSocialStateLocal();
-          if (activeMainTab === 'polls') renderPollsTab();
+      const todayKey = getTodayVoteDateKey();
+      const res = await workerFetch(`/api/election/status?date=${encodeURIComponent(todayKey)}`, { method: 'GET' }, 5000);
+      if (res.ok && res.data) {
+        if (!socialState.dailyModVotes[todayKey]) socialState.dailyModVotes[todayKey] = {};
+        // Preserve per-user tally snapshot from server
+        if (res.data.my_vote && currentUser) {
+          socialState.dailyModVotes[todayKey][currentUser.username_lower] = normalizeUserHandle(res.data.my_vote);
         }
-      } catch (e) {}
+        socialState._electionServerTally = {
+          date: res.data.vote_date || todayKey,
+          tally: Array.isArray(res.data.tally) ? res.data.tally : []
+        };
+        persistSocialStateLocal();
+        if (activeMainTab === 'polls') renderPollsTab();
+      }
     }
 
     async function syncPlayerStatsToDB(username) {
       const u = normalizeUserHandle(username);
-      if (!u || !supabaseClient) return;
-      const st = getUserStats(u);
+      if (!currentUser || u !== currentUser.username_lower || !getEclipseToken()) return;
       const prof = getProfileCustomization(u);
-      const effectiveRank = getUserRankName(u);
-      const effectiveVip = isVipUser(u);
-
-      const fullPayload = {
-        username_lower: u,
-        points: Number(st.points || 0),
-        coins: Number(st.coins || 0),
-        gems: Number(st.gems || 0),
-        rank: effectiveRank,
-        is_vip: effectiveVip,
-        temp_mod_until: st.temp_mod_until || null,
-        text_color: prof.chatColor || '#ffffff',
-        chat_font: prof.chatFont || 'sans',
-        chat_anim: prof.chatAnim || 'none',
-        chat_bubble: prof.chatBubble || 'default',
-        pfp_ring: prof.pfpRing || 'none',
-        updated_at: new Date().toISOString()
-      };
-
-      const standardPayload = {
-        username_lower: u,
-        points: Number(st.points || 0),
-        coins: Number(st.coins || 0),
-        gems: Number(st.gems || 0),
-        rank: effectiveRank,
-        is_vip: effectiveVip,
-        temp_mod_until: st.temp_mod_until || null,
-        text_color: prof.chatColor || '#ffffff',
-        chat_font: prof.chatFont || 'sans',
-        chat_anim: prof.chatAnim || 'none',
-        pfp_ring: prof.pfpRing || 'none',
-        updated_at: new Date().toISOString()
-      };
-
-      const minimalPayload = {
-        username_lower: u,
-        points: Number(st.points || 0),
-        coins: Number(st.coins || 0),
-        gems: Number(st.gems || 0),
-        rank: effectiveRank,
-        is_vip: effectiveVip,
-        updated_at: new Date().toISOString()
-      };
-
-      const barePayload = {
-        username_lower: u,
-        points: Number(st.points || 0)
-      };
-
-      let saved = false;
-      for (const payload of [fullPayload, standardPayload, minimalPayload, barePayload]) {
-        try {
-          const { error } = await supabaseClient
-            .from('user_points')
-            .upsert([payload], { onConflict: 'username_lower' });
-          if (!error) {
-            saved = true;
-            break;
-          }
-        } catch (e) {}
-      }
-
-      if (!saved) {
-        try {
-          await fetch(`${SUPABASE_URL}/rest/v1/user_points?on_conflict=username_lower`, {
-            method: 'POST',
-            headers: getSupabaseRestHeaders('resolution=merge-duplicates,return=minimal'),
-            body: JSON.stringify([barePayload])
-          });
-        } catch (e) {}
-      }
-
-      try {
-        await supabaseClient.from('users').update({ points: Number(st.points || 0) }).eq('username_lower', u);
-      } catch (e) {}
+      await workerFetch('/api/eclipse/profile', {
+        method: 'PUT',
+        body: JSON.stringify({
+          display_name: prof.displayName || u,
+          bio: prof.bio || '',
+          avatar_url: prof.avatarUrl || null,
+          profile_bg_url: prof.bannerUrl || null,
+          text_color: prof.chatColor || '#ffffff',
+          chat_font: prof.chatFont || 'sans',
+          chat_anim: prof.chatAnim || 'none',
+          chat_bubble: prof.chatBubble || 'default',
+          pfp_ring: prof.pfpRing || 'none'
+        })
+      });
     }
 
     async function broadcastSocialEvent(type, payload = {}) {
@@ -2832,79 +2837,15 @@
 
     let lastSeenGlobalMsgId = null;
     async function fetchGlobalMessageRowsFromSupabase(incremental = false) {
-      if (incremental && highestSeenRowId !== null && typeof highestSeenRowId === 'number' && !isNaN(highestSeenRowId)) {
-        try {
-          const resp = await fetch(
-            `${SUPABASE_URL}/rest/v1/global_messages?select=*&id=gt.${highestSeenRowId}&order=id.asc&limit=200`,
-            { method: 'GET', cache: 'no-store', headers: getSupabaseRestHeaders('return=representation') }
-          );
-          if (resp.ok) {
-            const rows = await resp.json();
-            if (Array.isArray(rows)) return { rows, isDelta: true };
-          }
-        } catch (e) {}
-      }
+      const path = (incremental && highestSeenRowId !== null && typeof highestSeenRowId === 'number' && !isNaN(highestSeenRowId))
+        ? `/api/messages?after_id=${highestSeenRowId}`
+        : '/api/messages?limit=50';
 
-      if (incremental && latestSeenCreatedAt) {
-        try {
-          const resp = await fetch(
-            `${SUPABASE_URL}/rest/v1/global_messages?select=*&created_at=gt.${encodeURIComponent(latestSeenCreatedAt)}&order=created_at.asc&limit=200`,
-            { method: 'GET', cache: 'no-store', headers: getSupabaseRestHeaders('return=representation') }
-          );
-          if (resp.ok) {
-            const rows = await resp.json();
-            if (Array.isArray(rows)) return { rows, isDelta: true };
-          }
-        } catch (e) {}
-      }
-
-      const fetchPage = async (offset, limit) => {
-        try {
-          const resp = await fetch(
-            `${SUPABASE_URL}/rest/v1/global_messages?select=*&order=id.desc.nullslast&limit=${limit}&offset=${offset}`,
-            { method: 'GET', cache: 'no-store', headers: getSupabaseRestHeaders('return=representation') }
-          );
-          if (resp.ok) {
-            const rows = await resp.json();
-            if (Array.isArray(rows)) return rows;
-          }
-        } catch (e) {}
-        try {
-          const resp2 = await fetch(
-            `${SUPABASE_URL}/rest/v1/global_messages?select=*&order=created_at.desc.nullslast&limit=${limit}&offset=${offset}`,
-            { method: 'GET', cache: 'no-store', headers: getSupabaseRestHeaders('return=representation') }
-          );
-          if (resp2.ok) {
-            const rows2 = await resp2.json();
-            if (Array.isArray(rows2)) return rows2;
-          }
-        } catch (e) {}
-        if (supabaseClient) {
-          try {
-            const r1 = await supabaseClient
-              .from('global_messages')
-              .select('*')
-              .order('id', { ascending: false, nullsFirst: false })
-              .range(offset, offset + limit - 1);
-            if (!r1.error && Array.isArray(r1.data)) return r1.data;
-          } catch (e) {}
-          try {
-            const r2 = await supabaseClient
-              .from('global_messages')
-              .select('*')
-              .order('created_at', { ascending: false, nullsFirst: false })
-              .range(offset, offset + limit - 1);
-            if (!r2.error && Array.isArray(r2.data)) return r2.data;
-          } catch (e) {}
-        }
+      const res = await workerFetch(path, { method: 'GET' }, 7000);
+      if (!res.ok || !res.data || !Array.isArray(res.data.messages)) {
         return null;
-      };
-
-      // Fetch a compact initial window (220 rows instead of 600–1200) to avoid multi-megabyte base64 re-downloads
-      const firstBatch = await fetchPage(0, 220);
-      if (!Array.isArray(firstBatch)) return null;
-
-      return { rows: firstBatch, isDelta: false };
+      }
+      return { rows: res.data.messages, isDelta: Boolean(res.data.is_delta) };
     }
 
     async function loadGlobalMessagesFromDB(incremental = false) {
@@ -2920,9 +2861,6 @@
         const isDelta = Boolean(fetched.isDelta);
         if (data.length === 0 && isDelta) {
           return;
-        }
-        if (data.length > 0 && typeof data[0] === 'object' && data[0] !== null) {
-          detectedGlobalMsgColumns = Object.keys(data[0]);
         }
         const chronological = data.slice().sort((a, b) => {
           const ia = Number(a.id);
@@ -2968,7 +2906,7 @@
           if (content.startsWith('{"__eclipse_poll"')) {
             try {
               const legacy = JSON.parse(content);
-              if (legacy.snapshot && !socialState.polls.some(p => p.id === legacy.snapshot.id)) {
+              if (legacy && legacy.snapshot && !socialState.polls.some(p => p.id === legacy.snapshot.id)) {
                 socialState.polls.unshift(legacy.snapshot);
               }
             } catch (e) {}
@@ -3057,7 +2995,7 @@
     // =========================================================================
     let lastGlobalMessageSentAt = 0;
 
-    function formatGlobalMessageBodyHtml(content, isCommand) {
+    function formatGlobalMessageBodyHtml(content, isCommand, isMine = false) {
       const raw = String(content || '');
       if (raw.startsWith('__img:')) {
         const src = escapeHTML(raw.slice(6));
@@ -3067,7 +3005,10 @@
         return `<span class="font-mono font-extrabold text-amber-200">${escapeHTML(raw)}</span>`;
       }
       const escaped = escapeHTML(raw);
-      return escaped.replace(/(^|\s)(@[a-zA-Z0-9_]+)/g, '$1<span class="px-1 py-0.2 rounded bg-indigo-500/25 text-indigo-200 font-bold">$2</span>');
+      const mentionCls = isMine
+        ? 'px-1 py-0.2 rounded bg-white/20 text-white font-bold'
+        : 'px-1 py-0.2 rounded bg-indigo-500/25 text-indigo-200 font-bold';
+      return escaped.replace(/(^|\s)(@[a-zA-Z0-9_]+)/g, `$1<span class="${mentionCls}">$2</span>`);
     }
 
     function renderGlobalMessages(forceScrollBottom = false) {
@@ -3130,7 +3071,7 @@
                   </button>` : ''}
               </div>
               <div class="px-3.5 py-2 rounded-2xl ${defaultBubbleStyle} text-xs sm:text-sm break-words max-w-[92%] sm:max-w-[78%] ${bubbleClass}" style="font-family:${textStyle.fontCss};color:${escapeHTML(textStyle.color)};">
-                <div class="${textStyle.animClass}">${formatGlobalMessageBodyHtml(content, isCommand)}</div>
+                <div class="${textStyle.animClass}">${formatGlobalMessageBodyHtml(content, isCommand, isMine)}</div>
               </div>
             </div>
           </div>`;
@@ -3373,19 +3314,19 @@
       socialState.logs.unshift(entry);
       if (socialState.logs.length > 200) socialState.logs = socialState.logs.slice(0, 200);
       persistSocialStateLocal();
-      if (supabaseClient) {
-        try {
-          await supabaseClient.from('command_logs').insert([{
-            id: entry.id,
-            actor_username: entry.actor,
-            actor_rank: entry.rank,
-            command_text: entry.command,
-            target_username: entry.target,
-            details: entry.details
-          }]);
-        } catch (e) {}
-      }
       await broadcastSocialEvent('LOG_ADD', { entry });
+    }
+
+    async function callModAction(payload) {
+      const res = await workerFetch('/api/mod/action', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        showToast((res.data && res.data.error) || 'Moderation action failed.', 'error');
+        return null;
+      }
+      return res.data;
     }
 
     function parseDurationToMs(amountRaw, unitRaw) {
@@ -3448,9 +3389,9 @@
         const expiresAt = Date.now() + 60000;
         for (const t of targets) {
           if (CREATOR_ACCOUNTS.includes(t)) continue;
-          await broadcastSocialEvent('TIMEOUT_USER', { target: t, expiresAt, reason });
+          const ok = await callModAction({ action: 'timeout', target_username: t, minutes: 1, reason });
+          if (ok) await broadcastSocialEvent('TIMEOUT_USER', { target: t, expiresAt, reason });
         }
-        await appendAuditLog(rawText, targets.join(','), reason);
         showToast(`Timed out ${targets.join(', ')} for 1 minute.`, 'success');
         return;
       }
@@ -3462,9 +3403,9 @@
         }
         const targets = resolveCommandTargets(parts[1]);
         for (const t of targets) {
-          await broadcastSocialEvent('UNTIMEOUT_USER', { target: t });
+          const ok = await callModAction({ action: 'untimeout', target_username: t, reason: 'Timeout removed' });
+          if (ok) await broadcastSocialEvent('UNTIMEOUT_USER', { target: t });
         }
-        await appendAuditLog(rawText, targets.join(','), 'Timeout removed');
         showToast(`Removed timeout for ${targets.join(', ')}.`, 'success');
         return;
       }
@@ -3499,15 +3440,21 @@
         if (!isAdminUser(currentUser) && durationMs > 3600000) {
           durationMs = 3600000;
         }
+        const minutes = Math.max(1, Math.ceil(durationMs / 60000));
         const reason = parts.slice(4).join(' ') || 'Temporary ban';
-        const expiresAt = new Date(Date.now() + durationMs).toISOString();
         for (const t of targets) {
           if (CREATOR_ACCOUNTS.includes(t)) continue;
-          const banObj = { type: 'tempban', reason, expiresAt, by: me };
-          await persistBanRecordToDB(t, banObj);
-          await broadcastSocialEvent('BAN_USER', { target: t, banType: 'tempban', reason, expiresAt, by: me });
+          const res = await callModAction({ action: 'tempban', target_username: t, minutes, reason });
+          if (res) {
+            await broadcastSocialEvent('BAN_USER', {
+              target: t,
+              banType: 'tempban',
+              reason,
+              expiresAt: res.expires_at,
+              by: me
+            });
+          }
         }
-        await appendAuditLog(rawText, targets.join(','), reason);
         showToast(`Tempbanned ${targets.join(', ')}.`, 'success');
         return;
       }
@@ -3522,11 +3469,16 @@
         const reason = parts.slice(2).join(' ') || 'Permanently banned by Admin';
         for (const t of targets) {
           if (CREATOR_ACCOUNTS.includes(t)) continue;
-          const banObj = { type: banType, reason, expiresAt: null, by: me };
-          await persistBanRecordToDB(t, banObj);
-          await broadcastSocialEvent('BAN_USER', { target: t, banType, reason, expiresAt: null, by: me });
+          const res = await callModAction({
+            action: banType,
+            target_username: t,
+            reason,
+            device_fp: banType === 'ipban' ? getClientDeviceFingerprint() : undefined
+          });
+          if (res) {
+            await broadcastSocialEvent('BAN_USER', { target: t, banType, reason, expiresAt: null, by: me });
+          }
         }
-        await appendAuditLog(rawText, targets.join(','), reason);
         showToast(`Applied ${banType} to ${targets.join(', ')}.`, 'success');
         return;
       }
@@ -3538,10 +3490,9 @@
         }
         const targets = resolveCommandTargets(parts[1]);
         for (const t of targets) {
-          await clearBanRecordInDB(t);
-          await broadcastSocialEvent('UNBAN_USER', { target: t });
+          const res = await callModAction({ action: 'unban', target_username: t, reason: 'Unbanned' });
+          if (res) await broadcastSocialEvent('UNBAN_USER', { target: t });
         }
-        await appendAuditLog(rawText, targets.join(','), 'Unbanned');
         showToast(`Unbanned ${targets.join(', ')}.`, 'success');
         return;
       }
@@ -3555,14 +3506,9 @@
         const reason = parts.slice(2).join(' ') || 'Account deleted by Admin';
         for (const t of targets) {
           if (CREATOR_ACCOUNTS.includes(t)) continue;
-          if (supabaseClient) {
-            try {
-              await supabaseClient.from('users').update({ is_deleted: true }).eq('username_lower', t);
-            } catch (e) {}
-          }
-          await broadcastSocialEvent('DELETE_ACCOUNT', { target: t, reason });
+          const res = await callModAction({ action: 'deleteaccount', target_username: t, reason });
+          if (res) await broadcastSocialEvent('DELETE_ACCOUNT', { target: t, reason });
         }
-        await appendAuditLog(rawText, targets.join(','), reason);
         showToast(`Deleted account(s): ${targets.join(', ')}.`, 'success');
         return;
       }
@@ -3576,22 +3522,20 @@
         const amount = parseInt(parts[2], 10) || 0;
         const currency = (parts[3] || 'points').toLowerCase();
         for (const t of targets) {
-          const st = getUserStats(t);
-          if (currency.startsWith('coin')) st.coins = Math.max(0, Number(st.coins || 0) + amount);
-          else if (currency.startsWith('gem')) st.gems = Math.max(0, Number(st.gems || 0) + amount);
-          else {
-            st.points = Math.max(0, Number(st.points || 0) + amount);
-            st._pointsUpdatedAt = Date.now();
+          const res = await callModAction({ action: 'give', target_username: t, amount, currency });
+          if (res && res.balance) {
+            const st = getUserStats(t);
+            st.points = Number(res.balance.points ?? st.points);
+            st.coins = Number(res.balance.coins ?? st.coins);
+            st.gems = Number(res.balance.gems ?? st.gems);
+            await broadcastSocialEvent('CURRENCY_UPDATE', {
+              target: t,
+              points: st.points,
+              coins: st.coins,
+              gems: st.gems
+            });
           }
-          await syncPlayerStatsToDB(t);
-          await broadcastSocialEvent('CURRENCY_UPDATE', {
-            target: t,
-            points: st.points,
-            coins: st.coins,
-            gems: st.gems
-          });
         }
-        await appendAuditLog(rawText, targets.join(','), `${amount} ${currency}`);
         showToast(`Updated ${currency} (${amount >= 0 ? '+' : ''}${amount}) for ${targets.join(', ')}.`, 'success');
         return;
       }
@@ -3617,15 +3561,16 @@
 
         for (const t of targets) {
           if (CREATOR_ACCOUNTS.includes(t)) continue;
-          const st = getUserStats(t);
-          st.rank = canonicalRank;
-          if (canonicalRank === 'VIP' || canonicalRank === 'Admin') st.is_vip = true;
-          if (!socialState.rankUpdatedAt) socialState.rankUpdatedAt = {};
-          socialState.rankUpdatedAt[t] = Date.now();
-          await syncPlayerStatsToDB(t);
-          await broadcastSocialEvent('RANK_UPDATE', { target: t, rank: canonicalRank });
+          const res = await callModAction({ action: 'rank', target_username: t, rank: canonicalRank });
+          if (res) {
+            const st = getUserStats(t);
+            st.rank = canonicalRank;
+            if (canonicalRank === 'VIP' || canonicalRank === 'Admin') st.is_vip = true;
+            if (!socialState.rankUpdatedAt) socialState.rankUpdatedAt = {};
+            socialState.rankUpdatedAt[t] = Date.now();
+            await broadcastSocialEvent('RANK_UPDATE', { target: t, rank: canonicalRank });
+          }
         }
-        await appendAuditLog(rawText, targets.join(','), `Rank -> ${canonicalRank}`);
         showToast(`Set rank of ${targets.join(', ')} to ${canonicalRank}.`, 'success');
       }
     }
@@ -3684,30 +3629,37 @@
       }
       list.innerHTML = items.slice(0, 40).map(it => `
         <div class="p-2.5 rounded-xl bg-darkCard border border-darkBorder flex items-start justify-between gap-2 text-xs">
-          <div>
+          <div class="min-w-0">
             <span class="font-extrabold text-amber-300">@${escapeHTML(it.from || 'user')}</span>
-            <span class="text-[10px] text-slate-500 ml-1.5">${escapeHTML(formatExactTimestamp(it.createdAt))}</span>
-            <p class="text-slate-200 mt-0.5">${escapeHTML(it.text)}</p>
+            <p class="text-slate-200 mt-0.5 break-words">${escapeHTML(it.text || '')}</p>
           </div>
+          <span class="text-[10px] font-mono text-slate-500 shrink-0">${escapeHTML(formatExactTimestamp(it.createdAt))}</span>
         </div>
       `).join('');
     }
 
-    function openLogsViewerModal() {
+    async function openLogsViewerModal() {
       const modal = document.getElementById('logsViewerModal');
       const list = document.getElementById('commandLogsList');
       if (!modal || !list) return;
-      const logs = socialState.logs || [];
-      list.innerHTML = logs.length === 0
-        ? `<div class="text-slate-400 text-center py-6">No command logs recorded yet.</div>`
-        : logs.slice(0, 80).map(l => `
-            <div class="p-2.5 rounded-xl bg-eclipse-950 border border-darkBorder">
-              <div class="text-amber-300 font-bold">@${escapeHTML(l.actor)} [${escapeHTML(l.rank)}] • ${escapeHTML(formatExactTimestamp(l.createdAt))}</div>
-              <div class="text-white mt-0.5">${escapeHTML(l.command)}</div>
-              ${l.details ? `<div class="text-slate-400 text-[11px] mt-0.5">${escapeHTML(l.details)}</div>` : ''}
-            </div>
-          `).join('');
+      const renderRows = (logs) => {
+        list.innerHTML = logs.length === 0
+          ? `<div class="text-slate-400 text-center py-6">No command logs recorded yet.</div>`
+          : logs.slice(0, 80).map(l => `
+              <div class="p-2.5 rounded-xl bg-eclipse-950 border border-darkBorder">
+                <div class="text-amber-300 font-bold">@${escapeHTML(l.actor || l.actor_username)} [${escapeHTML(l.rank || l.actor_rank)}] • ${escapeHTML(formatExactTimestamp(l.createdAt || l.created_at))}</div>
+                <div class="text-white mt-0.5">${escapeHTML(l.command || l.command_text)} ${l.target || l.target_username ? `<span class="text-slate-400">→ @${escapeHTML(l.target || l.target_username)}</span>` : ''}</div>
+                ${l.details ? `<div class="text-slate-400 text-[11px] mt-0.5">${escapeHTML(l.details)}</div>` : ''}
+              </div>
+            `).join('');
+      };
+      renderRows(socialState.logs || []);
       modal.classList.remove('hidden');
+
+      const res = await workerFetch('/api/mod/logs?limit=80', { method: 'GET' });
+      if (res.ok && res.data && Array.isArray(res.data.logs)) {
+        renderRows(res.data.logs);
+      }
     }
     function closeLogsViewerModal() {
       document.getElementById('logsViewerModal')?.classList.add('hidden');
@@ -3928,10 +3880,15 @@
         };
         reader.readAsDataURL(file);
       } else {
-        const url = await compressImageFileToDataUrl(file, 840, 0.8);
-        pendingPostMedia = { type: 'image', url };
-        box.innerHTML = `<img src="${url}" class="max-h-44 rounded-lg object-contain" />`;
-        box.classList.remove('hidden');
+        try {
+          const url = await compressImageFileToDataUrl(file, 840, 0.8);
+          pendingPostMedia = { type: 'image', url };
+          box.innerHTML = `<img src="${url}" class="max-h-44 rounded-lg object-contain" />`;
+          box.classList.remove('hidden');
+        } catch (err) {
+          showToast('Failed to process image.', 'error');
+          e.target.value = '';
+        }
       }
     }
 
@@ -4249,8 +4206,12 @@
         showToast('Your rank cannot send images in DMs.', 'error');
         return;
       }
-      const dataUrl = await compressImageFileToDataUrl(file, 640, 0.75);
-      await dispatchDmPayload(`__img:${dataUrl}`);
+      try {
+        const dataUrl = await compressImageFileToDataUrl(file, 640, 0.75);
+        await dispatchDmPayload(`__img:${dataUrl}`);
+      } catch (err) {
+        showToast('Failed to process image.', 'error');
+      }
     }
 
     async function dispatchDmPayload(text) {
@@ -4567,19 +4528,14 @@
       }
       const me = currentUser.username_lower;
       const todayKey = getTodayVoteDateKey();
-      if (((socialState.dailyModVotes || {})[todayKey] || {})[me]) {
-        showToast('Your ballot for today is already locked in!', 'info');
+      const res = await workerFetch('/api/election/vote', {
+        method: 'POST',
+        body: JSON.stringify({ candidate_username: selectedDailyCandidate })
+      });
+      if (!res.ok) {
+        showToast((res.data && res.data.error) || 'Could not submit vote.', 'error');
         closeDailyModElectionModal();
         return;
-      }
-      if (supabaseClient) {
-        try {
-          await supabaseClient.from('daily_mod_votes').insert([{
-            vote_date: todayKey,
-            voter_username: me,
-            candidate_username: selectedDailyCandidate
-          }]);
-        } catch (e) {}
       }
       await broadcastSocialEvent('DAILY_MOD_VOTE', {
         voteDate: todayKey,
@@ -4587,6 +4543,7 @@
         candidate: selectedDailyCandidate
       });
       closeDailyModElectionModal();
+      await loadDailyModVotesFromDB();
       renderPollsTab();
       showToast(`Locked in vote for @${selectedDailyCandidate}!`, 'success');
     }
@@ -4625,7 +4582,7 @@
       const rateBadge = document.getElementById('shopVipRateBadge');
       const vipBtn = document.getElementById('buyVipShopBtn');
       if (rateBadge) {
-        rateBadge.innerText = vip ? '+100 VIP Bonus Active!' : 'Upgrade to VIP for +100 Pts/Ad';
+        rateBadge.innerText = vip ? 'VIP Active — Customization Only' : 'VIP is customization only';
       }
       if (vipBtn) {
         vipBtn.innerText = vip ? 'VIP Unlocked ✓' : 'Unlock VIP (500 Pts)';
@@ -4650,6 +4607,7 @@
           </button>
         </div>
       `).join('');
+      renderDailyRewardsCard();
     }
 
     async function purchaseVipMembership() {
@@ -4664,15 +4622,15 @@
         showToast('Your rank cannot purchase VIP.', 'error');
         return;
       }
-      if (Number(st.points || 0) < 500) {
-        showToast('You need 500 Points to unlock VIP!', 'error');
+      const res = await workerFetch('/api/shop/vip', { method: 'POST' });
+      if (!res.ok) {
+        showToast((res.data && res.data.error) || 'You need 500 Points to unlock VIP!', 'error');
         return;
       }
-      st.points -= 500;
+      st.points = Number(res.data.points ?? Math.max(0, Number(st.points || 0) - 500));
       st.is_vip = true;
-      if (st.rank === 'Member') st.rank = 'VIP';
+      if (res.data.rank && !CREATOR_ACCOUNTS.includes(me)) st.rank = res.data.rank;
       st._pointsUpdatedAt = Date.now();
-      await syncPlayerStatsToDB(me);
       await broadcastSocialEvent('CURRENCY_UPDATE', { target: me, points: st.points, is_vip: true });
       renderShopTab();
       showToast('VIP Membership unlocked!', 'success');
@@ -4685,15 +4643,18 @@
         showToast('Your rank cannot activate Shop trolls.', 'error');
         return;
       }
-      const st = getUserStats(me);
-      if (Number(st.points || 0) < cost) {
-        showToast(`Not enough Points! Need ${cost} Pts.`, 'error');
+      const target = normalizeUserHandle(document.getElementById('trollTargetUserInput')?.value || '');
+      const res = await workerFetch('/api/shop/troll', {
+        method: 'POST',
+        body: JSON.stringify({ troll_id: trollId })
+      });
+      if (!res.ok) {
+        showToast((res.data && res.data.error) || `Not enough Points! Need ${cost} Pts.`, 'error');
         return;
       }
-      const target = normalizeUserHandle(document.getElementById('trollTargetUserInput')?.value || '');
-      st.points -= cost;
+      const st = getUserStats(me);
+      st.points = Number(res.data.points ?? Math.max(0, Number(st.points || 0) - cost));
       st._pointsUpdatedAt = Date.now();
-      await syncPlayerStatsToDB(me);
       await broadcastSocialEvent('CURRENCY_UPDATE', { target: me, points: st.points });
       await broadcastSocialEvent('TROLL_TRIGGER', { trollId, from: me, target });
       renderShopTab();
@@ -4733,66 +4694,387 @@
       };
       const cls = classMap[trollId];
       if (!cls) return;
-      document.body.classList.add(cls);
+      const targetEl = document.getElementById('mainApp') || document.body;
+      targetEl.classList.add(cls);
+      const durationMs = ['earthquake', 'blur_vision', 'ant_mode'].includes(trollId) ? 10000 : 12000;
       setTimeout(() => {
-        document.body.classList.remove(cls);
-      }, 11000);
+        targetEl.classList.remove(cls);
+      }, durationMs);
     }
 
-    function startLootLabsTask() {
+    async function startLootLabsTask() {
       if (!currentUser) return;
       if (!hasRankPermission(currentUser, 'earn_ad_points', true)) {
         showToast('Your rank cannot earn Sponsor Ad points.', 'error');
         return;
       }
       const me = currentUser.username_lower;
-      const sid = `rs_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      const returnUrl = window.location.href.split('?')[0];
-      window.location.href = `reward.html?u=${encodeURIComponent(me)}&sid=${encodeURIComponent(sid)}&return_url=${encodeURIComponent(returnUrl)}`;
+      const targetBase = resolveSafeAppUrl('reward.html');
+      if (!targetBase) {
+        showToast('Sponsor checkpoint navigation is unavailable in this preview environment.', 'error');
+        return;
+      }
+      // Ask the Worker to issue a real server-timestamped reward session ID
+      const startRes = await workerFetch('/api/rewards/start', { method: 'POST' });
+      if (!startRes.ok || !startRes.data || !startRes.data.sid) {
+        showToast((startRes.data && startRes.data.error) || 'Could not start sponsor session.', 'error');
+        return;
+      }
+      const sid = startRes.data.sid;
+      safeStorageSet(PENDING_AD_REWARD_KEY, JSON.stringify({
+        username: me,
+        sid,
+        startedAt: Date.now(),
+        readyToClaim: false,
+        credited: false,
+        newPts: null
+      }));
+      const returnUrl = isNavigableUrl(window.location.href)
+        ? window.location.href.split('?')[0].split('#')[0]
+        : '';
+      try {
+        const rewardUrl = new URL(targetBase);
+        rewardUrl.searchParams.set('u', me);
+        rewardUrl.searchParams.set('sid', sid);
+        if (returnUrl) rewardUrl.searchParams.set('return_url', returnUrl);
+        const navigated = safeNavigate(rewardUrl.href, 'Unable to open the sponsor checkpoint page here.');
+        if (!navigated) {
+          safeStorageRemove(PENDING_AD_REWARD_KEY);
+        }
+      } catch (e) {
+        safeStorageRemove(PENDING_AD_REWARD_KEY);
+        showToast('Unable to open the sponsor checkpoint page here.', 'error');
+      }
     }
 
     async function handleRewardClaimReturnOnLoad() {
       try {
-        const params = new URLSearchParams(window.location.search);
+        const params = new URLSearchParams(window.location.search || '');
         if (params.get('claim_token') !== '1') return;
         const u = normalizeUserHandle(params.get('u') || '');
         const sid = params.get('sid') || '';
-        window.history.replaceState({}, document.title, window.location.pathname);
+        const creditedParam = params.get('credited') === '1';
+        const rawNewPts = params.get('new_pts');
+        const parsedNewPts = (rawNewPts !== null && rawNewPts !== '' && !isNaN(Number(rawNewPts)))
+          ? Number(rawNewPts)
+          : null;
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          try {
+            window.history.replaceState({}, document.title, window.location.pathname + (window.location.hash || ''));
+          } catch (e) {}
+        }
         if (!u || !sid) return;
 
-        const claimedKey = `eclipse_claimed_sid_${sid}`;
-        if (localStorage.getItem(claimedKey)) return;
-        localStorage.setItem(claimedKey, '1');
-
-        const st = getUserStats(u);
-        const bonus = (isVipUser(u) || hasRankPermission(u, 'vip_ad_bonus', false)) ? 100 : 50;
-        st.points = Number(st.points || 0) + bonus;
-        st._pointsUpdatedAt = Date.now();
-        persistSocialStateLocal();
-        await syncPlayerStatsToDB(u);
-        showToast(`+${bonus} Points claimed from Sponsor Checkpoint!`, 'success');
+        safeStorageSet(PENDING_AD_REWARD_KEY, JSON.stringify({
+          username: u,
+          sid,
+          startedAt: Date.now() - 16000,
+          readyToClaim: true,
+          credited: creditedParam,
+          newPts: parsedNewPts
+        }));
+        if (currentUser && currentUser.username_lower === u) {
+          await checkAndClaimPendingAdReward();
+        }
       } catch (e) {}
     }
 
     // =========================================================================
-    // PROFILE TAB & CUSTOMIZER
+    // LOADING SCREEN, LUNAR HUB, DAILY REWARDS & GUARANTEED 15S AD PAYOUT
     // =========================================================================
+    function setEclipseLoadingProgress(pct, label) {
+      const bar = document.getElementById('eclipseLoadingBar');
+      const txt = document.getElementById('eclipseLoadingStatusText');
+      if (bar) bar.style.width = `${Math.max(10, Math.min(100, pct))}%`;
+      if (txt && label) txt.innerText = label;
+    }
+
+    function hideEclipseLoadingScreen() {
+      if (eclipseLoadingHidden) return;
+      eclipseLoadingHidden = true;
+      const el = document.getElementById('eclipseLoadingScreen');
+      if (!el) return;
+      el.style.opacity = '0';
+      el.style.pointerEvents = 'none';
+      setTimeout(() => { el.classList.add('hidden'); }, 320);
+    }
+
+    function openLunarHubModal() {
+      const modal = document.getElementById('lunarBuiltInModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      if (!lunarFrameLoadedUrl) {
+        navigateLunarFrame(LUNAR_PORTAL_URL);
+      }
+    }
+
+    function navigateLunarFrame(url) {
+      if (!isNavigableUrl(url)) {
+        showToast('Invalid URL.', 'error');
+        return;
+      }
+      const frame = document.getElementById('lunarPortalIframe');
+      const label = document.getElementById('lunarCurrentUrlLabel');
+      const extLink = document.getElementById('lunarExternalLink');
+      lunarFrameLoadedUrl = url;
+      try { if (frame) frame.src = url; } catch (e) {}
+      if (label) label.innerText = url;
+      if (extLink) extLink.href = url;
+    }
+
+    function reloadLunarFrame() {
+      const frame = document.getElementById('lunarPortalIframe');
+      if (frame && isNavigableUrl(lunarFrameLoadedUrl)) {
+        try { frame.src = lunarFrameLoadedUrl; } catch (e) {}
+      }
+    }
+
+    function minimizeLunarHubModal() {
+      document.getElementById('lunarBuiltInModal')?.classList.add('hidden');
+    }
+
+    function closeLunarHubModal() {
+      const modal = document.getElementById('lunarBuiltInModal');
+      const frame = document.getElementById('lunarPortalIframe');
+      if (modal) modal.classList.add('hidden');
+      if (frame) frame.src = 'about:blank';
+      lunarFrameLoadedUrl = '';
+    }
+
+    function getYesterdayDateKey() {
+      return new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    }
+
+    function getUserDailyRewardInfo(username) {
+      const u = normalizeUserHandle(username);
+      if (!socialState.dailyRewards || typeof socialState.dailyRewards !== 'object') {
+        socialState.dailyRewards = {};
+      }
+      const rec = socialState.dailyRewards[u] || { streakDay: 0, lastClaimDate: '' };
+      const todayKey = getTodayVoteDateKey();
+      const yesterdayKey = getYesterdayDateKey();
+      const claimedToday = rec.lastClaimDate === todayKey;
+      let nextDay = 1;
+      if (claimedToday) {
+        nextDay = rec.streakDay >= 7 ? 1 : (rec.streakDay + 1);
+      } else if (rec.lastClaimDate === yesterdayKey) {
+        nextDay = rec.streakDay >= 7 ? 1 : (rec.streakDay + 1);
+      } else {
+        nextDay = 1;
+      }
+      const currentStreak = claimedToday
+        ? Math.max(1, Number(rec.streakDay || 1))
+        : (rec.lastClaimDate === yesterdayKey ? Number(rec.streakDay || 0) : 0);
+      return {
+        streakDay: currentStreak,
+        lastClaimDate: rec.lastClaimDate || '',
+        claimedToday,
+        nextDay,
+        nextReward: DAILY_REWARD_TIERS[nextDay - 1] || 10
+      };
+    }
+
+    async function loadDailyRewardFromDB(username) {
+      const u = normalizeUserHandle(username);
+      if (!u || !getEclipseToken()) return;
+      const res = await workerFetch('/api/daily/status', { method: 'GET' }, 5000);
+      if (res.ok && res.data) {
+        if (!socialState.dailyRewards) socialState.dailyRewards = {};
+        socialState.dailyRewards[u] = {
+          streakDay: Number(res.data.streak_day || 0),
+          lastClaimDate: res.data.last_claim_date || ''
+        };
+        persistSocialStateLocal();
+      }
+      updateDailyRewardNavDot();
+      if (activeMainTab === 'shop') renderDailyRewardsCard();
+    }
+
+    function updateDailyRewardNavDot() {
+      const dot = document.getElementById('navDailyRewardDot');
+      if (!dot || !currentUser) return;
+      const info = getUserDailyRewardInfo(currentUser.username_lower);
+      dot.classList.toggle('hidden', info.claimedToday);
+    }
+
+    function renderDailyRewardsCard() {
+      if (!currentUser) return;
+      const grid = document.getElementById('dailyRewardsGrid');
+      const badge = document.getElementById('dailyRewardStreakBadge');
+      const btn = document.getElementById('claimDailyRewardBtn');
+      const info = getUserDailyRewardInfo(currentUser.username_lower);
+
+      if (badge) {
+        badge.innerText = info.claimedToday
+          ? `Day ${info.streakDay}/7 claimed today`
+          : `Day ${info.nextDay}/7 ready`;
+      }
+      if (btn) {
+        if (info.claimedToday) {
+          btn.disabled = true;
+          btn.className = 'px-4 py-2 rounded-xl bg-slate-800 text-slate-400 font-extrabold text-xs shrink-0 cursor-not-allowed';
+          btn.innerText = 'Claimed Today ✓';
+        } else {
+          btn.disabled = false;
+          btn.className = 'px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs shrink-0 shadow-lg cursor-pointer';
+          btn.innerText = `Claim Day ${info.nextDay} (+${info.nextReward} Pts)`;
+        }
+      }
+      if (grid) {
+        grid.innerHTML = DAILY_REWARD_TIERS.map((pts, idx) => {
+          const dayNum = idx + 1;
+          const isClaimed = info.claimedToday ? dayNum <= info.streakDay : dayNum < info.nextDay;
+          const isToday = !info.claimedToday && dayNum === info.nextDay;
+          const cls = isClaimed
+            ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
+            : (isToday
+              ? 'bg-amber-500/20 border-amber-400 text-amber-200 shadow-md shadow-amber-500/20'
+              : 'bg-eclipse-950 border-darkBorder text-slate-400');
+          return `
+            <div class="rounded-2xl border p-2 text-center space-y-0.5 ${cls}">
+              <div class="text-[9px] font-mono uppercase">Day ${dayNum}</div>
+              <div class="text-xs sm:text-sm font-extrabold">${pts}</div>
+              <div class="text-[9px]">${isClaimed ? '✓' : (isToday ? 'Claim!' : 'Pts')}</div>
+            </div>`;
+        }).join('');
+      }
+      updateDailyRewardNavDot();
+    }
+
+    async function claimDailyReward() {
+      if (!currentUser) return;
+      const me = currentUser.username_lower;
+      const btn = document.getElementById('claimDailyRewardBtn');
+      if (btn) btn.disabled = true;
+
+      const res = await workerFetch('/api/daily/claim', { method: 'POST' });
+      if (!res.ok) {
+        showToast((res.data && res.data.error) || 'Could not claim Daily Reward.', 'info');
+        renderDailyRewardsCard();
+        return;
+      }
+
+      const st = getUserStats(me);
+      if (!socialState.dailyRewards) socialState.dailyRewards = {};
+      socialState.dailyRewards[me] = {
+        streakDay: Number(res.data.streak_day || 1),
+        lastClaimDate: res.data.last_claim_date || getTodayVoteDateKey()
+      };
+      st.points = Number(res.data.points ?? (Number(st.points || 0) + Number(res.data.reward_points || 10)));
+      st._pointsUpdatedAt = Date.now();
+      persistSocialStateLocal();
+
+      await broadcastSocialEvent('CURRENCY_UPDATE', { target: me, points: st.points });
+      updatePointsHeaderBadge();
+      renderDailyRewardsCard();
+      showToast(`Day ${res.data.streak_day} Daily Reward claimed: +${res.data.reward_points} Points!`, 'success');
+    }
+
+    async function checkAndClaimPendingAdReward() {
+      if (adRewardClaimInFlight || !currentUser || !getEclipseToken()) return;
+      let pending = null;
+      try {
+        pending = JSON.parse(safeStorageGet(PENDING_AD_REWARD_KEY) || 'null');
+      } catch (e) {
+        pending = null;
+      }
+      if (!pending || !pending.sid || !pending.username) return;
+      const u = normalizeUserHandle(pending.username);
+      if (u !== currentUser.username_lower) return;
+
+      const elapsedMs = Date.now() - Number(pending.startedAt || 0);
+      if (!pending.readyToClaim && elapsedMs < 15000) return;
+
+      const claimedKey = `eclipse_claimed_sid_${pending.sid}`;
+      if (safeStorageGet(claimedKey)) {
+        safeStorageRemove(PENDING_AD_REWARD_KEY);
+        return;
+      }
+
+      adRewardClaimInFlight = true;
+      try {
+        const st = getUserStats(u);
+
+        // If reward.html already called /api/rewards/claim, just sync the updated balance
+        if (pending.credited) {
+          if (typeof pending.newPts === 'number' && !isNaN(pending.newPts)) {
+            st.points = pending.newPts;
+          } else {
+            await loadPlayerStatsFromDB();
+          }
+          st._pointsUpdatedAt = Date.now();
+          safeStorageSet(claimedKey, '1');
+          safeStorageRemove(PENDING_AD_REWARD_KEY);
+          persistSocialStateLocal();
+          await broadcastSocialEvent('CURRENCY_UPDATE', { target: u, points: st.points });
+          updatePointsHeaderBadge();
+          if (activeMainTab === 'shop') renderShopTab();
+          showToast(`+${AD_REWARD_AMOUNT} Points claimed from Sponsor Checkpoint!`, 'success');
+          return;
+        }
+
+        const claimRes = await workerFetch('/api/rewards/claim', {
+          method: 'POST',
+          body: JSON.stringify({
+            sid: pending.sid,
+            seconds_watched: Math.max(15, Math.floor(elapsedMs / 1000))
+          })
+        });
+
+        if (claimRes.ok || claimRes.status === 409) {
+          if (claimRes.data && typeof claimRes.data.points === 'number') {
+            st.points = claimRes.data.points;
+          } else {
+            await loadPlayerStatsFromDB();
+          }
+          st._pointsUpdatedAt = Date.now();
+          safeStorageSet(claimedKey, '1');
+          safeStorageRemove(PENDING_AD_REWARD_KEY);
+          persistSocialStateLocal();
+          await broadcastSocialEvent('CURRENCY_UPDATE', { target: u, points: st.points });
+          updatePointsHeaderBadge();
+          if (activeMainTab === 'shop') renderShopTab();
+          if (claimRes.ok) {
+            showToast(`+${AD_REWARD_AMOUNT} Points claimed from Sponsor Checkpoint!`, 'success');
+          }
+        }
+      } catch (e) {
+      } finally {
+        adRewardClaimInFlight = false;
+      }
+    }
+
+    window.addEventListener('focus', () => {
+      if (currentUser) checkAndClaimPendingAdReward();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && currentUser) checkAndClaimPendingAdReward();
+    });
+
     function openUserProfile(username) {
-      currentProfileUsername = normalizeUserHandle(username) || (currentUser ? currentUser.username_lower : '');
-      currentProfileSubTab = 'posts';
+      const target = normalizeUserHandle(username) || (currentUser ? currentUser.username_lower : '');
+      if (!target) return;
+      currentProfileUsername = target;
+      setProfileSubTab('posts', false);
       switchMainTab('profile');
     }
 
-    function setProfileSubTab(tab) {
-      currentProfileSubTab = tab;
-      ['posts', 'favorites', 'liked'].forEach(t => {
-        const btn = document.getElementById(`profSubTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+    function setProfileSubTab(subTab, shouldRender = true) {
+      currentProfileSubTab = ['posts', 'favorites', 'liked'].includes(subTab) ? subTab : 'posts';
+      const tabMap = {
+        posts: 'profSubTabPosts',
+        favorites: 'profSubTabFavorites',
+        liked: 'profSubTabLiked'
+      };
+      Object.entries(tabMap).forEach(([key, id]) => {
+        const btn = document.getElementById(id);
         if (!btn) return;
-        btn.className = t === tab
+        const active = key === currentProfileSubTab;
+        btn.className = active
           ? 'pb-2.5 text-xs font-extrabold text-white border-b-2 border-white flex items-center gap-1.5'
           : 'pb-2.5 text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1.5';
       });
-      renderProfileTab();
+      if (shouldRender) renderProfileTab();
     }
 
     async function toggleFollowUser(targetUsername) {
@@ -4902,8 +5184,13 @@
     async function handleAvatarFileUpload(e) {
       const file = e.target && e.target.files && e.target.files[0];
       if (!file) return;
-      pendingAvatarDataUrl = await compressImageFileToDataUrl(file, 256, 0.82);
-      updateProfileCustomizerPreviews();
+      try {
+        pendingAvatarDataUrl = await compressImageFileToDataUrl(file, 256, 0.82);
+        updateProfileCustomizerPreviews();
+      } catch (err) {
+        showToast('Failed to process avatar image.', 'error');
+        e.target.value = '';
+      }
     }
     function updateProfileCustomizerPreviews() {
       if (!currentUser) return;
@@ -4931,21 +5218,48 @@
       const bubble = document.getElementById('editChatBubbleSelect')?.value || 'default';
       const bubbleBox = document.getElementById('bubblePreviewMessageBox');
       const bubbleText = document.getElementById('bubblePreviewMessageText');
+      const bubbleStatusPill = document.getElementById('bubblePreviewStatusPill');
+      const vipBubbleLockNote = document.getElementById('vipBubbleLockNote');
+      const bubbleAvatar = document.getElementById('bubblePreviewAvatar');
+      const bubbleHeader = document.getElementById('bubblePreviewHeader');
+      const canUseBubble = isVipUser(me) || hasRankPermission(me, 'vip_chat_bubbles', false);
+      if (bubbleStatusPill) {
+        bubbleStatusPill.innerText = canUseBubble ? 'VIP Unlocked' : 'VIP Only';
+        bubbleStatusPill.className = canUseBubble
+          ? 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-extrabold'
+          : 'px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[9px] font-extrabold';
+      }
+      if (vipBubbleLockNote) {
+        vipBubbleLockNote.innerText = canUseBubble
+          ? 'Your VIP status lets you equip any custom chat bubble!'
+          : 'Preview any bubble on the right! Unlock VIP in the Shop (500 Pts) to equip custom bubbles in chat.';
+      }
+      const ring = document.getElementById('editPfpRingSelect')?.value || 'none';
+      if (bubbleAvatar) {
+        const avatarSrc = pendingAvatarDataUrl || getProfileCustomization(me).avatarUrl;
+        bubbleAvatar.innerHTML = avatarSrc
+          ? `<img src="${escapeHTML(avatarSrc)}" class="w-8 h-8 rounded-full object-cover ${getPfpRingClass(ring)}" />`
+          : `<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white font-extrabold flex items-center justify-center text-xs ${getPfpRingClass(ring)}">${escapeHTML((me[0] || '?').toUpperCase())}</div>`;
+      }
+      if (bubbleHeader) {
+        const previewName = escapeHTML(document.getElementById('editDisplayNameInput')?.value.trim() || me);
+        bubbleHeader.innerHTML = `<span class="font-extrabold ${nameAnim !== 'none' ? 'name-anim-' + nameAnim : ''}" style="font-family:${getFontFamilyCss(nameFont)};color:${escapeHTML(nameColor)};">${previewName}</span> ${getVerifiedBadgeHtml(me)} ${getRankBadgeHtml(me)}`;
+      }
       if (bubbleBox) {
         bubbleBox.className = `px-3.5 py-2 rounded-2xl rounded-bl-sm bg-darkCard border border-darkBorder text-xs break-words max-w-full text-white ${bubble !== 'default' ? 'chat-bubble-' + bubble : ''}`;
       }
       if (bubbleText) {
         bubbleText.style.fontFamily = getFontFamilyCss(chatFont);
         bubbleText.style.color = chatColor;
+        bubbleText.className = chatAnim !== 'none' ? `name-anim-${chatAnim}` : '';
       }
 
-      const ring = document.getElementById('editPfpRingSelect')?.value || 'none';
       const ringPrev = document.getElementById('pfpRingLivePreviewContainer');
       if (ringPrev) {
         const avatarSrc = pendingAvatarDataUrl || getProfileCustomization(me).avatarUrl;
         ringPrev.innerHTML = avatarSrc
           ? `<img src="${escapeHTML(avatarSrc)}" class="w-14 h-14 rounded-full object-cover ${getPfpRingClass(ring)}" />`
-          : `<div class="w-14 h-14 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white font-extrabold flex items-center justify-center text-lg ${getPfpRingClass(ring)}">${escapeHTML(me[0].toUpperCase())}</div>`;
+          : `<div class="w-14 h-14 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white font-extrabold flex items-center justify-center text-lg ${getPfpRingClass(ring)}">${escapeHTML((me[0] || '?').toUpperCase())}</div>`;
       }
     }
 
@@ -4971,16 +5285,25 @@
 
       socialState.profiles[me] = prof;
       persistSocialStateLocal();
-      await syncPlayerStatsToDB(me);
-      if (supabaseClient) {
-        try {
-          await supabaseClient.from('users').update({
-            display_name: prof.displayName,
-            bio: prof.bio,
-            avatar_url: prof.avatarUrl || null
-          }).eq('username_lower', me);
-        } catch (err) {}
+
+      const res = await workerFetch('/api/eclipse/profile', {
+        method: 'PUT',
+        body: JSON.stringify({
+          display_name: prof.displayName,
+          bio: prof.bio,
+          avatar_url: prof.avatarUrl || null,
+          text_color: prof.chatColor,
+          chat_font: prof.chatFont,
+          chat_anim: prof.chatAnim,
+          chat_bubble: prof.chatBubble,
+          pfp_ring: prof.pfpRing
+        })
+      });
+      if (!res.ok) {
+        showToast((res.data && res.data.error) || 'Failed to save profile to server.', 'error');
+        return;
       }
+
       await broadcastSocialEvent('PROFILE_UPDATE', { username_lower: me, profile: prof });
       closeEditProfileModal();
       renderProfileTab();
@@ -5021,30 +5344,9 @@
         }
       } catch (e) {}
 
-      if (supabaseClient && !isRealtimeSubscribed) {
-        try {
-          globalRealtimeChannel = supabaseClient
-            .channel('eclipse-global-messages-live')
-            .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'global_messages' }, () => {
-              loadGlobalMessagesFromDB(true);
-            })
-            .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'global_messages' }, (payload) => {
-              if (payload && payload.old && payload.old.id) {
-                const delId = String(payload.old.id);
-                deletedGlobalMsgIds.add(delId);
-                globalMessagesCache = globalMessagesCache.filter(m => String(m.id) !== delId);
-                persistGlobalMessagesLocal();
-                if (activeMainTab === 'global') renderGlobalMessages(false);
-              }
-            })
-            .subscribe((status) => {
-              if (status === 'SUBSCRIBED') isRealtimeSubscribed = true;
-            });
-        } catch (e) {}
-      }
-
+      // Fast delta polling against Worker API (only pulls rows with id > highestSeenRowId)
       realtimeSyncTimer = setInterval(async () => {
-        if (!currentUser) return;
+        if (!currentUser || !getEclipseToken()) return;
         const me = currentUser.username_lower;
         if (enforceInstantLogoutIfBanned(me)) return;
 
@@ -5054,12 +5356,8 @@
           lastFullReconcileAt = now;
           getUserStats(me).last_seen = now;
           updateOnlineCountersUI();
+          workerFetch('/api/eclipse/heartbeat', { method: 'POST' }, 4000);
           loadPlayerStatsFromDB();
-          if (supabaseClient) {
-            try {
-              supabaseClient.from('users').update({ last_seen: new Date().toISOString() }).eq('username_lower', me);
-            } catch (e) {}
-          }
         }
         await loadGlobalMessagesFromDB(!doFull);
       }, 2500);
@@ -5069,20 +5367,30 @@
     // BOOTSTRAP APPLICATION
     // =========================================================================
     (async function initEclipseApp() {
+      setTimeout(hideEclipseLoadingScreen, 4500);
       try {
+        setEclipseLoadingProgress(25, 'Loading local data...');
         await hydrateFromIndexedDB();
+        setEclipseLoadingProgress(45, 'Checking reward checkpoint...');
         await handleRewardClaimReturnOnLoad();
         let savedSession = loadPersistentSession();
         if (!savedSession) {
           savedSession = await idbGetItem(SESSION_STORAGE_KEY);
         }
-        if (savedSession && savedSession.username_lower) {
+        // Require a Worker wristband token (old Supabase sessions sign in once to migrate)
+        if (savedSession && savedSession.username_lower && getEclipseToken()) {
           openApp(savedSession);
         } else {
+          if (savedSession && !getEclipseToken()) {
+            clearPersistentSession();
+          }
           document.getElementById('authScreen')?.classList.remove('hidden');
+          setEclipseLoadingProgress(100, 'Ready!');
+          hideEclipseLoadingScreen();
         }
       } catch (e) {
         document.getElementById('authScreen')?.classList.remove('hidden');
+        hideEclipseLoadingScreen();
       }
     })();
   </script>

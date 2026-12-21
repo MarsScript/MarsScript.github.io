@@ -72,7 +72,7 @@
           <div class="space-y-1.5">
             <h1 class="text-xl sm:text-2xl font-extrabold text-white">Earning Points for <span id="rewardUsernameLabel" class="text-amber-400">@user</span></h1>
             <p class="text-xs text-slate-300 leading-relaxed">
-              Stay on this page for <strong>15 seconds</strong> to unlock <strong>+50 Points</strong> (or <strong>+100 Points</strong> for VIP). Leaving early cancels your reward.
+              Stay on this page for <strong>15 seconds</strong> to unlock <strong>+10 Points</strong> (VIP is customization only). Points are credited automatically as soon as 15s is up!
             </p>
           </div>
 
@@ -134,6 +134,27 @@
   </footer>
 
   <script>
+    // Register global error & rejection guards before loading third-party ad scripts
+    window.addEventListener('error', function (event) {
+      const msg = (event && event.message) ? String(event.message) : '';
+      const errMsg = (event && event.error && event.error.message) ? String(event.error.message) : '';
+      if (msg.includes("Unexpected token '<'") || errMsg.includes("Unexpected token '<'")) {
+        event.preventDefault();
+        return true;
+      }
+    }, true);
+
+    window.addEventListener('unhandledrejection', function (event) {
+      const reason = event && event.reason;
+      const reasonMsg = reason && reason.message ? String(reason.message) : String(reason || '');
+      if (
+        reasonMsg.includes("Unexpected token '<'") ||
+        reasonMsg.includes("Failed to set the 'href' property on 'Location'")
+      ) {
+        event.preventDefault();
+      }
+    });
+
     function mountIsolatedBannerSlot(containerId, key, width, height) {
       const container = document.getElementById(containerId);
       if (!container) return;
@@ -153,6 +174,14 @@
           doc.open();
           doc.write(`<!DOCTYPE html><html><body style="margin:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;overflow:hidden;">
             <script type="text/javascript">
+              window.addEventListener('error', function(e) { e.preventDefault(); return true; }, true);
+              window.addEventListener('unhandledrejection', function(e) {
+                var r = e && e.reason;
+                var msg = r && r.message ? String(r.message) : String(r || '');
+                if (msg.indexOf("Unexpected token '<'") !== -1 || msg.indexOf("Failed to set the 'href' property on 'Location'") !== -1) {
+                  e.preventDefault();
+                }
+              });
               window.atOptions = ${JSON.stringify({ key: key, format: 'iframe', height: height, width: width, params: {} })};
             <\/script>
             <script type="text/javascript" data-cfasync="false" src="https://bicea.org/22/${encodeURIComponent(key)}"><\/script>
@@ -166,12 +195,53 @@
       const container = document.getElementById('slot-native-bottom');
       if (!container) return;
       try {
-        const s = document.createElement('script');
-        s.async = true;
-        s.setAttribute('data-cfasync', 'false');
-        s.src = 'https://bicea.org/21/f25adc16a905bc732704c5cad5b517a0';
-        s.onerror = () => s.remove();
-        container.appendChild(s);
+        // Isolate the native ad script inside an iframe so third-party redirects or
+        // empty Location.href writes cannot disrupt the main checkpoint page.
+        const frame = document.createElement('iframe');
+        frame.style.border = 'none';
+        frame.style.width = '100%';
+        frame.style.minHeight = '120px';
+        frame.style.overflow = 'hidden';
+        frame.scrolling = 'no';
+        frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+        container.innerHTML = '';
+        container.appendChild(frame);
+
+        const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+        if (doc) {
+          doc.open();
+          doc.write(`<!DOCTYPE html><html><body style="margin:0;padding:0;background:transparent;overflow:hidden;">
+            <script type="text/javascript">
+              window.addEventListener('error', function(e) { e.preventDefault(); return true; }, true);
+              window.addEventListener('unhandledrejection', function(e) {
+                var r = e && e.reason;
+                var msg = r && r.message ? String(r.message) : String(r || '');
+                if (msg.indexOf("Unexpected token '<'") !== -1 || msg.indexOf("Failed to set the 'href' property on 'Location'") !== -1) {
+                  e.preventDefault();
+                }
+              });
+            <\/script>
+            <div id="container-f25adc16a905bc732704c5cad5b517a0"></div>
+            <script async="async" data-cfasync="false" src="https://bicea.org/21/f25adc16a905bc732704c5cad5b517a0"><\/script>
+          </body></html>`);
+          doc.close();
+
+          const syncHeight = () => {
+            try {
+              const h = doc.body ? doc.body.scrollHeight : 0;
+              if (h > 40) frame.style.height = h + 'px';
+            } catch (e) {}
+          };
+          try {
+            if (typeof ResizeObserver !== 'undefined' && doc.body) {
+              const ro = new ResizeObserver(syncHeight);
+              ro.observe(doc.body);
+            }
+          } catch (e) {}
+          const heightTimer = setInterval(syncHeight, 800);
+          setTimeout(() => clearInterval(heightTimer), 20000);
+          setTimeout(syncHeight, 300);
+        }
       } catch (e) {}
     }
 
@@ -190,27 +260,39 @@
     mountIsolatedBannerSlot('slot-bottom-anchor-2', 'cb48227309f92f58ceede0f6eebee601', 320, 50);
     mountNativeSlot();
 
-    window.addEventListener('error', function (event) {
-      const msg = (event && event.message) ? String(event.message) : '';
-      const errMsg = (event && event.error && event.error.message) ? String(event.error.message) : '';
-      if (msg.includes("Unexpected token '<'") || errMsg.includes("Unexpected token '<'")) {
-        event.preventDefault();
-        return true;
-      }
-    }, true);
-
-    window.addEventListener('unhandledrejection', function (event) {
-      const reason = event && event.reason;
-      const reasonMsg = reason && reason.message ? String(reason.message) : String(reason || '');
-      if (reasonMsg.includes("Unexpected token '<'")) {
-        event.preventDefault();
-      }
-    });
-
-    const SUPABASE_URL = 'https://ktifvnsfbcnccbreleeb.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_DMfLelT7_ChPEfdAXOSAZA_coLoyCj0';
-    const SOCIAL_EVENT_PREFIX = '__eclipse_social_event_v1:';
+    // Replace YOUR-WORKER-URL with your deployed *.workers.dev URL (must match index.html)
+    const WORKER_API_URL = 'https://YOUR-WORKER-URL.workers.dev';
+    const ECLIPSE_TOKEN_KEY = 'eclipse_token';
     const ECLIPSE_REWARD_SALT = 'ECLIPSE_V175_REWARD_VERIFY_9941';
+
+    function isWorkerConfigured() {
+      return Boolean(WORKER_API_URL) && !WORKER_API_URL.includes('YOUR-WORKER-URL');
+    }
+
+    function getEclipseToken() {
+      try { return localStorage.getItem(ECLIPSE_TOKEN_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    async function rewardWorkerFetch(path, options = {}) {
+      if (!isWorkerConfigured()) {
+        return { ok: false, status: 0, data: { error: 'Set WORKER_API_URL in reward.html.' } };
+      }
+      const token = getEclipseToken();
+      if (!token) {
+        return { ok: false, status: 401, data: { error: 'Sign in to Eclipse first.' } };
+      }
+      const headers = Object.assign({
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      }, options.headers || {});
+      try {
+        const res = await fetch(`${WORKER_API_URL}${path}`, Object.assign({}, options, { headers, cache: 'no-store' }));
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok, status: res.status, data };
+      } catch (e) {
+        return { ok: false, status: 0, data: { error: 'Network error reaching Worker API.' } };
+      }
+    }
 
     function computeRewardSignature(usernameLower, timestampSec, sessionId = '') {
       const raw = `${ECLIPSE_REWARD_SALT}|${usernameLower}|${timestampSec}|${sessionId || ''}`;
@@ -226,145 +308,240 @@
     const targetUser = (params.get('u') || 'guest').toLowerCase().trim();
     const incomingSid = params.get('sid') || '';
     const dauthParam = params.get('dauth') || '';
-    const sessionId = incomingSid || `rs_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-    const returnUrl = params.get('return_url') || 'index.html';
-
-    document.getElementById('rewardUsernameLabel').innerText = `@${targetUser}`;
-
+    const AD_REWARD_POINTS = 10;
     const TOTAL_SECONDS = 15;
+    let startedAtMs = Date.now();
     let elapsed = 0;
     let completed = false;
     let dbCompletionSaved = false;
+    let directCreditOk = false;
+    let creditedNewPts = null;
+    let isRedirecting = false;
+    let sessionId = incomingSid || '';
 
-    function getRestHeaders(preferHeader = 'return=minimal') {
-      const headers = {
-        'apikey': SUPABASE_ANON_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': preferHeader
+    // Verify a URL uses a navigable scheme (prevents empty/relative errors in about:srcdoc)
+    function isNavigableUrl(urlStr) {
+      if (!urlStr || typeof urlStr !== 'string') return false;
+      try {
+        const parsed = new URL(urlStr);
+        return Boolean(parsed.href) && (
+          parsed.protocol === 'http:' ||
+          parsed.protocol === 'https:' ||
+          parsed.protocol === 'file:'
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // Resolve and validate return_url safely against the page or referrer origin
+    function resolveSafeReturnUrl(rawCandidate) {
+      const currentHref = (window.location && typeof window.location.href === 'string') ? window.location.href : '';
+      const referrerHref = (document && typeof document.referrer === 'string') ? document.referrer : '';
+      const baseHref = isNavigableUrl(currentHref)
+        ? currentHref
+        : (isNavigableUrl(referrerHref) ? referrerHref : '');
+
+      const tryBuild = (input) => {
+        const cleaned = String(input || '').trim();
+        if (!cleaned || cleaned.startsWith('//') || /^\s*(javascript|data|vbscript|about|blob):/i.test(cleaned)) {
+          return null;
+        }
+        if (/^(https?|file):\/\//i.test(cleaned)) {
+          return isNavigableUrl(cleaned) ? new URL(cleaned) : null;
+        }
+        if (baseHref && /^(\/|\.{0,2}\/|index\.html|[a-z0-9_.-]+\.html)/i.test(cleaned)) {
+          try {
+            const resolved = new URL(cleaned, baseHref);
+            return isNavigableUrl(resolved.href) ? resolved : null;
+          } catch (e) {
+            return null;
+          }
+        }
+        return null;
       };
-      if (!SUPABASE_ANON_KEY.startsWith('sb_publishable_')) {
-        headers['Authorization'] = `Bearer ${SUPABASE_ANON_KEY}`;
-      }
-      return headers;
+
+      return tryBuild(rawCandidate) || tryBuild('index.html') || null;
     }
 
-    async function upsertRewardSessionSql(status, secondsWatched = 0) {
-      if (!targetUser || targetUser === 'guest') return false;
+    function buildReturnUrlWithParams(extraParams) {
+      if (!resolvedReturnUrl) return '';
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/reward_sessions?on_conflict=sid`, {
-          method: 'POST',
-          headers: getRestHeaders('resolution=merge-duplicates,return=minimal'),
-          body: JSON.stringify([{
-            sid: sessionId,
-            username_lower: targetUser,
-            status,
-            seconds_watched: secondsWatched,
-            completed_at: status === 'completed' ? new Date().toISOString() : null
-          }])
+        const dest = new URL(resolvedReturnUrl.href);
+        Object.entries(extraParams || {}).forEach(([k, v]) => {
+          if (v !== undefined && v !== null) {
+            dest.searchParams.set(k, String(v));
+          }
         });
-        return res.ok;
+        return isNavigableUrl(dest.href) ? dest.href : '';
       } catch (e) {
+        return '';
+      }
+    }
+
+    function safeNavigate(urlStr, fallbackMessage = '') {
+      const cleaned = String(urlStr || '').trim();
+      const statusEl = document.getElementById('timerStatusText');
+      const lblEl = document.getElementById('claimBtnLabel');
+      if (!isNavigableUrl(cleaned)) {
+        if (statusEl) statusEl.innerText = fallbackMessage || 'Return URL is unavailable in this preview.';
+        if (lblEl) lblEl.innerText = 'Safe to close this preview';
+        return false;
+      }
+      try {
+        window.location.href = cleaned;
+        return true;
+      } catch (e) {
+        if (statusEl) statusEl.innerText = fallbackMessage || 'Navigation blocked in this preview environment.';
+        if (lblEl) lblEl.innerText = 'Safe to return manually';
         return false;
       }
     }
 
-    async function logRewardDbEvent(eventType, extra = {}) {
-      if (!targetUser || targetUser === 'guest') return false;
-      const payload = Object.assign({
-        type: eventType,
-        id: `evt_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        username_lower: targetUser,
-        sid: sessionId,
-        created_at: new Date().toISOString()
-      }, extra);
-      const row = [{
-        sender_username: targetUser,
-        sender_role: 'Member',
-        content: SOCIAL_EVENT_PREFIX + JSON.stringify(payload)
-      }];
+    const rawReturnUrl = params.get('return_url') || '';
+    const resolvedReturnUrl = resolveSafeReturnUrl(rawReturnUrl);
 
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/global_messages`, {
-          method: 'POST',
-          headers: getRestHeaders('return=minimal'),
-          body: JSON.stringify(row)
-        });
-        return res.ok;
-      } catch (e) {
-        return false;
+    const rewardLabelEl = document.getElementById('rewardUsernameLabel');
+    if (rewardLabelEl) rewardLabelEl.innerText = '@' + targetUser;
+
+    // Ensure a valid server-side reward session exists before claiming
+    async function ensureRewardSessionStarted() {
+      if (sessionId) return true;
+      const res = await rewardWorkerFetch('/api/rewards/start', { method: 'POST' });
+      if (res.ok && res.data && res.data.sid) {
+        sessionId = res.data.sid;
+        startedAtMs = Date.now();
+        return true;
       }
+      const statusEl = document.getElementById('timerStatusText');
+      if (statusEl && res.data && res.data.error) statusEl.innerText = res.data.error;
+      return false;
     }
 
-    upsertRewardSessionSql('started', 0);
-    if (!incomingSid) {
-      logRewardDbEvent('REWARD_SESSION_START');
+    async function claimTenPointsViaWorker() {
+      if (!sessionId || targetUser === 'guest') {
+        return { ok: false, newPts: null };
+      }
+      const res = await rewardWorkerFetch('/api/rewards/claim', {
+        method: 'POST',
+        body: JSON.stringify({
+          sid: sessionId,
+          seconds_watched: Math.max(TOTAL_SECONDS, Math.floor(elapsed))
+        })
+      });
+      if (res.ok || res.status === 409) {
+        const pts = (res.data && typeof res.data.points === 'number') ? res.data.points : null;
+        return { ok: true, newPts: pts };
+      }
+      return { ok: false, newPts: null };
     }
 
-    const countdownInterval = setInterval(async () => {
-      if (document.hidden) {
-        document.getElementById('timerStatusText').innerText = 'Paused — keep this tab open!';
-        return;
-      }
+    ensureRewardSessionStarted();
 
-      elapsed += 1;
-      const remaining = Math.max(0, TOTAL_SECONDS - elapsed);
-      const pct = Math.min(100, Math.round((elapsed / TOTAL_SECONDS) * 100));
+    async function finishRewardCheckpoint() {
+      if (completed) return;
+      completed = true;
+      clearInterval(countdownInterval);
+
+      document.getElementById('countdownSecondsText').innerText = '0s';
+      document.getElementById('rewardProgressBar').style.width = '100%';
+      document.getElementById('timerStatusText').innerText = '15s complete! Crediting +10 Points...';
+
+      const creditResult = await claimTenPointsViaWorker();
+      directCreditOk = Boolean(creditResult && creditResult.ok);
+      creditedNewPts = (creditResult && typeof creditResult.newPts === 'number' && !isNaN(creditResult.newPts))
+        ? creditResult.newPts
+        : null;
+      dbCompletionSaved = directCreditOk;
+
+      document.getElementById('timerStatusText').innerText = directCreditOk
+        ? '+10 Points credited! Returning to Eclipse...'
+        : '15s verified! Returning to finish crediting +10 Points...';
+      const btn = document.getElementById('claimReturnBtn');
+      const lbl = document.getElementById('claimBtnLabel');
+      btn.disabled = false;
+      btn.className = 'w-full py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm shadow-xl shadow-emerald-500/25 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-98';
+      btn.querySelector('i').className = 'fa-solid fa-circle-check';
+      lbl.innerText = directCreditOk ? '+10 Points Added • Return Now' : 'Claim +10 Points & Return to Shop';
+
+      setTimeout(() => {
+        claimAndReturnToEclipse();
+      }, 650);
+    }
+
+    function tickRewardTimer() {
+      if (completed) return;
+      elapsed = Math.min(TOTAL_SECONDS + 0.5, (Date.now() - startedAtMs) / 1000);
+      const remaining = Math.max(0, Math.ceil(TOTAL_SECONDS - elapsed));
+      const pct = Math.min(100, Math.round((Math.min(TOTAL_SECONDS, elapsed) / TOTAL_SECONDS) * 100));
 
       document.getElementById('countdownSecondsText').innerText = `${remaining}s`;
       document.getElementById('rewardProgressBar').style.width = `${pct}%`;
       document.getElementById('timerStatusText').innerText = remaining > 0
         ? 'Watching sponsor checkpoint...'
-        : 'Checkpoint complete! Saving Points...';
+        : '15s complete! Crediting +10 Points...';
 
-      if (elapsed >= TOTAL_SECONDS && !completed) {
-        completed = true;
-        clearInterval(countdownInterval);
-
-        const [sqlOk, evtOk] = await Promise.all([
-          upsertRewardSessionSql('completed', TOTAL_SECONDS),
-          logRewardDbEvent('REWARD_SESSION_DONE', { secondsWatched: TOTAL_SECONDS })
-        ]);
-        dbCompletionSaved = !!(sqlOk || evtOk);
-
-        document.getElementById('timerStatusText').innerText = 'Verified in database! Ready to claim Points.';
-        const btn = document.getElementById('claimReturnBtn');
-        const lbl = document.getElementById('claimBtnLabel');
-        btn.disabled = false;
-        btn.className = 'w-full py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm shadow-xl shadow-emerald-500/25 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-98';
-        btn.querySelector('i').className = 'fa-solid fa-circle-check';
-        lbl.innerText = 'Claim Points & Return to Shop';
+      // Slight buffer ensures server-side elapsedSeconds >= 15 check passes cleanly
+      if (elapsed >= TOTAL_SECONDS + 0.3) {
+        finishRewardCheckpoint();
       }
-    }, 1000);
+    }
+
+    const countdownInterval = setInterval(tickRewardTimer, 250);
+    document.addEventListener('visibilitychange', tickRewardTimer);
+    window.addEventListener('focus', tickRewardTimer);
 
     async function claimAndReturnToEclipse() {
-      if (!completed) return;
+      if (!completed || isRedirecting) return;
+      isRedirecting = true;
       const btn = document.getElementById('claimReturnBtn');
       const lbl = document.getElementById('claimBtnLabel');
-      btn.disabled = true;
-      lbl.innerText = 'Confirming Points...';
+      if (btn) btn.disabled = true;
+      if (lbl) lbl.innerText = 'Returning to Eclipse...';
 
       if (!dbCompletionSaved) {
-        await Promise.all([
-          upsertRewardSessionSql('completed', TOTAL_SECONDS),
-          logRewardDbEvent('REWARD_SESSION_DONE', { secondsWatched: TOTAL_SECONDS })
-        ]);
+        const retry = await claimTenPointsViaWorker();
+        directCreditOk = Boolean(retry && retry.ok);
+        if (retry && typeof retry.newPts === 'number') creditedNewPts = retry.newPts;
       }
 
       const ts = Math.floor(Date.now() / 1000);
       const sig = computeRewardSignature(targetUser, ts, sessionId);
-      const sep = returnUrl.includes('?') ? '&' : '?';
-      window.location.href = `${returnUrl}${sep}claim_token=1&u=${encodeURIComponent(targetUser)}&sid=${encodeURIComponent(sessionId)}&dauth=${encodeURIComponent(dauthParam)}&t=${ts}&sig=${encodeURIComponent(sig)}`;
+      const destination = buildReturnUrlWithParams({
+        claim_token: '1',
+        u: targetUser,
+        sid: sessionId,
+        dauth: dauthParam,
+        credited: directCreditOk ? '1' : '0',
+        new_pts: creditedNewPts !== null ? creditedNewPts : null,
+        t: ts,
+        sig
+      });
+
+      const navigated = safeNavigate(
+        destination,
+        directCreditOk
+          ? '+10 Points credited! Return URL is unavailable in this preview — close this tab to go back.'
+          : '15s verified! Return URL is unavailable in this preview — return to Eclipse manually.'
+      );
+      if (!navigated) {
+        isRedirecting = false;
+        if (btn) btn.disabled = false;
+      }
     }
 
     async function cancelAndReturnEarly() {
-      await Promise.all([
-        upsertRewardSessionSql('cancelled', elapsed),
-        logRewardDbEvent('REWARD_SESSION_CANCELLED', {
-          reason: 'clicked_cancel',
-          secondsWatched: elapsed
-        })
-      ]);
-      window.location.href = returnUrl;
+      clearInterval(countdownInterval);
+      if (sessionId) {
+        await rewardWorkerFetch('/api/rewards/cancel', {
+          method: 'POST',
+          body: JSON.stringify({ sid: sessionId, seconds_watched: Math.floor(elapsed) })
+        });
+      }
+      safeNavigate(
+        resolvedReturnUrl ? resolvedReturnUrl.href : '',
+        'Cancelled — return URL is unavailable in this preview.'
+      );
     }
   </script>
 </body>
